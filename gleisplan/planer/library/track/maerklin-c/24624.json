@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24624",
+  "system": "maerklin-c",
+  "article": "24624",
+  "name": {
+    "en": "Double slip, 188.3 mm, 24.3°, R2 = 437.5 mm",
+    "de": "Doppelkreuzungsweiche, Länge 188,3 mm, 24,3°, R2 = 437,5 mm"
+  },
+  "kind": "slip",
+  "origin": "a",
+  "states": ["straight", "diverging"],
+  "defaultState": "straight",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 188.3
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 188.3
+        }
+      ],
+      "at": {
+        "x": 8.3344,
+        "y": 38.7286,
+        "angle": 155.7103
+      }
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "diverging",
+      "segments": [
+        {
+          "arc": {
+            "radius": 437.5,
+            "sweep": -24.2897
+          }
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "state": "diverging",
+      "segments": [
+        {
+          "arc": {
+            "radius": 437.5,
+            "sweep": 24.2897
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "source": "Märklin: length 188,3 mm and 24,3° as the standard turnout, with the four connecting roads on R2 = 437,5 mm - in effect two 24611/24612 turnouts set against each other, one turned through 180°. The slip roads are what fix the angle. A slip arc of radius R joins the two roads only when tan(angle/2) = L/(2R), so holding both published figures - the length and R2/R9 - leaves the angle no freedom. It comes out at the value the catalogue prints rounded, the same signature as the turnouts (24,2965° printed 24,3°; 12,0929° printed 12,1°). Using the printed angle instead would leave the fourth road missing its port by 0,2 mm, which the library's own consistency check rejects - correctly. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["slip", "double-slip"]
+}

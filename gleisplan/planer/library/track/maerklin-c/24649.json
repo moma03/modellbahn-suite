@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24649",
+  "system": "maerklin-c",
+  "article": "24649",
+  "name": {
+    "en": "Crossing, 103.3 mm, 48.6°",
+    "de": "Kreuzung, Länge 103,3 mm, 48,6°"
+  },
+  "kind": "crossing",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 103.3
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "segments": [
+        {
+          "line": 103.3
+        }
+      ],
+      "at": {
+        "x": 17.4932,
+        "y": 38.7432,
+        "angle": 131.4
+      }
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "source": "Märklin: length 103,3 mm at 48,6°, \"für doppelte Gleisverbindungen oder kreuzende Parallelstrecken\". 48,6° is two turnout angles, and the length is not a free choice: 103,3 * sin(48,6°) = 77,5 mm, so the piece is exactly what two parallel routes at the C-track spacing need in order to cross. A crossing is two straights of equal length meeting at their midpoints, so its four ends sit L*sin(angle) apart across the piece. Both standard crossings come out at 77,5 mm - the C-track parallel spacing - which is what makes them the pieces for two parallel routes to cross, and is a check on this construction rather than an assumption in it. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["crossing"]
+}

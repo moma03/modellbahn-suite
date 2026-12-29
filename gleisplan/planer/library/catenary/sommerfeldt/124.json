@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/124",
+  "vendor": "Sommerfeldt",
+  "article": "124",
+  "name": {
+    "en": "Anchor mast, 105 mm",
+    "de": "Abspannmast, 105 mm"
+  },
+  "scale": "H0",
+  "kind": "anchor-mast",
+  "heightMm": 105,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-anchor.svg",
+  "topIcon": "icons/top/mast-anchor.svg",
+  "source": "https://www.sommerfeldt.de/en/catenary-systems/rail-gauge-h0-h0m/germany/ — anchor mast 105 mm high, lacquered, 2 pieces. Distance to track centre is not published for this article. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false
+}

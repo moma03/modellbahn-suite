@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Cross span</title>
+  <!-- A span from mast to mast, carrying the wire over everything between. -->
+  <rect x="5" y="10" width="5" height="50" fill="#4b5563"/>
+  <rect x="54" y="10" width="5" height="50" fill="#4b5563"/>
+  <path d="M7 12 H57" stroke="#4b5563" stroke-width="2.5"/>
+  <path d="M7 20 H57" stroke="#9ca3af" stroke-width="1.2"/>
+  <path d="M20 12 V20 M32 12 V20 M44 12 V20" stroke="#4b5563" stroke-width="1.2"/>
+  <rect x="1" y="59" width="13" height="4" rx="1" fill="#4b5563"/>
+  <rect x="50" y="59" width="13" height="4" rx="1" fill="#4b5563"/>
+</svg>

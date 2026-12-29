@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "maerklin/74121",
+  "vendor": "Märklin",
+  "article": "74121",
+  "name": {
+    "en": "Feed mast",
+    "de": "Anschlussmast"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": null,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-lattice.svg",
+  "topIcon": "icons/top/mast-lattice.svg",
+  "source": "https://www.maerklin.de/de/produkte/details/article/74121 — the mast the wire is fed from. Height is not published for this article. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false
+}

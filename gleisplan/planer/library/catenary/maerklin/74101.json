@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "maerklin/74101",
+  "vendor": "Märklin",
+  "article": "74101",
+  "name": {
+    "en": "Lineside mast",
+    "de": "Streckenmast"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 100,
+  "offsetMm": 34,
+  "baseWidthMm": 10,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-lattice.svg",
+  "topIcon": "icons/top/mast-lattice.svg",
+  "source": "https://www.maerklin.de/de/produkte/details/article/74101 — Höhe 100 mm, Packung mit 5 Stück. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false
+}

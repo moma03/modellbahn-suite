@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>H-profile mast, from above</title>
+  <!-- The section of a rolled H, laid the way it is planted: flanges across the
+       track, web along it. Up is toward the road it carries. -->
+  <path d="M6 7 H18 M6 17 H18 M12 7 V17" stroke="#4b5563" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

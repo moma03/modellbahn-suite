@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "maerklin/70203",
+  "vendor": "Märklin",
+  "article": "70203",
+  "name": {
+    "en": "Catenary wire, 203 mm, for R 515 mm curves",
+    "de": "Fahrdraht, 203 mm, für Bogen R 515 mm"
+  },
+  "scale": "H0",
+  "kind": "wire",
+  "heightMm": null,
+  "offsetMm": null,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": 203,
+  "forRadiusMm": 515,
+  "icon": "icons/wire-curved.svg",
+  "topIcon": null,
+  "source": "https://www.maerklin.de/de/produkte/details/article/70203 — Länge 203 mm, vorgesehen für gebogene Strecken mit Radius 515 mm (C-Gleis); 16 Stück ergeben einen Kreis.",
+  "verified": true
+}

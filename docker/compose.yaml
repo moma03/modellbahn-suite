@@ -1,0 +1,92 @@
+# Die Suite auf dem Pi:
+#   bahn    Bahn-Dienst: Zentrale (Märklin-CAN, Z21 oder DCC-EX) ↔ Bahn-Protokoll auf 127.0.0.1:7171. Einziger, der den Bus anfasst.
+#   melder  Gleisbelegtmelder GBM-BLE über Bluetooth → bahn (nur mit Bluetooth, Profil „melder“)
+#   hub     Oberfläche und alle Module auf http://<pi>:8080
+#
+#   docker compose -f docker/compose.yaml up -d --build                    (ohne Melder)
+#   docker compose -f docker/compose.yaml --profile melder up -d --build
+#
+# Einstellungen in docker/.env (Vorlage: env.beispiel).
+# Bewusst kein depends_on: ein Neustart oder Neubau des Hubs soll den Bahn-Dienst nicht anfassen.
+name: suite
+
+x-suite: &suite
+  image: suite:latest
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  network_mode: host          # can0 gehört zum Netz des Pi – im Bridge-Netz wäre er unsichtbar
+  restart: unless-stopped     # auch nach „Hub neu starten“ (Ausgang 0)
+  init: true                  # räumt Kindprozesse (node, pdftotext) weg und reicht SIGTERM weiter
+  logging:
+    driver: json-file
+    options: {max-size: "1m", max-file: "3"}     # SD-Karte schonen
+
+services:
+  bahn:
+    <<: *suite
+    container_name: suite-bahn
+    command: ["python", "-m", "hub.can"]
+    environment:
+      BAHN_BUS: ${BAHN_BUS:-can:can0}
+      BAHN_HOST: 127.0.0.1
+      BAHN_PORT: ${BAHN_PORT:-7171}
+      BAHN_NUR_LESEN: ${BAHN_NUR_LESEN:-1}                  # ab Werk wird nichts gesendet
+      BAHN_GLEISBOX_STARTEN: ${BAHN_GLEISBOX_STARTEN:-0}
+      BAHN_ZUBEHOER_VERSATZ: ${BAHN_ZUBEHOER_VERSATZ:-}     # Zubehöradressen um so viel verschoben (4 oder -4)
+      BAHN_RBUS_MODULE: ${BAHN_RBUS_MODULE:-}               # Z21: Zahl der R-Bus-Rückmeldemodule
+      BAHN_LOG: ${BAHN_LOG:-INFO}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,socket; socket.create_connection(('127.0.0.1', int(os.environ['BAHN_PORT'])), 3).close()"]
+      interval: 30s
+      timeout: 5s
+
+  melder:
+    <<: *suite
+    container_name: suite-melder
+    profiles: ["melder"]
+    command: ["python", "-m", "hub.melder"]
+    # Der rohe HCI-Socket braucht CAP_NET_RAW/CAP_NET_ADMIN; für einen anderen Benutzer als root wirkt cap_add
+    # nicht. Nur dieser Dienst läuft deshalb als root – er liest nur Funkpakete und spricht auf 127.0.0.1.
+    user: root
+    cap_add: [NET_RAW, NET_ADMIN]
+    environment:
+      MELDER_BUS: ${MELDER_BUS:-hci:0}
+      BAHN_HOST: 127.0.0.1
+      BAHN_PORT: ${BAHN_PORT:-7171}
+      MELDER_LOG: ${MELDER_LOG:-INFO}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+
+  hub:
+    <<: *suite
+    container_name: suite-hub
+    stop_grace_period: 30s      # der Hub wartet bis zu 20 s auf ein Modul, das gerade Firmware schreibt
+    environment:
+      HUB_HOST: 0.0.0.0
+      HUB_PORT: ${HUB_PORT:-8080}
+      HUB_BAHN: 127.0.0.1:${BAHN_PORT:-7171}
+      HUB_OBERFLAECHE: ${HUB_OBERFLAECHE:-auto}
+      HUB_MODULE: ${HUB_MODULE:-}
+      HUB_NETZ_PORT: ${HUB_NETZ_PORT:-80}                   # stellwerk-netz auf dem Pi; /netz geht dorthin
+      # Startoptionen der Module (HUB_<ID>_…); leer heißt: Vorgabe des Moduls
+      HUB_MS2_UPDATE_ERLAUBEN: ${HUB_MS2_UPDATE_ERLAUBEN:-}     # ab Werk aus: keine Firmware schreiben
+      HUB_MS2_FIRMWARE: ${HUB_MS2_FIRMWARE:-}
+      HUB_MS2_SIMULATION: ${HUB_MS2_SIMULATION:-}
+      HUB_STELLWERK_STELLWERK: ${HUB_STELLWERK_STELLWERK:-}
+      HUB_STELLWERK_NODE: ${HUB_STELLWERK_NODE:-}
+      HUB_STELLWERK_WEB: ${HUB_STELLWERK_WEB:-}
+      HUB_STELLWERK_HILFE: ${HUB_STELLWERK_HILFE:-}
+      HUB_BETRIEBSWERK_PDFTOTEXT: ${HUB_BETRIEBSWERK_PDFTOTEXT:-}
+    volumes:
+      - daten:/daten
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/api/stand' % os.environ['HUB_PORT'], timeout=4)"]
+      interval: 30s
+      timeout: 5s
+
+volumes:
+  daten:

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Safari on a tablet: no page zoom, no rubber-banding, no accidental text callouts. */
+html,
+body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Under 16px Safari zooms the page when an input is focused. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/*
+ * The model railway suite's dark theme (see app/suite.ts): the palette turned
+ * around, so every utility class follows without naming a second colour.
+ */
+:root[data-dark] {
+  color-scheme: dark;
+  --color-white: #1d211e;
+  --color-slate-50: #252a27;
+  --color-slate-100: #2e342f;
+  --color-slate-200: #3d443f;
+  --color-slate-300: #5b645e;
+  --color-slate-400: #8d968f;
+  --color-slate-500: #a6aea8;
+  --color-slate-600: #c3c9c5;
+  --color-slate-700: #d8dcd9;
+  --color-slate-900: #f1f3f1;
+  --color-sky-50: #10303f;
+  --color-sky-100: #143c50;
+  --color-sky-200: #1a4d66;
+  --color-sky-600: #38bdf8;
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #e0f2fe;
+  --color-amber-50: #38280a;
+  --color-amber-100: #46320c;
+  --color-amber-200: #6b4c12;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-red-50: #3b1716;
+  --color-red-100: #4c1d1b;
+  --color-red-200: #6e2a27;
+  --color-red-700: #fca5a5;
+  --color-red-900: #fecaca;
+  --color-emerald-50: #0f3024;
+  --color-emerald-100: #143d2e;
+  --color-emerald-200: #1d5a43;
+  --color-emerald-700: #6ee7b7;
+  --color-violet-50: #2a2145;
+  --color-violet-200: #4c3a80;
+  --color-violet-700: #c4b5fd;
+  --color-indigo-50: #20234a;
+  --color-indigo-300: #6366f1;
+  --color-indigo-700: #a5b4fc;
+}
+:root[data-dark] .text-white {
+  color: #fff;
+}
+:root[data-dark] .bg-slate-900\/30,
+:root[data-dark] .backdrop\:bg-slate-900\/30::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+/* The drawing stays paper, a little dimmed: its own colours are chosen for that. */
+:root[data-dark] .sheet {
+  --color-white: #fff;
+  --color-slate-50: #f8fafc;
+  filter: brightness(0.82);
+}
+
+/* STOP and its alarm, as in the suite's own pages (gemeinsam/web/suite.js). */
+.stop-button {
+  background: #c22a20;
+  color: #fff;
+}
+.stop-button[aria-busy="true"] {
+  opacity: 0.6;
+}
+.stopp-alarm {
+  position: fixed;
+  z-index: 9999;
+  inset: 0 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 16px;
+  background: #a8140c;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 8px 30px #000a;
+}
+.stopp-alarm h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+.stopp-alarm button {
+  min-height: 44px;
+  margin: 8px 4px 0;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #7d150e;
+}
+.zettel {
+  position: fixed;
+  z-index: 90;
+  bottom: 96px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1d5a30;
+  color: #fff;
+}
+.zettel svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/*
+ * Narrower than a desktop: the mode bar no longer fits between the two top
+ * cards and goes to the bottom edge. Unlayered, so it wins over the utilities.
+ */
+:root {
+  --modes-height: 0px;
+}
+:root[data-alone] .chrome-suite {
+  top: 80px;
+  right: max(1rem, env(safe-area-inset-right));
+}
+:root[data-alone] .chrome-rail {
+  top: 148px;
+}
+@media (pointer: coarse), (max-width: 1199px) {
+  button,
+  a[href],
+  select,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 44px;
+  }
+  button,
+  a[href] {
+    min-width: 44px;
+  }
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    min-height: 44px;
+  }
+  /* the piece count would push the name card down onto the panel */
+  .chrome-name p {
+    display: none;
+  }
+}
+@media (max-width: 1199px) {
+  :root {
+    --modes-height: 72px;
+  }
+  .chrome-modes {
+    top: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 16px);
+  }
+  .chrome-mode-row {
+    justify-content: center;
+  }
+  .chrome-mode-row > button {
+    flex: 1 1 0;
+    max-width: 64px;
+  }
+  .chrome-panel,
+  .chrome-checks {
+    bottom: calc(var(--modes-height) + 64px);
+  }
+  .chrome-badge,
+  .chrome-status {
+    bottom: calc(var(--modes-height) + 8px);
+  }
+  .chrome-notices {
+    bottom: calc(var(--modes-height) + 72px);
+  }
+  .chrome-measure {
+    bottom: calc(var(--modes-height) + 64px);
+    right: auto;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+  .chrome-rail {
+    bottom: calc(var(--modes-height) + 64px);
+    overflow-y: auto;
+  }
+  .chrome-rail > * {
+    flex-shrink: 0;
+  }
+  :root[data-alone] .zettel,
+  .zettel {
+    bottom: calc(var(--modes-height) + 72px);
+  }
+}
+/* Eight modes do not fit side by side on a phone: two rows of four. */
+@media (max-width: 559px) {
+  :root {
+    --modes-height: 124px;
+  }
+  .chrome-modes {
+    width: calc(100% - 16px);
+  }
+  .chrome-mode-row {
+    flex-wrap: wrap;
+  }
+  .chrome-mode-row > button {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .chrome-mode-row > span {
+    display: none;
+  }
+  .chrome-mode-row {
+    column-gap: 0;
+  }
+}
+/* A phone: the panel is a sheet at the bottom instead of a column at the left. */
+@media (max-width: 639px) {
+  .chrome-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    height: 40dvh;
+    bottom: calc(var(--modes-height) + 8px);
+  }
+  .chrome-panel ~ .chrome-badge,
+  .chrome-panel ~ .chrome-status {
+    display: none;
+  }
+  .chrome-panel ~ .chrome-rail {
+    bottom: calc(var(--modes-height) + 40dvh + 16px);
+  }
+  .chrome-checks {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+}
+/* Too narrow for the name and the actions in one row. */
+@media (max-width: 599px) {
+  .chrome-actions {
+    top: 80px;
+  }
+  .chrome-rail,
+  :root[data-alone] .chrome-rail {
+    top: 148px;
+  }
+  .chrome-name {
+    max-width: calc(100% - 32px);
+  }
+}
+@media (max-width: 899px) {
+  :root[data-alone] .chrome-suite {
+    top: max(1rem, env(safe-area-inset-top));
+  }
+  :root[data-alone] .chrome-actions {
+    top: 80px;
+  }
+  :root[data-alone] .chrome-name {
+    max-width: calc(100% - 180px);
+  }
+}

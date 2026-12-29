@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "db/vr-light",
+  "system": "db",
+  "name": {
+    "en": "Colour-light distant signal (Vr)",
+    "de": "Lichtvorsignal (H/V-System)"
+  },
+  "scale": "H0",
+  "kind": "distant",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "vr0",
+      "name": { "en": "Vr 0 — expect stop", "de": "Vr 0 — Halt erwarten" },
+      "colours": ["yellow", "yellow"]
+    },
+    {
+      "id": "vr1",
+      "name": { "en": "Vr 1 — expect proceed", "de": "Vr 1 — Fahrt erwarten" },
+      "colours": ["green", "green"]
+    },
+    {
+      "id": "vr2",
+      "name": { "en": "Vr 2 — expect slow", "de": "Vr 2 — Langsamfahrt erwarten" },
+      "colours": ["green", "yellow"]
+    }
+  ],
+  "heightMm": 52,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/vr-light.svg",
+    "schematic": "icons/vr-light.panel.svg"
+  },
+  "vendor": null,
+  "article": null,
+  "source": "Aspects: DB Richtlinie 301 (Signalbuch), H/V-System — Vr 0 two yellow, Vr 1 two green, Vr 2 green plus yellow. Height and offset are prototype dimensions divided by 87: about 4.5 m tall, about 3.0 m from track centre. Base width is model practice, not a catalogue figure.",
+  "verified": false
+}

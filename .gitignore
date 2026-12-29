@@ -1,0 +1,19 @@
+# Eigene Daten: Loks, Pläne, Sicherungen, Mitschnitte
+/daten/
+/ms2/daten/
+/stellwerk/daten/
+/stellwerk/dienst/daten/
+docker/.env
+
+# Fremdes, das nie ins Repo darf: Märklin-Firmware und Anleitungen
+*.bin
+*.btrfs
+*.ms2
+firmware/
+
+node_modules/
+/gleisplan/planer/dist/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "viessmann/4114",
+  "vendor": "Viessmann",
+  "article": "4114",
+  "name": {
+    "en": "Anchor mast",
+    "de": "Abspannmast"
+  },
+  "scale": "H0",
+  "kind": "anchor-mast",
+  "heightMm": 115,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-anchor.svg",
+  "topIcon": "icons/top/mast-anchor.svg",
+  "source": "https://viessmann-modell.com/sortiment/spur-h0/oberleitung/ — Höhe 11,5 cm. The distance from track centre is not published for this article. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false
+}

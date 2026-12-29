@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stellwerk – Netzwerk</title>
+<!-- Steht für sich allein (Port 80, auch ohne Docker) und eingebettet in Einstellungen.html (?eingebettet=1).
+     Farben wie app/seite.css; die Wahl Hell/Dunkel teilen sich beide über localStorage. -->
+<script>
+{ const d = document.documentElement;
+  const farbe = () => { try { const t = localStorage.getItem("stellwerk-thema"); if (t === "hell" || t === "dunkel") d.dataset.thema = t; else delete d.dataset.thema; } catch (e) {} };
+  farbe(); addEventListener("storage", farbe);
+  if (/[?&]eingebettet=1/.test(location.search)) d.dataset.eingebettet = ""; }
+</script>
+<style>
+:root{color-scheme:light;--seite:#dfe2da;--flaeche:#eef0ea;--flaeche2:#fff;--rand:#bfc4b9;--rand2:#8d9488;--text:#1b1f1b;--text2:#4d544b;
+  --akzent:#f4d03a;--auf-akzent:#1b1a10;--akzent-text:#6a5300;--fehler:#a8231a;--fehler-flaeche:#f8dcd7;--ok:#1d6632;--warn-flaeche:#f9e5c3;--warn:#7a4b00;
+  --luft:#1b55b5;--schild:#fbfbf6;--schild-text:#15170f;--radius:12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-thema=hell]){color-scheme:dark;--seite:#171a18;--flaeche:#212522;--flaeche2:#2c312d;--rand:#3c433d;--rand2:#69726a;--text:#eaeee6;--text2:#a7afa4;
+  --akzent-text:#f4d03a;--fehler:#ff9a8c;--fehler-flaeche:#4b221d;--ok:#86dc98;--warn-flaeche:#463415;--warn:#ffcb74;--luft:#8fbcff}}
+:root[data-thema=dunkel]{color-scheme:dark;--seite:#171a18;--flaeche:#212522;--flaeche2:#2c312d;--rand:#3c433d;--rand2:#69726a;--text:#eaeee6;--text2:#a7afa4;
+  --akzent-text:#f4d03a;--fehler:#ff9a8c;--fehler-flaeche:#4b221d;--ok:#86dc98;--warn-flaeche:#463415;--warn:#ffcb74;--luft:#8fbcff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--seite);color:var(--text);-webkit-text-size-adjust:100%}
+body{margin:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:17px;line-height:1.45}
+main{max-width:680px;margin:0 auto;display:grid;gap:16px}
+h1{font-size:22px;margin:8px 4px 0;font-weight:650}
+h2{font-size:18px;margin:0 0 4px;font-weight:650}
+p{margin:0}
+.sub{color:var(--text2);font-size:15px}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--radius);padding:18px;display:grid;gap:14px}
+.status .gross{font-size:22px;font-weight:650;line-height:1.3}
+.punkt{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--text2);vertical-align:baseline}
+.punkt.ok{background:#3fae5c}.punkt.warn{background:var(--akzent);outline:1px solid var(--rand2)}.punkt.aus{background:var(--fehler)}
+.meldung{padding:12px 14px;border-radius:8px;background:var(--warn-flaeche);color:var(--warn)}
+.meldung.fehler{background:var(--fehler-flaeche);color:var(--fehler)}
+.beschaeftigt{color:var(--akzent-text);font-size:15px}
+.adressen{display:grid;gap:8px}
+.adr{display:flex;align-items:center;gap:8px;background:var(--flaeche2);border-radius:8px;padding:4px 4px 4px 14px;min-height:48px}
+.adr a{flex:1;color:var(--luft);text-decoration:none;word-break:break-all;padding:10px 0}
+button,.knopf{font:inherit;color:var(--text);background:var(--flaeche2);border:1px solid var(--rand);border-radius:8px;min-height:48px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:active,.knopf:active{filter:brightness(.92)}
+button:disabled{opacity:.45}
+.klein{min-height:44px;padding:0 14px;font-size:15px}
+.primaer{background:var(--akzent);color:var(--auf-akzent);border-color:var(--akzent);font-weight:650}
+.gross-knopf{min-height:52px;font-size:17px;width:100%}
+label{display:grid;gap:6px;font-size:15px;color:var(--text2)}
+input[type=text],input[type=password],select{font:inherit;font-size:17px;color:var(--text);background:var(--seite);border:1px solid var(--rand);border-radius:8px;min-height:48px;padding:0 14px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--luft);outline-offset:1px}
+input.falsch{border-color:var(--fehler)}
+.zeile{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.zwei{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--seite);border:1px solid var(--rand);border-radius:8px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:6px;min-height:44px;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--schild);color:var(--schild-text);font-weight:650;box-shadow:0 0 0 1px var(--rand2)}
+.schalter{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--text);font-size:17px}
+.schalter input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--rand2);position:relative;flex:none;margin:0;transition:background .15s}
+.schalter input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.schalter input:checked{background:#2f9a4d}.schalter input:checked::after{transform:translateX(20px);background:#fff}
+.liste{display:grid;gap:6px}
+.netz{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:8px;background:var(--flaeche2);border:1px solid transparent;text-align:left;width:100%}
+.netz[aria-pressed=true]{background:var(--schild);color:var(--schild-text);border-color:var(--rand2);font-weight:650}.netz[aria-pressed=true] small{color:#4d544b}
+.netz small{color:var(--text2)}
+.verborgen{display:none!important}
+.hinweis{color:var(--text2);font-size:15px}
+.fehlertext{color:var(--fehler);font-size:15px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,var(--seite) 30%);display:flex;justify-content:center;pointer-events:none}
+.leiste>div{pointer-events:auto;width:100%;max-width:680px;display:grid;gap:8px}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:5}
+.dialog>div{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--radius);padding:20px;max-width:520px;width:100%;display:grid;gap:14px}
+.dialog .tasten{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:700px){.dialog{align-items:center}}
+/* eingebettet: ohne eigenen Titel und Rand; „Speichern“ steht in der Karte, in der gerade geändert wird */
+[data-eingebettet] body{padding:0;background:transparent}
+[data-eingebettet] html,html[data-eingebettet]{background:transparent}
+[data-eingebettet] main{max-width:none}
+[data-eingebettet] h1{display:none}
+[data-eingebettet] .leiste{position:static;padding:0;background:none}
+[data-eingebettet] .leiste>div{max-width:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Netzwerk</h1>
+
+  <section class="karte status" id="status">
+    <div class="gross" id="kopf"><span class="punkt"></span>Lade …</div>
+    <div id="unter" class="sub"></div>
+    <div id="meldungen" class="liste"></div>
+    <div id="gespeichert" class="hinweis verborgen"></div>
+    <div id="beschaeftigt" class="beschaeftigt verborgen"></div>
+    <div id="offline" class="meldung fehler verborgen">Der Pi antwortet gerade nicht. Das ist normal, wenn er das Netz wechselt – die Seite versucht es weiter.</div>
+    <div id="adressen" class="adressen"></div>
+    <div id="hotspot-weg" class="verborgen">
+      <button id="bleiben" class="primaer gross-knopf">Stelltisch öffnen</button>
+      <div id="bleiben-info" class="verborgen" style="display:grid;gap:10px;margin-top:12px">
+        <a id="bleiben-link" class="knopf primaer gross-knopf" href="http://10.60.60.1:8080/">Stelltisch jetzt öffnen</a>
+        <p class="hinweis">Läuft diese Seite in einem kleinen Fenster (WLAN-Anmeldung), tippe oben auf <b>Fertig</b> oder <b>Abbrechen</b> und wähle „Ohne Internet verwenden“. Danach in Safari <b>http://10.60.60.1:8080/</b> öffnen. Das iPad bleibt mit dem Hotspot verbunden.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="karte" id="kabel">
+    <div><h2>Kabel (LAN)</h2><p class="sub" id="kabel-info"></p></div>
+    <div class="seg" role="group" aria-label="Adressart">
+      <button type="button" data-art="dhcp" aria-pressed="true">Automatisch (DHCP)</button>
+      <button type="button" data-art="fest" aria-pressed="false">Feste Adresse</button>
+    </div>
+    <div id="fest-felder" class="verborgen" style="display:grid;gap:12px">
+      <div class="zwei">
+        <label>Adresse<input type="text" id="f_lan_adresse" inputmode="decimal" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="192.168.1.50"></label>
+        <label>Netzgröße<select id="f_lan_prefix"></select></label>
+      </div>
+      <label>Router (Gateway)<input type="text" id="f_lan_gateway" inputmode="decimal" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="192.168.1.1"></label>
+      <label>DNS-Server (durch Komma getrennt, optional)<input type="text" id="f_lan_dns" inputmode="decimal" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="192.168.1.1"></label>
+      <p class="hinweis">Passt die feste Adresse später nicht zum Netz (z. B. anderer Switch), nimmt der Pi vorübergehend DHCP und sagt es hier.</p>
+    </div>
+    <p class="fehlertext verborgen" id="fe_lan"></p>
+  </section>
+
+  <section class="karte" id="wlan">
+    <div><h2>WLAN</h2><p class="sub" id="wlan-info"></p></div>
+    <div id="wlan-ohne" class="meldung verborgen">Kein WLAN-Adapter gefunden. Stecke einen USB-WLAN-Adapter an – dann erscheinen hier die Netze, und der Hotspot wird möglich.</div>
+    <div id="wlan-mit" style="display:grid;gap:14px">
+      <label class="schalter">Mit einem WLAN verbinden<input type="checkbox" id="f_wlan_an"></label>
+      <div id="wlan-felder" style="display:grid;gap:12px">
+        <div class="zeile"><span class="hinweis" id="suche-text">Tippe auf ein Netz oder gib den Namen ein.</span><button type="button" class="klein" id="suchen">Netze suchen</button></div>
+        <div class="liste" id="netze"></div>
+        <label>Netzwerkname (SSID)<input type="text" id="f_wlan_ssid" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <div class="zeile">
+          <label>Passwort<input type="password" id="f_wlan_passwort" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+          <button type="button" class="klein" id="pw-zeigen" aria-pressed="false">Anzeigen</button>
+        </div>
+        <p class="hinweis">Dein WLAN fehlt in der Liste? Viele kleine Adapter sehen nur Netze mit 2,4 GHz.</p>
+        <p class="fehlertext verborgen" id="fe_wlan"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="karte" id="hotspot">
+    <div><h2>Hotspot</h2><p class="sub">Der Pi spannt ein eigenes WLAN auf, damit du ihn immer erreichst – z. B. mit dem iPad.</p></div>
+    <div id="hotspot-ohne" class="meldung verborgen">Für den Hotspot braucht der Pi einen WLAN-Adapter, der Access-Point-Betrieb kann.</div>
+    <div class="seg" role="group" aria-label="Hotspot">
+      <button type="button" data-hs="notfall" aria-pressed="true">Notfall</button>
+      <button type="button" data-hs="immer" aria-pressed="false">Immer</button>
+      <button type="button" data-hs="aus" aria-pressed="false">Aus</button>
+    </div>
+    <p class="hinweis" id="hs-erklaerung"></p>
+    <label>Name des Hotspots<input type="text" id="f_hotspot_ssid" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <label>Passwort des Hotspots<input type="text" id="f_hotspot_passwort" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <p class="fehlertext verborgen" id="fe_hotspot"></p>
+  </section>
+</main>
+
+<div class="leiste"><div>
+  <p class="fehlertext verborgen" id="fe_allgemein" style="text-align:center"></p>
+  <button class="primaer gross-knopf verborgen" id="speichern">Speichern</button>
+</div></div>
+
+<div class="dialog verborgen" id="dialog"><div>
+  <h2 id="d-titel"></h2><p id="d-text"></p>
+  <div class="tasten"><button type="button" id="d-nein">Zurück</button><button type="button" class="primaer" id="d-ja">Trotzdem speichern</button></div>
+</div></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const PANEL_PORT = 8080;
+let stand = null, einst = null, geaendert = false, speichert = false, ausfaelle = 0, art = "dhcp", hsArt = "notfall", gewaehlt = "";
+
+async function api(pfad, opt) {
+  const r = await fetch("api/netz/" + pfad, opt);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.fehler || "Fehler " + r.status), { feld: d.feld || "" });
+  return d;
+}
+const senden = (methode, pfad, daten) => api(pfad, { method: methode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten || {}) });
+const zeige = (el, an) => el.classList.toggle("verborgen", !an);
+const text = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+function kopieren(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  const a = document.createElement("textarea");   // http://: die moderne Zwischenablage ist dort gesperrt
+  a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+  document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, t.length);
+  try { document.execCommand("copy"); } catch (e) {}
+  a.remove();
+  return Promise.resolve();
+}
+
+/* ---------------------------------------------------------------- Status */
+const QUELLE = { dhcp: "automatisch (DHCP)", fest: "feste Adresse", "notfall-dhcp": "automatisch (DHCP) – die feste Adresse passte hier nicht", selbst: "vom System eingerichtet" };
+
+function zeigeStand() {
+  const s = stand; if (!s) return;
+  let kopf, punkt = "ok", unter = "";
+  const ip = a => (a || "").split("/")[0];
+  if (s.lan.ok) {
+    kopf = `Verbunden über Kabel – ${ip(s.lan.adresse)}`;
+    unter = (QUELLE[s.lan.quelle] || "") + (s.lan.gateway ? ` · Router ${s.lan.gateway}` : "");
+  } else if (s.wlan.verbunden) {
+    kopf = `Verbunden über WLAN „${s.wlan.ssid || ""}“ – ${ip(s.wlan.adresse)}`;
+    unter = s.wlan.signal != null ? `Empfang ${s.wlan.signal} %` : "";
+  } else if (s.hotspot.aktiv) {
+    kopf = `Hotspot „${s.hotspot.ssid}“ ist an`; punkt = "warn";
+    unter = `Verbinde dich mit diesem WLAN, dann erreichst du den Pi unter ${s.hotspot.adresse}. Angemeldete Geräte: ${s.hotspot.geraete}.`;
+  } else if (s.lan.kabel) {
+    kopf = "Kabel steckt, aber es gibt noch keine Adresse"; punkt = "warn";
+    unter = "Der Pi wartet auf den DHCP-Server. Nach etwa einer Minute wird der Hotspot aufgebaut, falls ein Adapter da ist.";
+  } else {
+    kopf = "Kein Netz"; punkt = "aus";
+    unter = s.lan.vorhanden ? "Kein Kabel angesteckt." : "Keine Netzwerkschnittstelle gefunden.";
+  }
+  $("#kopf").innerHTML = `<span class="punkt ${punkt}"></span>`; $("#kopf").append(kopf);
+  text($("#unter"), unter);
+
+  const m = $("#meldungen"); m.replaceChildren(...s.meldungen.map(x => {
+    const d = document.createElement("div"); d.className = "meldung " + x.art; d.textContent = x.text; return d; }));
+  zeige($("#beschaeftigt"), !!s.beschaeftigt); text($("#beschaeftigt"), s.beschaeftigt || "");
+
+  const panel = $("#adressen");
+  const sig = s.namen.join("|") + "|" + location.hostname;
+  if (panel.dataset.sig !== sig) {
+    panel.dataset.sig = sig;
+    panel.replaceChildren(...s.namen.map(n => {
+      const url = `http://${n}:${PANEL_PORT}/`;
+      const z = document.createElement("div"); z.className = "adr";
+      const a = document.createElement("a"); a.href = url; a.textContent = url.replace("http://", "").replace(/\/$/, "");
+      const k = document.createElement("button"); k.type = "button"; k.className = "klein"; k.textContent = "Kopieren";
+      k.onclick = () => kopieren(url).then(() => { k.textContent = "Kopiert"; setTimeout(() => k.textContent = "Kopieren", 1500); });
+      z.append(a, k); return z; }));
+  }
+
+  zeige($("#hotspot-weg"), !!s.ueberHotspot || (s.hotspot.aktiv && location.hostname === "10.60.60.1"));
+
+  // Hinweise zu Adapter und Kabel
+  zeige($("#wlan-ohne"), !s.wlan.vorhanden);
+  zeigeFelder();
+  $("#f_wlan_an").disabled = !s.wlan.vorhanden;
+  zeige($("#hotspot-ohne"), !s.wlan.vorhanden || !s.wlan.hotspotMoeglich);
+  text($("#hotspot-ohne"), !s.wlan.vorhanden ? "Ohne WLAN-Adapter ist kein Hotspot möglich. Stecke einen USB-WLAN-Adapter an."
+    : "Dieser WLAN-Adapter kann keinen Hotspot aufbauen.");
+  text($("#kabel-info"), s.lan.vorhanden ? (s.lan.kabel ? (s.lan.mac ? "Kabel angesteckt · " + s.lan.mac : "Kabel angesteckt") : "Kein Kabel angesteckt") : "Keine Netzwerkschnittstelle gefunden");
+  text($("#wlan-info"), s.wlan.vorhanden ? (s.wlan.verbunden ? `Verbunden mit „${s.wlan.ssid}“` : "Nicht verbunden") : "");
+}
+
+function zeigeFelder() { zeige($("#wlan-felder"), !!stand && stand.wlan.vorhanden && $("#f_wlan_an").checked); }
+
+/* ---------------------------------------------------------------- Formular */
+function prefixListe() {
+  const s = $("#f_lan_prefix");
+  for (let p = 8; p <= 30; p++) {
+    const o = document.createElement("option"); o.value = p;
+    const m = (0xffffffff << (32 - p)) >>> 0;
+    o.textContent = `/${p}  ${[24, 16, 8, 0].map(x => (m >>> x) & 255).join(".")}`;
+    s.append(o);
+  }
+  s.value = 24;
+}
+
+function setzeArt(a) { art = a; $$("#kabel [data-art]").forEach(b => b.setAttribute("aria-pressed", b.dataset.art === a)); zeige($("#fest-felder"), a === "fest"); }
+const HS_TEXT = {
+  notfall: "Der Hotspot startet nur, wenn weder Kabel noch WLAN funktionieren (nach etwa einer Minute) – und verschwindet wieder, wenn das Netz da ist.",
+  immer: "Der Hotspot ist immer an und belegt den WLAN-Adapter. Dann kann sich der Pi nicht mit einem WLAN verbinden.",
+  aus: "Kein Hotspot. Fällt das Netz aus, ist der Pi nicht mehr erreichbar."
+};
+function setzeHs(a) { hsArt = a; $$("#hotspot [data-hs]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hs === a)); text($("#hs-erklaerung"), HS_TEXT[a]); }
+
+function fuelle(e) {
+  einst = e;
+  setzeArt(e.lan.art);
+  const [adr, pre] = (e.lan.adresse || "").split("/");
+  $("#f_lan_adresse").value = adr || ""; $("#f_lan_prefix").value = pre || 24;
+  $("#f_lan_gateway").value = e.lan.gateway || ""; $("#f_lan_dns").value = (e.lan.dns || []).join(", ");
+  $("#f_wlan_an").checked = e.wlan.an; $("#f_wlan_ssid").value = e.wlan.ssid || ""; gewaehlt = e.wlan.ssid || "";
+  $("#f_wlan_passwort").value = ""; passwortHinweis(); zeigeFelder();
+  setzeHs(e.hotspot.art);
+  $("#f_hotspot_ssid").value = e.hotspot.ssid; $("#f_hotspot_passwort").value = e.hotspot.passwort;
+}
+
+function passwortHinweis() {
+  const gesetzt = einst && einst.wlan.passwortGesetzt && $("#f_wlan_ssid").value === einst.wlan.ssid;
+  $("#f_wlan_passwort").placeholder = gesetzt ? "gespeichert – leer lassen zum Behalten" : "leer = offenes Netz";
+}
+
+function sammle() {
+  const lan = art === "dhcp" ? { art: "dhcp" } : {
+    art: "fest",
+    adresse: $("#f_lan_adresse").value.trim() + "/" + $("#f_lan_prefix").value,
+    gateway: $("#f_lan_gateway").value.trim(),
+    dns: $("#f_lan_dns").value.split(/[\s,;]+/).filter(Boolean)
+  };
+  const wlan = { an: $("#f_wlan_an").checked, ssid: $("#f_wlan_ssid").value };
+  const pw = $("#f_wlan_passwort").value;
+  if (pw !== "") wlan.passwort = pw;
+  else if (einst && wlan.ssid !== einst.wlan.ssid) wlan.passwort = "";
+  return { lan, wlan, hotspot: { art: hsArt, ssid: $("#f_hotspot_ssid").value, passwort: $("#f_hotspot_passwort").value } };
+}
+
+const EINGEBETTET = "eingebettet" in document.documentElement.dataset;
+function markiere(e) {
+  geaendert = true; zeige($("#speichern"), true); zeige($("#gespeichert"), false); fehlerWeg();
+  const karte = e?.currentTarget?.closest?.(".karte");
+  if (EINGEBETTET && karte && !karte.contains($("#speichern"))) karte.append($(".leiste"));   // im Rahmen gibt es kein „unten am Bildschirm“
+}
+function fehlerWeg() {
+  $$(".falsch").forEach(e => e.classList.remove("falsch"));
+  ["fe_lan", "fe_wlan", "fe_hotspot", "fe_allgemein"].forEach(i => zeige($("#" + i), false));
+}
+
+/* ---------------------------------------------------------------- Speichern */
+function frageNach(titel, t) {
+  if (EINGEBETTET) return Promise.resolve(confirm(titel + "\n\n" + t));
+  return new Promise(ok => {
+    $("#d-titel").textContent = titel; $("#d-text").textContent = t; zeige($("#dialog"), true);
+    const ende = r => { zeige($("#dialog"), false); ok(r); };
+    $("#d-ja").onclick = () => ende(true); $("#d-nein").onclick = () => ende(false);
+  });
+}
+
+function folgen(neu) {
+  const s = stand, alt = einst; if (!s || !alt) return null;
+  const orte = ["stellwerk.local"];
+  if (neu.lan.art === "fest" && neu.lan.adresse) orte.push(neu.lan.adresse.split("/")[0]);
+  if (neu.hotspot.art !== "aus") orte.push(`WLAN „${neu.hotspot.ssid}“ (Hotspot, dann 10.60.60.1)`);
+  const lanGeaendert = JSON.stringify(neu.lan) !== JSON.stringify({ art: alt.lan.art, adresse: alt.lan.adresse, gateway: alt.lan.gateway, dns: alt.lan.dns }) &&
+                       (neu.lan.art !== "dhcp" || alt.lan.art !== "dhcp");
+  const ueberWlan = s.ueberHotspot || (s.wlan.verbunden && !s.lan.ok);
+  const wlanG = neu.wlan.an !== alt.wlan.an || neu.wlan.ssid !== alt.wlan.ssid || "passwort" in neu.wlan;
+  const hsG = JSON.stringify(neu.hotspot) !== JSON.stringify(alt.hotspot);
+  if ((lanGeaendert && s.lan.ok) || (ueberWlan && (wlanG || hsG))) {
+    return "Danach kann der Pi unter einer anderen Adresse erreichbar sein, und diese Seite bricht vielleicht ab. Du findest ihn dann unter: " + orte.join(" · ") + ".";
+  }
+  return null;
+}
+
+async function speichern() {
+  if (speichert) return;
+  fehlerWeg();
+  const neu = sammle();
+  const warnung = folgen(neu);
+  if (warnung && !(await frageNach("Der Pi wechselt vielleicht die Adresse", warnung))) return;
+  speichert = true; $("#speichern").disabled = true;
+  try {
+    await senden("PUT", "einstellungen", neu);
+    geaendert = false; zeige($("#speichern"), false);
+    const e = await api("einstellungen"); fuelle(e);
+    const orte = ["stellwerk.local"].concat(e.lan.art === "fest" ? [e.lan.adresse.split("/")[0]] : []);
+    if (e.hotspot.art !== "aus") orte.push(`WLAN „${e.hotspot.ssid}“`);
+    zeige($("#gespeichert"), true); $("#gespeichert").textContent = "Gespeichert. Falls die Seite nicht mehr antwortet, erreichst du den Pi unter: " + orte.join(" · ");
+    aktualisieren(true);
+  } catch (e) {
+    const f = (e.feld || "").split(".")[0], el = $("#f_" + (e.feld || "").replace(".", "_"));
+    if (el) el.classList.add("falsch");
+    const ziel = $("#fe_" + f) || $("#fe_allgemein");
+    ziel.textContent = e.message; zeige(ziel, true);
+    if (ziel.id === "fe_allgemein") zeige($("#speichern"), true);
+  } finally { speichert = false; $("#speichern").disabled = false; }
+}
+
+/* ---------------------------------------------------------------- WLAN-Suche */
+async function suchen() {
+  const b = $("#suchen"); b.disabled = true; text($("#suche-text"), "Suche läuft …");
+  try {
+    const liste = await senden("POST", "suchen");
+    const L = $("#netze");
+    L.replaceChildren(...liste.map(n => {
+      const k = document.createElement("button"); k.type = "button"; k.className = "netz";
+      k.setAttribute("aria-pressed", n.ssid === $("#f_wlan_ssid").value);
+      const a = document.createElement("span"); a.textContent = n.ssid;
+      const z = document.createElement("small"); z.textContent = `${n.gesichert ? "gesichert" : "offen"} · ${n.signal} %`;
+      k.append(a, z);
+      k.onclick = () => {
+        $("#f_wlan_ssid").value = n.ssid; $("#f_wlan_an").checked = true; passwortHinweis(); markiere();
+        $$("#netze .netz").forEach(x => x.setAttribute("aria-pressed", x === k));
+        if (n.gesichert) $("#f_wlan_passwort").focus();
+      };
+      return k; }));
+    const alt = liste.some(n => n.alt);
+    text($("#suche-text"), !liste.length ? "Keine Netze gefunden." : alt ? "Letzte Suche vor dem Hotspot – während des Hotspots ist keine neue Suche möglich." : "Tippe auf ein Netz.");
+  } catch (e) { text($("#suche-text"), e.message); }
+  b.disabled = false;
+}
+
+/* ---------------------------------------------------------------- Abfrage */
+let zeitgeber = 0;
+async function aktualisieren(sofort) {
+  clearTimeout(zeitgeber);
+  try {
+    stand = await api("stand"); ausfaelle = 0; zeige($("#offline"), false);
+    zeigeStand();
+    if (!einst || !geaendert && !speichert && sofort === true) fuelle(await api("einstellungen"));
+  } catch (e) { if (++ausfaelle >= 2) zeige($("#offline"), true); }
+  zeitgeber = setTimeout(aktualisieren, document.hidden ? 8000 : (stand && stand.beschaeftigt) || ausfaelle ? 1500 : 3000);
+}
+
+/* ---------------------------------------------------------------- Start */
+prefixListe();
+$$("#kabel [data-art]").forEach(b => b.onclick = e => { setzeArt(b.dataset.art); markiere(e); });
+$$("#hotspot [data-hs]").forEach(b => b.onclick = e => { setzeHs(b.dataset.hs); markiere(e); });
+["#kabel", "#wlan", "#hotspot"].forEach(s => $(s).addEventListener("input", e => { markiere(e); passwortHinweis(); }));
+$("#f_wlan_an").addEventListener("change", e => { markiere(e); zeigeFelder(); if (e.target.checked && !$("#netze").children.length) suchen(); });
+$("#f_lan_prefix").addEventListener("change", markiere);
+$("#speichern").onclick = speichern;
+$("#suchen").onclick = suchen;
+$("#pw-zeigen").onclick = e => {
+  const p = $("#f_wlan_passwort"), an = p.type === "password";
+  p.type = an ? "text" : "password"; e.target.textContent = an ? "Verbergen" : "Anzeigen"; e.target.setAttribute("aria-pressed", an);
+};
+$("#bleiben").onclick = async () => {
+  try { await senden("POST", "bleiben"); } catch (e) {}
+  zeige($("#bleiben"), false); zeige($("#bleiben-info"), true);
+  $("#bleiben-info").style.display = "grid";
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) aktualisieren(); });
+aktualisieren(true);
+</script>
+</body>
+</html>

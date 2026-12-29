@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24720",
+  "system": "maerklin-c",
+  "article": "24720",
+  "name": {
+    "en": "Slim double slip, 236.1 mm, 12.1°, R9 = 1114.6 mm",
+    "de": "Schlanke Doppelkreuzungsweiche, Länge 236,1 mm, 12,1°, R9 = 1114,6 mm"
+  },
+  "kind": "slip",
+  "origin": "a",
+  "states": ["straight", "diverging"],
+  "defaultState": "straight",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 236.1
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 236.1
+        }
+      ],
+      "at": {
+        "x": 2.6191,
+        "y": 24.7285,
+        "angle": 167.9084
+      }
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "diverging",
+      "segments": [
+        {
+          "arc": {
+            "radius": 1114.6,
+            "sweep": -12.0916
+          }
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "state": "diverging",
+      "segments": [
+        {
+          "arc": {
+            "radius": 1114.6,
+            "sweep": 12.0916
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "removable",
+  "source": "Märklin: length 236,1 mm, the slim turnout's length. The slim family's geometry throughout - R9 = 1114,6 mm at 12,1°, as articles 24711/24712 and 24912. The slip roads are what fix the angle. A slip arc of radius R joins the two roads only when tan(angle/2) = L/(2R), so holding both published figures - the length and R2/R9 - leaves the angle no freedom. It comes out at the value the catalogue prints rounded, the same signature as the turnouts (24,2965° printed 24,3°; 12,0929° printed 12,1°). Using the printed angle instead would leave the fourth road missing its port by 0,2 mm, which the library's own consistency check rejects - correctly. Its ballast shoulder comes off on the diverging side, as on the slim turnouts. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["slip", "double-slip"]
+}

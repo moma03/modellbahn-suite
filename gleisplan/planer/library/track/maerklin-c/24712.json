@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24712",
+  "system": "maerklin-c",
+  "article": "24712",
+  "name": {
+    "en": "Slim turnout right, 236.1 mm, R9 = 1114.6 mm, 12.1°",
+    "de": "Schlanke Weiche rechts, Länge 236,1 mm, R9 = 1114,6 mm, 12,1°"
+  },
+  "kind": "turnout",
+  "origin": "a",
+  "states": ["straight", "diverging"],
+  "defaultState": "straight",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 236.1
+        }
+      ]
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "diverging",
+      "segments": [
+        {
+          "arc": {
+            "radius": 1114.6,
+            "sweep": 12.1
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "removable",
+  "mirror": "maerklin-c/24711",
+  "assertPorts": {
+    "b": {
+      "x": 236.1,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24712 | Length 236.1 mm is the published figure, corroborated by article 24236, whose own catalogue name is \"Länge der schlanken Weiche\". The diverging road is taken to be R9 = 1114,6 mm / 12,1° - the geometry of article 24912, which exists in the range only as this turnout's matching curve, exactly as 24224 (R2 24,3°) matches 24611. That last step is an inference from the range's internal geometry rather than a figure read off a catalogue page, so this entry stays unverified until someone checks the branch radius directly. Corroborated by the range's own geometry: two of these facing each other across a 70,8 mm straight (24071, whose ballast shoulder is removable for exactly such a crossover) give 64,37 mm against Märklin's published 64,3 mm parallel spacing - the same rounding residual as the standard turnout, whose 77,500 mm falls at 24,2965° and is printed 24,3°. The ballast shoulder on the diverging side comes off - that is what the piece is for, and without recording it the overlap check reports every track laid where this turnout is designed to accept one.",
+  "verified": false,
+  "tags": ["turnout", "right", "slim", "r9"]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24071",
+  "system": "maerklin-c",
+  "article": "24071",
+  "name": {
+    "en": "Straight track, 70.8 mm",
+    "de": "Gerades C-Gleis, Länge 70,8 mm (Böschung abnehmbar)"
+  },
+  "kind": "straight",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 70.8
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "removable",
+  "assertPorts": {
+    "b": {
+      "x": 70.8,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24071",
+  "verified": true,
+  "tags": ["straight"]
+}

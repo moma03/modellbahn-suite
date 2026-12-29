@@ -1,0 +1,64 @@
+.kachel,.stelltisch{--feld:#9d9e99;--bahnsteig:#7c7d77;--bue:#5a5b55;--band:#131313;--aus:#3d3e3b;--aus-rand:#242422;--gelb:#f7d94c;--weiss:#f6f4ea;--rot:#ec4230;--gruen:#45d860;--taste:#171717;--taste-rand:#62635e;--grau-taste:#a6a7a2;--grau-taste-rand:#3f403c;--punkt-rot:#cc2c21;--punkt-gelb:#e6bc2c;--schild:#f3f2eb;--schild-rand:#6a6b66;--schrift:#151515;--gtm-aus:#a9aaa5;--zaehler:#f4f3ec;--blau:#4f8cff;--strasse:#7b7c76;--gtf-blau:#2f4fae;--gtf-rot:#df3a2c;--gtf-gruen:#5aa843;--gtf-dunkelgruen:#33833c;--gtf-dunkelgrau:#4d4e4c;--gtf-grau:#9b9c97;--gtf-gelb:#dcbd36;--gtf-braun:#5b2320;--gtf-hellgrau:#c4c5c0;--gtf-beige:#d6d6c2;}
+.feld{fill:var(--feld)}
+.feld.gtf-blau{fill:var(--gtf-blau)}
+.feld.gtf-rot{fill:var(--gtf-rot)}
+.feld.gtf-gruen{fill:var(--gtf-gruen)}
+.feld.gtf-dunkelgruen{fill:var(--gtf-dunkelgruen)}
+.feld.gtf-dunkelgrau{fill:var(--gtf-dunkelgrau)}
+.feld.gtf-grau{fill:var(--gtf-grau)}
+.feld.gtf-gelb{fill:var(--gtf-gelb)}
+.feld.gtf-braun{fill:var(--gtf-braun)}
+.feld.gtf-hellgrau{fill:var(--gtf-hellgrau)}
+.feld.gtf-beige{fill:var(--gtf-beige)}
+.bahnsteig{fill:var(--bahnsteig)}
+.kette{fill:var(--schild)}
+.pfeil-marke{fill:var(--schild);stroke:#2a2a28;stroke-width:.3;stroke-linejoin:round}
+.kante-licht{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.5}
+.kante-schatten{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:.5}
+.band{fill:none;stroke:var(--band);stroke-width:5;stroke-linejoin:round}
+.band-duenn{fill:none;stroke:var(--band);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mast{fill:none;stroke:var(--band);stroke-width:1.3}
+.voll{fill:var(--band)}
+.bue-streifen{fill:var(--bue)}
+.m{fill:var(--aus);stroke:var(--aus-rand);stroke-width:.25}
+.ms{fill:none;stroke:var(--aus);stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+.m.gelb{fill:var(--gelb);stroke:var(--gelb)}
+.m.weiss{fill:var(--weiss);stroke:var(--weiss)}
+.m.rot{fill:var(--rot);stroke:var(--rot)}
+.m.gruen{fill:var(--gruen);stroke:var(--gruen)}
+.m.blau{fill:var(--blau);stroke:var(--blau)}
+.m.gelb,.m.weiss,.m.rot,.m.gruen,.m.blau{stroke-opacity:.45;stroke-width:.9}
+.ms.gelb{stroke:var(--gelb)}.ms.weiss{stroke:var(--weiss)}.ms.rot{stroke:var(--rot)}
+.m.gtm{fill:var(--gtm-aus);stroke:#2c2c2a;stroke-width:.25;stroke-opacity:1}
+.m.gtm.gelb{fill:var(--gelb)}.m.gtm.rot{fill:var(--rot)}.m.gtm.weiss{fill:var(--weiss)}
+.blink{animation:blinken 1s steps(1,end) infinite}
+.ms.blink{animation-name:blinken-strich}
+@keyframes blinken{50%{fill:var(--aus);stroke:var(--aus-rand);stroke-opacity:1;stroke-width:.25}}
+@keyframes blinken-strich{50%{stroke:var(--aus)}}
+.taste{cursor:pointer}
+.wt{fill:var(--taste);stroke:var(--taste-rand);stroke-width:.5}
+.gtaste{fill:var(--grau-taste);stroke:var(--grau-taste-rand);stroke-width:.45}
+.punkt-rot{fill:var(--punkt-rot)}.punkt-gelb{fill:var(--punkt-gelb)}
+.glanz{fill:#fff;opacity:.2;pointer-events:none}
+.taste.zu .ring{stroke:var(--rot);stroke-width:1.1}
+.taste.selbst .ring{stroke:var(--gruen);stroke-width:1.1}
+.taste.gewaehlt .ring{stroke:var(--weiss);stroke-width:1;animation:blinken-ring .5s steps(1,end) infinite}
+@keyframes blinken-ring{50%{stroke:var(--aus-rand)}}
+.schild{fill:var(--schild);stroke:var(--schild-rand);stroke-width:.3}
+.schrift,.schrift-gross,.schrift-gt,.schrift-gtm,.zw-ziffer{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schrift{font-size:3.6px;fill:var(--schrift)}
+.schrift-gross{font-size:5.2px;fill:var(--schrift)}
+.schrift-gt{font-size:2.9px;fill:var(--schrift)}
+.schrift-gtm{font-size:2.6px;fill:var(--schrift)}
+.zw-gehaeuse{fill:var(--zaehler);stroke:#2a2a28;stroke-width:.35}
+.zw-strich{stroke:#2a2a28;stroke-width:.3}
+.zw-ziffer{font-family:"Courier New",Courier,monospace;font-size:4.6px;fill:#141414}
+.strasse{fill:var(--strasse)}
+.zn-feld{fill:#fbfaf5;stroke:#2a2a28;stroke-width:.35}
+.zn-ziffer{font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:6.4px;fill:#d8261b;
+  fill-opacity:.35;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schraffur{fill:none;stroke:#3a3b38;stroke-width:.45}
+.rahmen-dunkel{fill:#6a6b66;stroke:#1d1d1c;stroke-width:.8}
+.drehknopf{fill:#e9e8e1;stroke:#1d1d1c;stroke-width:.7}
+.gelaender{fill:none;stroke:var(--band);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.tunnelwand{fill:none;stroke:var(--band);stroke-width:1;stroke-dasharray:2.2 1.4}

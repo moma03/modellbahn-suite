@@ -1,0 +1,27 @@
+/* Stellwerk – der bedienbare Tisch: Rahmen, Zoom und Gruppentastenleiste.
+ * Gemeinsam für den Stelltisch und den Probebetrieb im Editor, damit beide gleich aussehen. */
+.tischrahmen.bedienbar{flex:1;min-width:0;min-height:0;display:flex;position:relative;-webkit-overflow-scrolling:touch}
+.tischrahmen.bedienbar>svg{flex:none;margin:auto;width:600px}
+/* Zoom, unten rechts über dem Plan */
+.zoom{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:12px;display:flex;gap:2px;padding:3px;border-radius:12px;
+  background:#0f1110d9;box-shadow:0 2px 12px #0006;z-index:5}
+.zoom button{background:none;border:0;color:#eaeee6;width:48px;min-height:48px;padding:0;border-radius:9px}
+@media (hover:hover){.zoom button:hover:not(:disabled){background:#ffffff1f}}
+/* Gruppentastenleiste oben: höchstens gut eine Reihe hoch, der Rest wird geschoben */
+.leistenzeile{display:none;flex:none;background:linear-gradient(#3e3f3d,#2d2e2c);border-bottom:1px solid #1a1a19}
+.leistenzeile.fest{display:flex}
+.leisten-rahmen{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:6px 10px}
+.leistenzoom{flex:none;display:flex;align-items:center;padding-right:max(4px,env(safe-area-inset-right));border-left:1px solid #1a1a19}
+.leistenzoom button{background:none;border:0;color:#eaeee6;width:44px;min-height:48px;padding:0;border-radius:9px}
+@media (hover:hover){.leistenzoom button:hover{background:#ffffff1f}}
+.stelltisch .taste-ersatz,.stelltisch.ohne-tasten .taste-hg,.stelltisch.ohne-tasten .taste-feld{display:none}
+.stelltisch.ohne-tasten .taste-ersatz{display:inline}
+/* Züge im Probebetrieb: farbige Wagen über dem Gleis; Tasten darunter bleiben bedienbar */
+.zuege{pointer-events:none}
+.zuege path{fill:none;stroke-linejoin:round}
+.zug-rand{stroke:#0f1110;stroke-width:11.5}
+.zug-lok,.zug-wagen{stroke:var(--zug);stroke-width:9.5}
+.zug-wagen{stroke:color-mix(in srgb,var(--zug) 72%,#fff)}
+.zug-dach{stroke:#ffffff59;stroke-width:3.4}
+.zug-licht{stroke:#fff7c2;stroke-width:6.5}
+.leisten-rahmen svg{display:block;height:auto;user-select:none;-webkit-user-select:none;margin:0 auto}

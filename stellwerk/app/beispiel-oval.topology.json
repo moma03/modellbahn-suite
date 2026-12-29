@@ -1,0 +1,296 @@
+{
+  "$schema": "../topology.schema.json",
+  "format": "omrp-topology",
+  "formatVersion": 1,
+  "generator": "Open Model Railway Planner - hand-written example",
+  "exportedAt": "2026-10-12T10:00:00Z",
+  "name": "Oval with a passing loop",
+  "systems": [
+    {
+      "id": "maerklin-c",
+      "currentSystem": "ac-3-rail"
+    }
+  ],
+  "nodes": [
+    {
+      "type": "turnout",
+      "id": "p1",
+      "piece": "maerklin-c/24612",
+      "article": "24612",
+      "name": "Turnout right, 188.3 mm, R2 = 437.5 mm, 24.3°",
+      "ports": [
+        {
+          "name": "a",
+          "at": {
+            "x": 1000,
+            "y": 500,
+            "angle": 180
+          }
+        },
+        {
+          "name": "b",
+          "at": {
+            "x": 1188.3,
+            "y": 500,
+            "angle": 0
+          }
+        },
+        {
+          "name": "c",
+          "at": {
+            "x": 1180.04,
+            "y": 538.76,
+            "angle": 24.3
+          }
+        }
+      ],
+      "routes": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "lengthMm": 188.3,
+          "turnDeg": 0
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "lengthMm": 185.55,
+          "turnDeg": 24.3
+        }
+      ],
+      "states": [
+        "straight",
+        "diverging"
+      ],
+      "defaultState": "straight",
+      "addresses": [
+        1
+      ]
+    },
+    {
+      "type": "turnout",
+      "id": "p6",
+      "piece": "maerklin-c/24611",
+      "article": "24611",
+      "name": "Turnout left, 188.3 mm, R2 = 437.5 mm, 24.3°",
+      "ports": [
+        {
+          "name": "a",
+          "at": {
+            "x": 2113.2,
+            "y": 500,
+            "angle": 0
+          }
+        },
+        {
+          "name": "b",
+          "at": {
+            "x": 1924.9,
+            "y": 500,
+            "angle": 180
+          }
+        },
+        {
+          "name": "c",
+          "at": {
+            "x": 1933.16,
+            "y": 538.76,
+            "angle": 155.7
+          }
+        }
+      ],
+      "routes": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "lengthMm": 188.3,
+          "turnDeg": 0
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "lengthMm": 185.55,
+          "turnDeg": -24.3
+        }
+      ],
+      "states": [
+        "straight",
+        "diverging"
+      ],
+      "defaultState": "straight",
+      "addresses": [
+        2
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "p1.a~p6.a",
+      "from": {
+        "node": "p1",
+        "port": "a"
+      },
+      "to": {
+        "node": "p6",
+        "port": "a"
+      },
+      "lengthMm": 3375.25,
+      "pieces": [
+        "p29",
+        "p28",
+        "p27",
+        "p26",
+        "p25",
+        "p24",
+        "p23",
+        "p22",
+        "p21",
+        "p20",
+        "p19",
+        "p18",
+        "p17",
+        "p16",
+        "p15",
+        "p14",
+        "p13",
+        "p12",
+        "p11"
+      ]
+    },
+    {
+      "id": "p1.b~p6.b",
+      "from": {
+        "node": "p1",
+        "port": "b"
+      },
+      "to": {
+        "node": "p6",
+        "port": "b"
+      },
+      "lengthMm": 736.6,
+      "pieces": [
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    {
+      "id": "p1.c~p6.c",
+      "from": {
+        "node": "p1",
+        "port": "c"
+      },
+      "to": {
+        "node": "p6",
+        "port": "c"
+      },
+      "lengthMm": 731.1,
+      "pieces": [
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "signal": "db/hp-light",
+      "name": "Colour-light home signal (Hp)",
+      "kind": "home",
+      "form": "light",
+      "aspects": [
+        "hp0",
+        "hp1",
+        "hp2"
+      ],
+      "addresses": [
+        21,
+        22
+      ],
+      "location": {
+        "edge": "p1.b~p6.b",
+        "atMm": 700,
+        "direction": "forward",
+        "side": "right"
+      }
+    },
+    {
+      "id": "s2",
+      "signal": "db/hp-light",
+      "name": "Colour-light home signal (Hp)",
+      "kind": "home",
+      "form": "light",
+      "aspects": [
+        "hp0",
+        "hp1",
+        "hp2"
+      ],
+      "addresses": [
+        23,
+        24
+      ],
+      "location": {
+        "edge": "p1.c~p6.c",
+        "atMm": 690,
+        "direction": "forward",
+        "side": "right"
+      }
+    },
+    {
+      "id": "s3",
+      "signal": "db/hp-light",
+      "name": "Colour-light home signal (Hp)",
+      "kind": "home",
+      "form": "light",
+      "aspects": [
+        "hp0",
+        "hp1",
+        "hp2"
+      ],
+      "addresses": [
+        25,
+        26
+      ],
+      "location": {
+        "edge": "p1.b~p6.b",
+        "atMm": 40,
+        "direction": "backward",
+        "side": "right"
+      }
+    },
+    {
+      "id": "s4",
+      "signal": "maerklin/76491",
+      "name": "Colour-light home signal (block signal)",
+      "kind": "home",
+      "form": "light",
+      "aspects": [
+        "hp0",
+        "hp1"
+      ],
+      "addresses": [],
+      "location": null
+    }
+  ],
+  "features": [
+    {
+      "id": "p19",
+      "kind": "contact",
+      "piece": "maerklin-c/24995",
+      "article": "24995",
+      "addresses": [],
+      "location": {
+        "edge": "p1.a~p6.a",
+        "fromMm": 1773.47,
+        "toMm": 1867.67
+      }
+    }
+  ]
+}

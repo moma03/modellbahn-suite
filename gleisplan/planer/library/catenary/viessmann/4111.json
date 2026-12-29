@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "viessmann/4111",
+  "vendor": "Viessmann",
+  "article": "4111",
+  "name": {
+    "en": "Feed mast",
+    "de": "Anschlussmast"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 99,
+  "offsetMm": 34,
+  "baseWidthMm": 10,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-h-profile.svg",
+  "topIcon": "icons/top/mast-h-profile.svg",
+  "source": "https://viessmann-modell.com/sortiment/spur-h0/oberleitung/ — Höhe 9,9 cm, Ausladung 3,4 cm.",
+  "verified": true
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 64" width="26" height="64">
+  <title>Colour-light block signal with distant signal on the mast (H/V, Bauart 69)</title>
+  <!-- Märklin 76495: the short block screen (green over red) on top, the
+       distant-signal screen for the next signal below it on the same mast. -->
+  <rect x="11.8" y="18" width="2.4" height="42" fill="#57534e"/>
+  <rect x="8" y="59" width="10" height="4" rx="1" fill="#3f6212"/>
+  <polygon points="17.4,2 8.6,2 7.1,3.5 7.1,19.5 18.9,19.5 18.9,3.5" fill="#18181b"/>
+  <g stroke="#3f3f46" stroke-width="0.5">
+    <circle cx="13" cy="7.6" r="2.2" fill="#16a34a"/>
+    <circle cx="13" cy="14.4" r="2.2" fill="#dc2626"/>
+  </g>
+  <polygon points="14.62,33.54 6.28,41.88 6.25,44.69 8.58,47.02 11.43,47.02 19.76,38.68 19.76,35.77 17.5,33.51" fill="#18181b"/>
+  <g stroke="#3f3f46" stroke-width="0.5">
+    <circle cx="15.15" cy="36.49" r="1.4" fill="#facc15"/>
+    <circle cx="17.85" cy="36.49" r="1.4" fill="#16a34a"/>
+    <circle cx="7.9" cy="43.6" r="1.4" fill="#facc15"/>
+    <circle cx="10.6" cy="43.6" r="1.4" fill="#16a34a"/>
+  </g>
+</svg>

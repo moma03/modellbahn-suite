@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "db/vr-form",
+  "system": "db",
+  "name": {
+    "en": "Semaphore distant signal (Vr)",
+    "de": "Formvorsignal"
+  },
+  "scale": "H0",
+  "kind": "distant",
+  "form": "semaphore",
+  "aspects": [
+    {
+      "id": "vr0",
+      "name": {
+        "en": "Vr 0 — expect stop, disc face on",
+        "de": "Vr 0 — Halt erwarten, Scheibe flach"
+      },
+      "colours": ["yellow"]
+    },
+    {
+      "id": "vr1",
+      "name": {
+        "en": "Vr 1 — expect proceed, disc edge on",
+        "de": "Vr 1 — Fahrt erwarten, Scheibe hochkant"
+      },
+      "colours": ["green"]
+    }
+  ],
+  "heightMm": 46,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/vr-form.svg",
+    "schematic": "icons/vr-form.panel.svg"
+  },
+  "vendor": null,
+  "article": null,
+  "source": "Aspects: DB Richtlinie 301 (Signalbuch) — the disc turns face on for Vr 0 and edge on for Vr 1. The colours recorded here are the night indications the same signal shows through its lamp. Height and offset are prototype dimensions divided by 87: about 4.0 m tall, about 3.0 m from track centre. Base width is model practice, not a catalogue figure.",
+  "verified": false
+}

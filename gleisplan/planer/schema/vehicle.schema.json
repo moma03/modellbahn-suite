@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "de": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "coach",
+        "wagon",
+        "locomotive",
+        "railcar"
+      ]
+    },
+    "lengthOverBuffersMm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "bodyLengthMm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "bodyWidthMm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pivotSpacingMm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "bogieWheelbaseMm": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0
+    },
+    "minRadiusMm": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verified": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "scale",
+    "kind",
+    "lengthOverBuffersMm",
+    "bodyLengthMm",
+    "bodyWidthMm",
+    "pivotSpacingMm",
+    "source"
+  ],
+  "additionalProperties": false
+}

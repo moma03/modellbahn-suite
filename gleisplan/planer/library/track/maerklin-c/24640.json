@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24640",
+  "system": "maerklin-c",
+  "article": "24640",
+  "name": {
+    "en": "Crossing, 188.3 mm, 24.3°",
+    "de": "Kreuzung, Länge 188,3 mm, 24,3°"
+  },
+  "kind": "crossing",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 188.3
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "segments": [
+        {
+          "line": 188.3
+        }
+      ],
+      "at": {
+        "x": 8.3344,
+        "y": 38.7286,
+        "angle": 155.7103
+      }
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "source": "The 24624 double slip without its moving parts: the same two roads at the same angle, with no slips between them. A crossing is two straights of equal length meeting at their midpoints, so its four ends sit L*sin(angle) apart across the piece. Both standard crossings come out at 77,5 mm - the C-track parallel spacing - which is what makes them the pieces for two parallel routes to cross, and is a check on this construction rather than an assumption in it. The angle is the double slip's exact one rather than the printed 24,3°, because the two have to occupy a plan identically - a crossing swapped for its slip must not move anything downstream of it. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["crossing"]
+}

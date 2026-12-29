@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76481",
+  "system": "db",
+  "name": {
+    "en": "Colour-light distant signal with additional light",
+    "de": "Lichtvorsignal mit Zusatzlicht"
+  },
+  "scale": "H0",
+  "kind": "distant",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "vr0",
+      "name": {
+        "en": "Vr 0 — expect stop",
+        "de": "Vr 0 — Halt erwarten"
+      },
+      "colours": ["yellow", "yellow"]
+    },
+    {
+      "id": "vr1",
+      "name": {
+        "en": "Vr 1 — expect clear",
+        "de": "Vr 1 — Fahrt erwarten"
+      },
+      "colours": ["green", "green"]
+    },
+    {
+      "id": "vr2",
+      "name": {
+        "en": "Vr 2 — expect slow",
+        "de": "Vr 2 — Langsamfahrt erwarten"
+      },
+      "colours": ["green", "yellow"]
+    },
+    {
+      "id": "zs3v",
+      "name": {
+        "en": "Additional light — shortened braking distance",
+        "de": "Zusatzlicht — verkürzter Bremsweg"
+      },
+      "colours": ["white", "yellow", "yellow"]
+    }
+  ],
+  "heightMm": 46,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/vr-zusatz.svg",
+    "schematic": "icons/vr-light.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76481",
+  "source": "Märklin 76481, Lichtvorsignal mit Zusatzlicht. Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Height and offset are prototype dimensions divided by 87 rather than catalogue figures, and the base width is model practice - all three still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

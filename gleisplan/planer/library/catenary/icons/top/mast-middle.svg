@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>Centre mast, from above</title>
+  <!-- Stands between two roads and carries both, so its footprint is drawn with
+       a stub each way; the brackets themselves are drawn out to the two pins. -->
+  <rect x="7" y="7" width="10" height="10" fill="#ffffff" stroke="#4b5563" stroke-width="1.6"/>
+  <path d="M12 2 V7 M12 17 V22" stroke="#4b5563" stroke-width="1.4"/>
+  <path d="M7 7 L17 17 M17 7 L7 17" stroke="#4b5563" stroke-width="1"/>
+</svg>

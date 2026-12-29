@@ -1,0 +1,14 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: "What happened, and what did you expect?"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Command station and firmware, placeholder: "Z21 1.43, DCC-EX 5.4, Märklin 60116 with MS2 5.6, simulation"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Device and browser, placeholder: "iPad, Safari 26"}
+  - type: textarea
+    attributes: {label: Log, description: "Please remove passwords and addresses first.", render: text}

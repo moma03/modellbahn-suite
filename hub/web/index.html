@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Modellbahn">
+<meta name="theme-color" content="#272b28">
+<title>Modellbahn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="icon" href="symbol-180.png">
+<link rel="stylesheet" href="/gemeinsam/suite.css">
+<link rel="stylesheet" href="hub.css">
+<script src="/gemeinsam/suite.js"></script>
+
+<header id="leiste">
+  <div class="seite links">
+    <button type="button" id="layout-knopf" aria-haspopup="true"></button>
+    <button type="button" id="module-knopf" aria-haspopup="true"></button>
+  </div>
+  <div id="strom">
+    <button type="button" id="stopp" aria-label="STOPP: Gleisspannung aus"><span class="achteck" aria-hidden="true"></span><span class="wort"><b>STOPP</b><small id="stopp-stand">Stand unbekannt</small></span></button>
+    <button type="button" id="los" hidden aria-label="Fahrt frei: zum Einschalten gedrückt halten"><span class="pfeil" aria-hidden="true"></span><span class="wort"><b>Fahrt frei</b><small>Gleis aus · halten</small></span></button>
+  </div>
+  <div class="seite rechts">
+    <span id="zeichen"></span>
+    <button type="button" id="menue-knopf" class="nur-icon" aria-label="Menü" aria-haspopup="true"></button>
+  </div>
+</header>
+<div id="banner" role="status" hidden></div>
+<div id="anordnen" hidden></div>
+<main id="rahmen"><div id="buehne"></div></main>
+<nav id="reiter" hidden aria-label="Module"></nav>
+<div id="schutz" hidden></div>
+<script src="hub.js"></script>

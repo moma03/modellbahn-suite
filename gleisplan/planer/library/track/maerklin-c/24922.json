@@ -1,0 +1,35 @@
+{
+  "id": "maerklin-c/24922",
+  "system": "maerklin-c",
+  "article": "24922",
+  "name": {
+    "en": "Transition track to K-track, 180 mm",
+    "de": "Übergangsgleis zum K-Gleis, Länge 180 mm"
+  },
+  "kind": "straight",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 180
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "assertPorts": {
+    "b": {
+      "x": 180,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24922 — Übergangsgleis zum K-Gleis, Länge 180 mm: the one article that joins C-track to K-track. Length is Märklin's own; the roadbed width is the C-track figure, since that is the end it presents to a C-track plan.",
+  "verified": false,
+  "tags": ["straight", "transition"],
+  "transitionTo": "maerklin-k",
+  "$schema": "../../../schema/track-piece.schema.json"
+}

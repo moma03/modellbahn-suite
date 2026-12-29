@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stellwerk">
+<link rel="icon" href="data:,">
+<title>Start – Stellwerk</title>
+<!-- Vorlage: app/baue.py setzt CSS, Skripte, Kacheln und Demo-Spurplan ein → ../index.html -->
+<style>
+/*{{SEITE_CSS}}*/
+/*{{KACHEL_CSS}}*/
+main{max-width:1180px;padding-top:18px}
+/* Die eigene Anlage als lebendes Miniaturbild auf dem dunklen Pult – das Ganze ist ein Link zum Stelltisch */
+.hero{display:block;color:inherit;text-decoration:none;border-radius:18px}
+.konsole{position:relative;background:linear-gradient(#3e3f3d,#2d2e2c);border:1px solid #1a1a19;border-radius:18px;padding:clamp(10px,2vw,22px);
+  box-shadow:inset 0 1px 0 #ffffff1a,var(--schatten)}
+.konsole svg{display:block;width:100%;height:auto;max-height:clamp(150px,44dvh,480px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.beispiel{position:absolute;top:10px;left:12px;background:var(--schild);color:var(--schild-text);border:1px solid #6a6b66;border-radius:3px;padding:2px 10px;font-size:13px;font-weight:650}
+.hero-zeile{position:relative;display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.hero-zeile h1{margin:0;flex:1;min-width:12ch}
+.hero-zeile .knopf{min-height:52px;padding:0 26px;font-size:17px}
+@media (hover:hover){.hero:hover .knopf{border-color:var(--rand2)}}
+/* Der Weg zur laufenden Anlage: ein Gleis, fünf Stationen */
+.weg{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.weg li{position:relative;padding-top:44px;text-align:center}
+.weg li::before,.weg li::after{content:"";position:absolute;top:15px;height:14px;width:50%;background:#131313}
+.weg li::before{left:0}.weg li::after{left:50%}
+.weg li:first-child::before{border-radius:7px 0 0 7px}.weg li:last-child::after{border-radius:0 7px 7px 0}
+/* beleuchtet: gelbe Striche im schwarzen Band, wie die Ausleuchtung der Kacheln */
+.weg li[data-ein]::before,.weg li[data-aus]::after{background:repeating-linear-gradient(90deg,var(--akzent) 0 15px,#0000 15px 20px) 0 50%/100% 8px no-repeat,#131313}
+.weg a{display:block;color:inherit;text-decoration:none;padding:0 6px 10px;min-height:var(--tipp);border-radius:var(--r)}
+@media (hover:hover){.weg a:hover .schild{border-color:var(--text)}}
+.marke{position:absolute;top:7px;left:50%;translate:-50% 0;z-index:2;width:30px;height:30px;border-radius:50%;background:#131313;border:3px solid var(--rand2);
+  display:grid;place-items:center;color:var(--auf-akzent)}
+.marke .icon{width:18px;height:18px;stroke-width:3}
+li[data-fertig] .marke{background:var(--akzent);border-color:#131313}
+li[data-fertig] .marke::after{content:none}
+li:not([data-fertig]) .marke .icon{display:none}
+li[data-naechste] .marke{border-color:var(--akzent)}
+@media (prefers-reduced-motion:no-preference){li[data-naechste] .marke{animation:blinkt 2.4s ease-in-out infinite}}
+@keyframes blinkt{50%{background:var(--akzent);border-color:var(--akzent)}}
+.schild{display:inline-block;background:var(--schild);color:var(--schild-text);border:1px solid #6a6b66;border-radius:3px;padding:4px 14px;font-weight:650;font-size:16px}
+.stat{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--text2);text-wrap:balance}
+.stat.achtung{color:var(--akzent-text);font-weight:600}
+.anlage-zeile{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:10px 0 0;color:var(--text2)}
+.anlage-zeile b{color:var(--text)}
+.anlage-zeile a{display:inline-flex;align-items:center;min-height:var(--tipp);padding:0 4px}
+.leise{margin:30px 0 0;text-align:center;color:var(--text2)}
+.leise a{display:inline-block;padding:10px 6px}
+@media (orientation:portrait),(max-width:700px){
+  .weg{display:block;margin-top:26px}
+  .weg li{padding:0 0 0 64px;text-align:left;min-height:76px}
+  .weg li::before,.weg li::after{left:17px;width:14px;border-radius:0!important}
+  .weg li::before{top:0;height:26px}.weg li::after{top:26px;height:auto;bottom:0}
+  .weg li:first-child::before{border-radius:7px 7px 0 0!important}.weg li:last-child::after{border-radius:0 0 7px 7px!important}
+  .weg li[data-ein]::before,.weg li[data-aus]::after{background:repeating-linear-gradient(180deg,var(--akzent) 0 15px,#0000 15px 20px) 50% 0/8px 100% no-repeat,#131313}
+  .weg a{padding:12px 6px 12px 0}
+  .marke{top:11px;left:17px;translate:-8px 0;width:30px;height:30px}
+  .stat{margin-top:4px}
+}
+</style>
+</head>
+<body data-seite="start">
+/*{{KOPF:Start}}*/
+<main>
+  <a class="hero" id="hero" href="Stelltisch.html">
+    <div class="konsole"><svg id="mini" class="stelltisch" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dein Stelltisch, live"></svg><span class="beispiel versteckt" id="beispiel">Beispiel</span></div>
+    <div class="hero-zeile"><h1 id="name">Stelltisch</h1><span class="knopf haupt" id="hero-knopf">Stelltisch öffnen</span></div>
+  </a>
+  <p class="anlage-zeile versteckt" id="anlage-zeile"><span>Geladene Anlage: <b id="anlage-name"></b></span><a href="Einstellungen.html#anlagen" id="anlage-link">Anlage wechseln</a></p>
+  <ol class="weg" id="weg" aria-label="Weg zur laufenden Anlage"></ol>
+  <p class="leise">Zum ersten Mal hier? <a href="Hilfe.html#einrichten">Schritt für Schritt einrichten</a></p>
+</main>
+
+<script src="/*{{KACHELN_SRC}}*/"></script>
+<script>/*{{JS:kern.js}}*/</script>
+<script>/*{{JS:gleisnetz.js}}*/</script>
+<script>/*{{JS:selbsttaetig.js}}*/</script>
+<script>/*{{JS:zusatztasten.js}}*/</script>
+<script>/*{{JS:stellwerk.js}}*/</script>
+<script>/*{{JS:stelltisch.js}}*/</script>
+<script>/*{{JS:rahmen.js}}*/</script>
+<script>/*{{JS:anzeige.js}}*/</script>
+<script>
+"use strict";
+const DEMO = /*{{PLAN}}*/null;
+const $ = id => document.getElementById(id);
+const S = {info: null, plan: null, planDatei: null, netz: null, stand: null, mini: null, planKennung: null};
+
+// ---------------------------------------------------------------- Miniatur
+function zeigeMiniatur(plan, beispiel) {
+  const kennung = JSON.stringify(plan).length + plan.name;
+  if (S.planKennung === kennung && S.mini) return;
+  S.planKennung = kennung;
+  const svg = $("mini");
+  S.mini = Stelltisch.erzeuge(svg, plan, KACHELN, {ausgabe: () => {}, gleismelder: true, leiste: document.createElementNS("http://www.w3.org/2000/svg", "svg")});
+  S.mini.setzeAnsicht(true);        // ohne die Zeilen, die nur Gruppentasten tragen
+  if (S.stand && !beispiel) S.mini.stand(S.stand);
+  $("beispiel").classList.toggle("versteckt", !beispiel);
+}
+
+// ---------------------------------------------------------------- Stationen
+const STATIONEN = [
+  {name: "Verbindung", href: "Einstellungen.html#netzwerk"},
+  {name: "Gleisplan", href: "../gleisplan/", planer: true},
+  {name: "Stelltisch", href: "Stelltisch-Editor.html"},
+  {name: "Anlage", href: "Einstellungen.html#anlage"},
+  {name: "Melder", href: "Stelltisch-Editor.html#melder", frei: true},
+];
+
+function berechne() {
+  const pi = !!S.info, plan = S.plan?.spurplan || S.plan, gp = S.info?.gleisplan;
+  const st = STATIONEN.map(s => ({...s, fertig: false, text: "", achtung: false}));
+  if (!pi) return st;
+  // Verbindung
+  const n = S.netz;
+  if (n) {
+    const l = n.lan || {}, w = n.wlan || {}, h = n.hotspot || {};
+    if (h.aktiv) { st[0].text = `Hotspot ${h.ssid || ""}`.trim(); st[0].fertig = true; }
+    else if (l.vorhanden && l.ok) { st[0].text = `Kabel, ${l.adresse || location.hostname}`; st[0].fertig = true; }
+    else if (w.verbunden) { st[0].text = `WLAN ${w.ssid || ""}, ${w.adresse || location.hostname}`.replace(/ ,/, ","); st[0].fertig = true; }
+    else st[0].text = "Keine Verbindung eingerichtet";
+  } else { st[0].text = location.host; st[0].fertig = true; }
+  // Gleisplan
+  if (gp) { st[1].fertig = true; st[1].text = `${gp.name || "Gleisplan"} · geändert ${Anzeige.vor(gp.zeit)}`; }
+  else st[1].text = "noch keiner gezeichnet";
+  if (!S.info.gleisplaner) {          // ohne das Modul Gleisplan führt der Weg über eine Datei im Editor
+    st[1].planer = false;
+    st[1].href = "Stelltisch-Editor.html";
+    if (!gp) st[1].text = "Datei im Editor öffnen";
+  }
+  // Stelltisch
+  if (plan?.felder) {
+    st[2].fertig = true;
+    const felder = plan.felder.filter(f => f.k !== "leer").length;
+    st[2].text = `${felder} Felder`;
+    const basis = S.plan?.editor?.planStand;
+    if (gp && Number.isFinite(basis) && gp.stand > basis) { st[2].text = "Gleisplan geändert – übernehmen"; st[2].achtung = true; }
+  } else st[2].text = "noch nicht gebaut";
+  // Anlage
+  const v = S.stand?.verbindung, a = v?.anbindung || {}, b = v?.bus || {};
+  if (!v) st[3].text = "wird geprüft …";
+  else if (!a.verbunden) st[3].text = `Bahn-Dienst: ${a.text || "getrennt"}`;
+  else if (!b.ok) st[3].text = `${b.name || "Bus"} ${b.text || "nicht bereit"}`;
+  else {
+    st[3].fertig = true;
+    const g = S.stand.gleisspannung;
+    st[3].text = `bereit · Gleisspannung ${g == null ? "unbekannt" : g ? "ein" : "aus"}`;
+    if (b.nur_lesen) st[3].text = `${b.name || "Bus"} liest nur mit`;
+  }
+  // Melder (freiwillig)
+  const abschn = Object.values(plan?.gleisabschnitte || {}).filter(g => g.melder?.length).length;
+  st[4].fertig = abschn > 0;
+  st[4].text = abschn ? `${abschn} Abschnitt${abschn === 1 ? "" : "e"} angelernt` : "keine – geht auch ohne";
+  return st;
+}
+
+function zeichneWeg() {
+  const st = berechne(), offen = st.findIndex(s => !s.fertig), letzte = (offen < 0 ? st.length : offen) - 1;   // beleuchtet bis zur ersten Lücke
+  const naechste = st.findIndex((s, i) => !s.fertig && !s.frei && S.info && i >= 0);
+  $("weg").innerHTML = st.map((s, i) =>
+    `<li${s.fertig ? " data-fertig" : ""}${i === naechste ? " data-naechste" : ""}${i <= letzte ? " data-ein" : ""}${i < letzte ? " data-aus" : ""}>` +
+    `<a href="${s.href}"${s.planer ? " data-gleisplaner" : ""}><span class="marke">${Rahmen.icon("haken")}</span><span class="schild">${s.name}</span>` +
+    `<span class="stat${s.achtung ? " achtung" : ""}">${Kern.esc(s.text)}</span></a></li>`).join("");
+  return {st, naechste};
+}
+
+function zeichneHero(naechste) {
+  const plan = S.plan?.spurplan || S.plan, hero = $("hero"), knopf = $("hero-knopf");
+  if (plan?.felder) {
+    zeigeMiniatur(plan, false);
+    $("name").textContent = plan.name || "Spurplan";
+    hero.href = "Stelltisch.html"; knopf.textContent = "Stelltisch öffnen";
+    return;
+  }
+  zeigeMiniatur(DEMO, true);
+  $("name").textContent = S.info ? "Noch kein Stelltisch" : DEMO.name;
+  if (!S.info) { hero.href = "Stelltisch.html"; knopf.textContent = "Stelltisch öffnen"; return; }
+  // der nächste Schritt: erst zeichnen, dann bauen
+  const zeichnen = !S.info.gleisplan && S.info.gleisplaner;
+  hero.toggleAttribute("data-gleisplaner", !!zeichnen);
+  if (zeichnen) { hero.href = "../gleisplan/"; knopf.textContent = "Gleisplan zeichnen"; }
+  else { hero.href = "Stelltisch-Editor.html"; knopf.textContent = "Stelltisch bauen"; }
+}
+
+async function lade() {
+  if (!Rahmen.amPi) { S.info = null; zeichneHero(); zeichneWeg(); return; }
+  S.info = await Anzeige.holeJson("api/info");
+  if (S.info?.name !== "stellwerk") S.info = null;
+  if (S.info) {
+    let anlagen;
+    [S.plan, S.netz, anlagen] = await Promise.all([S.info.spurplan ? Anzeige.holeJson("api/spurplan") : null, Anzeige.holeJson("/api/netz/stand"),
+                                                    Anzeige.holeJson("api/anlagen")]);
+    const a = anlagen?.anlagen?.find(x => x.aktiv);
+    $("anlage-zeile").classList.toggle("versteckt", !a);
+    if (a) {
+      $("anlage-name").textContent = a.name;
+      $("anlage-link").textContent = anlagen.anlagen.length > 1 ? `Anlage wechseln (${anlagen.anlagen.length})` : "Weitere Anlage anlegen";
+    }
+  } else S.plan = S.netz = null;
+  const {naechste} = zeichneWeg();
+  zeichneHero(naechste);
+}
+
+let ladeUhr = 0;
+const spaeter = () => { clearTimeout(ladeUhr); ladeUhr = setTimeout(lade, 400); };
+
+lade().then(() => {
+  if (!S.info) return;
+  Anzeige.strom(m => {
+    if (m.typ === "stand") { S.stand = m; S.mini?.stand(m); zeichneWeg(); }
+    else if (m.typ === "verbindung") { if (S.stand) S.stand.verbindung = m; zeichneWeg(); }
+    else if (m.typ === "gleisspannung") { if (S.stand) S.stand.gleisspannung = m.ein; S.mini?.extern(m); zeichneWeg(); }
+    else if (m.typ === "zubehoer" || m.typ === "melder") S.mini?.extern(m);
+    else if (["spurplan", "gleisplan", "anlage", "anlagen"].includes(m.typ)) spaeter();
+  }, undefined, spaeter);
+  setInterval(() => lade(), 30000);       // Netz und „geändert vor …“ ändern sich ohne Ereignis
+});
+</script>
+</body>
+</html>

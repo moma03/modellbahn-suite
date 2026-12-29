@@ -1,0 +1,23 @@
+# Nur das hier geht in den Bau-Ordner; was fehlt, fehlt einfach im Image.
+*
+!gemeinsam
+!hub
+!fahrpult
+!betriebswerk
+!stellwerk/dienst/stellwerk
+!stellwerk/index.html
+!stellwerk/Stelltisch.html
+!stellwerk/Stelltisch-Editor.html
+!stellwerk/Hilfe.html
+!stellwerk/Einstellungen.html
+!stellwerk/kacheln.js
+!stellwerk/app/*.js
+!stellwerk/app/*.json
+!stellwerk/hilfe
+!gleisplan/__init__.py
+!gleisplan/ablage.py
+!gleisplan/modul.py
+!gleisplan/web
+!ms2/ms2suite
+**/__pycache__
+**/.DS_Store

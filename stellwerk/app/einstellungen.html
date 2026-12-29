@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stellwerk">
+<link rel="icon" href="data:,">
+<title>Einstellungen – Stellwerk</title>
+<!-- Vorlage: app/baue.py setzt CSS und Skripte ein → ../Einstellungen.html -->
+<style>
+/*{{SEITE_CSS}}*/
+main{max-width:1020px;padding-top:18px}
+main>h1{margin-bottom:14px}
+.abschnitte a{display:flex;align-items:center;min-height:40px;padding:6px 15px;border-radius:7px;color:var(--text);text-decoration:none;font-weight:550;font-size:15px;white-space:nowrap}
+.abschnitte a[aria-current]{background:var(--schild);color:var(--schild-text)}
+.abschnitte{position:sticky;top:var(--kopf);z-index:10;margin:0 calc(-1 * max(20px,env(safe-area-inset-left))) 6px;border-radius:0;padding:6px max(20px,env(safe-area-inset-left));
+  background:var(--seite);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.abschnitte::-webkit-scrollbar{display:none}
+section{scroll-margin-top:calc(var(--kopf) + 62px)}
+section>h2{margin-top:26px}
+section:first-of-type>h2{margin-top:6px}
+@media (min-width:900px){
+  .einst{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+  .abschnitte{position:sticky;top:calc(var(--kopf) + 18px);flex-direction:column;margin:0;padding:0;background:none;overflow:visible;gap:2px;z-index:1}
+  section{scroll-margin-top:calc(var(--kopf) + 18px)}
+}
+.zeile:not(:has(.sub))>:nth-child(2){grid-row:1!important}
+.zeile .wert{text-align:right;font-variant-numeric:tabular-nums}
+.zeile .wert.aus{color:var(--fehler);font-weight:600}
+.zeile .wert.ok{color:var(--ok);font-weight:600}
+.zeile label.titel{font-weight:550;display:block}
+.zeile.klick{cursor:pointer}
+.zeile .melder-kanaele{grid-column:1/-1;font-size:14px;color:var(--text2)}
+#netz-rahmen{width:100%;border:0;background:transparent;min-height:260px;display:block}
+.sicherung-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 16px;min-height:58px}
+.sicherung-zeile+.sicherung-zeile{border-top:1px solid var(--rand)}
+.sicherung-zeile .sub{font-size:14px;grid-column:1}
+.sicherung-zeile button{grid-row:1/span 2;grid-column:2}
+.adressen{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.adressen code{background:var(--flaeche2);border:1px solid var(--rand);border-radius:6px;padding:3px 9px}
+/* Anlagen: jede eine aufklappbare Zeile mit Knöpfen und ihren Versionen */
+.anlagen-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.anlagen-kopf p{flex:1;min-width:24ch;margin:0}
+.anlage{border-top:1px solid var(--rand)}
+.anlage:first-child{border-top:0}
+.anlage>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 14px;align-items:center;padding:11px 16px;min-height:62px;cursor:pointer}
+.anlage>summary::-webkit-details-marker{display:none}
+.anlage>summary .titel{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anlage>summary .sub{grid-column:1;font-size:14px}
+.anlage>summary .chev{grid-row:1/span 2;grid-column:3;width:18px;height:18px;transition:rotate .15s;color:var(--text2);rotate:180deg}
+.anlage[open]>summary .chev{rotate:0deg}
+.anlage>summary>button,.anlage>summary>.geladen{grid-row:1/span 2;grid-column:2}
+.geladen{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;background:var(--akzent);color:var(--auf-akzent)}
+.anlage-inhalt{padding:2px 16px 14px}
+.anlage-inhalt .knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.versionen{list-style:none;margin:0;padding:0;border:1px solid var(--rand);border-radius:10px;background:var(--seite)}
+.versionen li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 12px}
+.versionen li+li{border-top:1px solid var(--rand)}
+.versionen .nr{grid-row:1/span 2;font-weight:700;font-variant-numeric:tabular-nums;min-width:3ch;color:var(--text2)}
+.versionen .kommentar{white-space:pre-wrap;overflow-wrap:anywhere}
+.versionen .kommentar.leer{color:var(--text2);font-style:italic}
+.versionen .sub{grid-column:2;font-size:13px}
+.versionen button{grid-row:1/span 2;grid-column:3}
+.versionen .keine{display:block;color:var(--text2);font-size:14px}
+@media (max-width:700px){.zeile{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px}}
+</style>
+</head>
+<body data-seite="einstellungen">
+/*{{KOPF:Einstellungen}}*/
+<main>
+  <h1>Einstellungen</h1>
+  <div class="einst">
+    <nav class="abschnitte" id="abschnitte" aria-label="Abschnitte">
+      <a href="#anlagen" data-nur-pi>Anlagen</a>
+      <a href="#netzwerk" data-nur-pi>Netzwerk</a>
+      <a href="#bedienung">Bedienung</a>
+      <a href="#darstellung">Darstellung</a>
+      <a href="#anlage" data-nur-pi>Gleisbox</a>
+      <a href="#sicherung" data-nur-pi>Sicherung</a>
+      <a href="#ueber">Über</a>
+    </nav>
+    <div>
+      <section id="anlagen" data-nur-pi>
+        <h2>Anlagen</h2>
+        <div class="anlagen-kopf">
+          <p class="sub">Jede Anlage hat ihren eigenen Gleisplan und Stelltisch. Stelltisch, Editor und Gleisplaner arbeiten immer mit der geladenen.</p>
+          <button type="button" id="anlage-neu"><svg class="icon"><use href="#i-plus"/></svg>Neue Anlage</button>
+        </div>
+        <div class="zeilen" id="anlagen-liste"><div class="zeile"><span class="sub">Lade …</span></div></div>
+      </section>
+
+      <section id="netzwerk" data-nur-pi>
+        <h2>Netzwerk</h2>
+        <div id="netz-hinweis" class="meldung versteckt"></div>
+        <iframe id="netz-rahmen" title="Netzwerk" class="versteckt"></iframe>
+      </section>
+
+      <section id="bedienung">
+        <h2>Bedienung</h2>
+        <p class="sub" id="bedienung-ort"></p>
+        <div class="zeilen" id="bedienung-zeilen">
+          <div class="zeile"><label class="titel" for="e-sperre">Ohne Gleisspannung gesperrt</label><input type="checkbox" id="e-sperre" data-k="sperreOhneGleisspannung">
+            <span class="sub">Dann gehen nur STOP/GO, LM und das Zeigen der Weichenlage.</span></div>
+          <div class="zeile"><label class="titel" for="e-halt">Vor FRT und FHT muss das Signal Halt zeigen</label><input type="checkbox" id="e-halt" data-k="haltVorAufloesen">
+            <span class="sub">Wie im Vorbild: erst HaGT, dann auflösen. Aus: FRT und FHT stellen das Signal selbst auf Halt.</span></div>
+          <div class="zeile"><label class="titel" for="e-aufloesung">Auflösen ohne Melder nach (s)</label><input type="number" id="e-aufloesung" data-k="zeitAufloesung" min="0" max="3600" step="1" inputmode="numeric">
+            <span class="sub">Ohne Gleisfreimeldung löst die Fahrstraße nach dieser Zeit auf. 0 = aus.</span></div>
+          <div class="zeile"><label class="titel" for="e-durchrutschweg">Durchrutschweg auflösen nach (s)</label><input type="number" id="e-durchrutschweg" data-k="durchrutschwegZeit" min="0" max="600" step="5" inputmode="numeric">
+            <span class="sub">So lange bleibt er nach der Ankunft des Zuges gesichert. 0 = nur von Hand mit DRGT und FRT.</span></div>
+          <div class="zeile"><label class="titel" for="e-fenster">Zeitfenster für die zweite Taste (s)</label><input type="number" id="e-fenster" data-k="zeitfenster" min="1" max="30" step="1" inputmode="numeric"></div>
+          <div class="zeile"><label class="titel" for="e-ersatz">Ersatzsignal Zs 1 leuchtet (s)</label><input type="number" id="e-ersatz" data-k="ersatzsignalDauer" min="5" max="600" step="5" inputmode="numeric"></div>
+          <div class="zeile"><label class="titel" for="e-flanke">Flankenschutz</label><input type="checkbox" id="e-flanke" data-k="flankenschutz">
+            <span class="sub">Bei Zugstraßen werden Weichen und Gleissperren daneben so gestellt, dass sie von ihr wegführen, und verschlossen. Fehlt der Schutz, bleibt das Signal Halt.</span></div>
+          <div class="zeile"><label class="titel" for="e-fest">Gruppentasten oben in einer Leiste</label><input type="checkbox" id="e-fest" data-k="gruppentastenFest"></div>
+        </div>
+        <button type="button" id="standard">Standard wiederherstellen</button>
+        <a class="sub" style="margin-left:12px" href="Hilfe.html#einstellungen">Was bedeuten diese Einstellungen?</a>
+      </section>
+
+      <section id="darstellung">
+        <h2>Darstellung</h2>
+        <div class="zeilen"><div class="zeile"><span class="titel">Farbschema</span>
+          <div class="wahl" id="thema" role="radiogroup" aria-label="Farbschema">
+            <label><input type="radio" name="thema" value="">Wie das iPad</label>
+            <label><input type="radio" name="thema" value="hell">Hell</label>
+            <label><input type="radio" name="thema" value="dunkel">Dunkel</label>
+          </div></div></div>
+      </section>
+
+      <section id="anlage" data-nur-pi>
+        <h2>Gleisbox und Melder</h2>
+        <div class="zeilen" id="anlage-zeilen"><div class="zeile"><span>Verbinde …</span></div></div>
+      </section>
+
+      <section id="sicherung" data-nur-pi>
+        <h2>Sicherung</h2>
+        <div class="zeilen">
+          <div class="zeile"><span class="titel">Alles sichern</span><a class="knopf" href="api/komplett" download id="sichern"><svg class="icon"><use href="#i-laden"/></svg>Herunterladen</a>
+            <span class="sub">Alle Anlagen mit ihren Versionen und die Einstellungen in einer Datei.</span></div>
+          <div class="zeile"><span class="titel">Sicherung einspielen</span><button type="button" id="einspielen"><svg class="icon"><use href="#i-oeffnen"/></svg>Datei wählen…</button>
+            <span class="sub">Ersetzt alles auf dem Pi durch den Inhalt der Datei.</span></div>
+        </div>
+        <input type="file" id="komplett-datei" accept=".zip,application/zip" hidden>
+        <h3>Frühere Stände der geladenen Anlage</h3>
+        <p class="sub">Legt der Pi von selbst an, bevor er etwas überschreibt – höchstens alle zehn Minuten eine.</p>
+        <div class="zeilen" id="sicherungen"><div class="zeile"><span class="sub">Lade …</span></div></div>
+      </section>
+
+      <section id="ueber">
+        <h2>Über</h2>
+        <div class="zeilen">
+          <div class="zeile"><span class="titel">Version</span><span class="wert" id="version">–</span></div>
+          <div class="zeile" style="display:block"><span class="titel">Adresse</span><span class="adressen" id="adressen"><code></code></span></div>
+          <div class="zeile"><span class="titel">Auf den Home-Bildschirm</span><span></span>
+            <span class="sub">Am iPad in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Dann startet das Stellwerk wie eine App, ohne Adressleiste.</span></div>
+          <div class="zeile nur-allein" data-nur-pi><span class="titel">Hub</span><a class="sub" href="/hub/">Module und Einstellungen</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="frage">
+  <h2 id="frage-titel"></h2>
+  <p id="frage-text"></p>
+  <div class="knoepfe" style="justify-content:flex-end">
+    <button type="button" id="frage-nein">Abbrechen</button>
+    <button type="button" id="frage-ja" class="haupt"></button>
+  </div>
+</dialog>
+
+<script>/*{{JS:kern.js}}*/</script>
+<script>/*{{JS:gleisnetz.js}}*/</script>
+<script>/*{{JS:selbsttaetig.js}}*/</script>
+<script>/*{{JS:zusatztasten.js}}*/</script>
+<script>/*{{JS:stellwerk.js}}*/</script>
+<script>/*{{JS:rahmen.js}}*/</script>
+<script>/*{{JS:anzeige.js}}*/</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const EINST_SPEICHER = "stellwerk-einstellungen";
+const STANDARD = Stellwerk.EINSTELLUNGEN;
+let piDa = false;
+
+/** Ja/Nein-Frage als Dialog; löst mit true/false auf. */
+function frage(titel, text, ja) {
+  $("frage-titel").textContent = titel;
+  $("frage-text").textContent = text;
+  $("frage-ja").textContent = ja;
+  const d = $("frage");
+  d.showModal();
+  return new Promise(fertig => {
+    const zu = wert => { d.close(); $("frage-ja").onclick = $("frage-nein").onclick = d.onclose = null; fertig(wert); };
+    $("frage-ja").onclick = () => zu(true);
+    $("frage-nein").onclick = () => zu(false);
+    d.onclose = () => zu(false);
+  });
+}
+
+// ---------------------------------------------------------------- Abschnittsliste
+function markiereAbschnitt() {
+  const ids = [...document.querySelectorAll("section:not(.versteckt)")].map(s => s.id);
+  let aktuell = ids[0];
+  if (scrollY > 8) for (const id of ids) if ($(id).getBoundingClientRect().top < innerHeight * 0.35) aktuell = id;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) aktuell = ids.at(-1);
+  document.querySelectorAll("#abschnitte a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + aktuell));
+  const a = document.querySelector("#abschnitte a[aria-current]");
+  if (a && $("abschnitte").scrollWidth > $("abschnitte").clientWidth) a.scrollIntoView({block: "nearest", inline: "nearest"});
+}
+addEventListener("scroll", markiereAbschnitt, {passive: true});
+addEventListener("resize", markiereAbschnitt);
+document.addEventListener("click", ev => {            // sanft und ohne die Adresse zu überschreiben
+  const a = ev.target.closest("#abschnitte a");
+  if (!a) return;
+  ev.preventDefault();
+  $(a.hash.slice(1)).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  history.replaceState(null, "", a.hash);
+});
+
+// ---------------------------------------------------------------- Netzwerk
+async function netzwerk() {
+  const hinweis = $("netz-hinweis"), rahmen = $("netz-rahmen");
+  const nein = text => { hinweis.className = "meldung warn"; hinweis.textContent = text; rahmen.classList.add("versteckt"); };
+  const a = await fetch("/api/netz/stand", {cache: "no-store"}).catch(() => null);
+  if (!a || !a.ok) return nein("Die Netzwerk-Einstellungen gibt es hier nicht: der Dienst stellwerk-netz läuft auf diesem Pi nicht.");
+  hinweis.classList.add("versteckt");
+  rahmen.classList.remove("versteckt");
+  rahmen.src = "/netz?eingebettet=1";
+  rahmen.addEventListener("load", () => {
+    try {
+      const doc = rahmen.contentDocument, passe = () => { rahmen.style.height = Math.max(260, doc.documentElement.scrollHeight) + "px"; };
+      passe();
+      new ResizeObserver(passe).observe(doc.documentElement);
+    } catch { rahmen.style.height = "720px"; }      // fremde Herkunft: feste Höhe
+  });
+}
+
+// ---------------------------------------------------------------- Bedienung
+let werte = {...STANDARD}, speicherUhr = 0;
+
+function zeigeWerte() {
+  document.querySelectorAll("#bedienung-zeilen [data-k]").forEach(el => {
+    if (document.activeElement === el) return;          // nicht unter dem Finger überschreiben
+    const v = werte[el.dataset.k];
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+  });
+  $("bedienung-ort").textContent = piDa ? "Gilt für alle Geräte am Pi." : "Gilt nur in diesem Browser.";
+}
+
+function pruefe(w) {
+  const e = {}, zahl = (k, min, max) => { const n = Number(w[k]); if (Number.isFinite(n)) e[k] = Math.min(max, Math.max(min, Math.round(n))); };
+  for (const k of ["sperreOhneGleisspannung", "haltVorAufloesen", "flankenschutz", "gruppentastenFest"]) if (typeof w[k] === "boolean") e[k] = w[k];
+  zahl("zeitAufloesung", 0, 3600);
+  zahl("durchrutschwegZeit", 0, 600);
+  zahl("zeitfenster", 1, 30);
+  zahl("ersatzsignalDauer", 5, 600);
+  return e;
+}
+
+async function speichere() {
+  werte = {...STANDARD, ...pruefe(werte)};
+  try {
+    if (piDa) await Rahmen.api("einstellungen", {methode: "PUT", daten: werte});
+    else Rahmen.merke.setze(EINST_SPEICHER, JSON.stringify(werte));
+    Rahmen.melde("Gespeichert");
+  } catch (fehler) { Rahmen.melde(`Nicht gespeichert: ${fehler.message}`, {art: "fehler"}); }
+}
+
+document.querySelectorAll("#bedienung-zeilen [data-k]").forEach(el => {
+  el.addEventListener("input", () => {
+    if (el.type === "checkbox") werte[el.dataset.k] = el.checked;
+    else if (el.value === "" || !el.validity.valid && Number(el.value) < Number(el.min)) return;
+    else werte[el.dataset.k] = Number(el.value);
+    clearTimeout(speicherUhr);
+    speicherUhr = setTimeout(speichere, el.type === "checkbox" ? 0 : 600);
+  });
+  el.addEventListener("blur", () => zeigeWerte());
+});
+$("standard").onclick = async () => { werte = {...STANDARD}; zeigeWerte(); await speichere(); };
+
+async function ladeBedienung() {
+  let w = null;
+  if (piDa) w = await Anzeige.holeJson("api/einstellungen");
+  else try { w = JSON.parse(Rahmen.merke.lies(EINST_SPEICHER) || "null"); } catch { /* kaputt */ }
+  werte = {...STANDARD, ...pruefe(w || {})};
+  zeigeWerte();
+}
+
+// ---------------------------------------------------------------- Darstellung
+const thema = Rahmen.thema();
+document.querySelectorAll("#thema input").forEach(r => {
+  r.checked = r.value === thema;
+  r.addEventListener("change", () => Rahmen.thema(r.value));
+});
+
+// ---------------------------------------------------------------- Anlage
+const Z = {stand: null, getrennt: false};
+
+function zeigeAnlage() {
+  const s = Z.stand, host = $("anlage-zeilen");
+  if (!s) return host.innerHTML = `<div class="zeile"><span class="sub">${Z.getrennt ? "Der Pi antwortet nicht." : "Verbinde …"}</span></div>`;
+  const v = s.verbindung || {}, a = v.anbindung || {}, b = v.bus || {}, m = v.melder;
+  const zeile = (titel, wert, art = "") => `<div class="zeile"><span class="titel">${titel}</span><span class="wert ${art}">${esc(wert)}</span></div>`;
+  let h = zeile("Bahn-Dienst", a.verbunden ? `verbunden${a.text ? " · " + a.text : ""}` : `getrennt${a.text ? " · " + a.text : ""}`, a.verbunden ? "ok" : "aus");
+  h += zeile("Bus", `${b.name || "Bus"} · ${b.text || (b.ok ? "bereit" : "nicht bereit")}`, b.ok ? "ok" : "aus");
+  h += zeile("Gleisspannung", s.gleisspannung == null ? "unbekannt" : s.gleisspannung ? "ein" : "aus", s.gleisspannung === false ? "aus" : "");
+  h += zeile("Nur lesen", b.nur_lesen ? "ja – Befehle werden nicht gesendet" : "nein", b.nur_lesen ? "aus" : "");
+  h += zeile("Gleismelder", m ? (m.text || (m.verbunden ? "verbunden" : "getrennt")) : "nicht eingerichtet", m && m.verbunden === false ? "aus" : "");
+  for (const n of s.melder || []) {
+    const kanaele = (n.belegt || []).map((x, i) => `Kanal ${i + 1}: ${x === null ? "unbekannt" : x ? "besetzt" : "frei"}`).join(" · ");
+    h += `<div class="zeile"><span class="titel">Melder …${esc(n.adresse.replace(/:/g, "").slice(-4))}</span>` +
+         `<span class="wert ${n.online ? "ok" : "aus"}">${n.online ? "online" : "offline"}${n.rssi != null ? ` · ${n.rssi} dBm` : ""}</span>` +
+         (kanaele ? `<span class="melder-kanaele">${esc(kanaele)}</span>` : "") + `</div>`;
+  }
+  host.innerHTML = h;
+}
+
+function anlage() {
+  Anzeige.strom(m => {
+    Z.getrennt = false;
+    if (m.typ === "stand") Z.stand = m;
+    else if (!Z.stand) return;
+    else if (m.typ === "verbindung") Z.stand.verbindung = m;
+    else if (m.typ === "gleisspannung") Z.stand.gleisspannung = m.ein;
+    else if (m.typ === "melder") {
+      const n = (Z.stand.melder ||= []).find(x => x.adresse === m.adresse);
+      if (n) { n.belegt = n.belegt || []; n.belegt[m.kanal - 1] = m.belegt; }
+    } else if (m.typ === "melderstatus") {
+      const i = (Z.stand.melder ||= []).findIndex(x => x.adresse === m.adresse);
+      if (i >= 0) Z.stand.melder[i] = m; else Z.stand.melder.push(m);
+    } else {
+      if (["anlage", "anlagen", "spurplan", "gleisplan"].includes(m.typ)) anlagenSpaeter();
+      return;
+    }
+    zeigeAnlage();
+  }, () => { Z.getrennt = true; Z.stand = null; zeigeAnlage(); }, () => anlagenSpaeter());
+}
+
+// ---------------------------------------------------------------- Anlagen
+const A = {liste: null, offen: new Set(), versionen: {}};
+let anlagenUhr = 0;
+const anlagenSpaeter = () => { clearTimeout(anlagenUhr); anlagenUhr = setTimeout(() => { ladeAnlagen(); ladeSicherungen(); }, 250); };
+const datum = t => t ? new Date(t * 1000).toLocaleString("de-DE", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"}) : "";
+
+async function ladeAnlagen() {
+  const d = await Anzeige.holeJson("api/anlagen");
+  if (!d) return $("anlagen-liste").innerHTML = `<div class="zeile"><span class="sub">Mehrere Anlagen kann dieser Pi noch nicht – erst die Software erneuern.</span></div>`;
+  A.liste = d;
+  await Promise.all([...A.offen].map(ladeVersionen));
+  zeigeAnlagen();
+}
+
+async function ladeVersionen(id) {
+  A.versionen[id] = await Anzeige.holeJson(`api/anlagen/${id}/versionen`) || [];
+}
+
+function zeigeAnlagen() {
+  const host = $("anlagen-liste");
+  host.innerHTML = A.liste.anlagen.map(a => {
+    const teile = [a.spurplan != null ? `Stelltisch „${esc(a.spurplan || "ohne Namen")}“` : "kein Stelltisch",
+                   a.gleisplan != null ? `Gleisplan „${esc(a.gleisplan || "ohne Namen")}“` : "kein Gleisplan"];
+    if (a.geaendert) teile.push(`geändert ${Anzeige.vor(a.geaendert)}`);
+    teile.push(a.versionen === 1 ? "1 Version" : `${a.versionen} Versionen`);
+    const versionen = A.versionen[a.id];
+    const vListe = !versionen ? `<li><span class="keine">Lade …</span></li>` : !versionen.length
+      ? `<li><span class="keine">Noch keine Version. „Version festhalten“ merkt sich den jetzigen Stand mit einem Kommentar.</span></li>`
+      : versionen.map(v => `<li><span class="nr">${v.nr}</span><span class="kommentar${v.kommentar ? "" : " leer"}">${esc(v.kommentar || "ohne Kommentar")}</span>` +
+          `<button type="button" class="klein" data-tun="zurueck" data-nr="${v.nr}">Wiederherstellen</button>` +
+          `<span class="sub">${datum(v.zeit)}${v.spurplan ? ` · Stelltisch „${esc(v.spurplan_name || "ohne Namen")}“` : ""}${v.gleisplan ? ` · Gleisplan „${esc(v.gleisplan_name || "ohne Namen")}“` : ""}</span></li>`).join("");
+    return `<details class="anlage" data-id="${a.id}"${A.offen.has(a.id) ? " open" : ""}><summary>` +
+      `<span class="titel">${esc(a.name)}</span>` +
+      (a.aktiv ? `<span class="geladen">${Rahmen.icon("haken")}geladen</span>` : `<button type="button" class="klein haupt" data-tun="laden">Laden</button>`) +
+      `<svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span class="sub">${teile.join(" · ")}</span></summary>` +
+      `<div class="anlage-inhalt"><div class="knoepfe">` +
+      `<button type="button" class="klein" data-tun="version"${a.spurplan == null && a.gleisplan == null ? " disabled" : ""}>Version festhalten…</button>` +
+      `<button type="button" class="klein" data-tun="name">Umbenennen…</button>` +
+      `<button type="button" class="klein" data-tun="kopie">Kopie anlegen</button>` +
+      (a.aktiv ? "" : `<button type="button" class="klein gefahr" data-tun="loeschen">Löschen…</button>`) +
+      `</div><ul class="versionen" aria-label="Versionen">${vListe}</ul></div></details>`;
+  }).join("");
+}
+
+$("anlagen-liste").addEventListener("toggle", async ev => {
+  const d = ev.target.closest?.("details.anlage");
+  if (!d) return;
+  const id = d.dataset.id;
+  if (d.open) {
+    A.offen.add(id);
+    if (!A.versionen[id]) { await ladeVersionen(id); zeigeAnlagen(); }
+  } else A.offen.delete(id);
+}, true);
+
+$("anlagen-liste").addEventListener("click", async ev => {
+  const b = ev.target.closest("button[data-tun]");
+  if (!b) return;
+  ev.preventDefault();                                 // in der Zusammenfassung: nicht auf- und zuklappen
+  const id = b.closest("[data-id]").dataset.id, a = A.liste.anlagen.find(x => x.id === id), tun = b.dataset.tun;
+  const versuche = async (fn, gut) => {
+    b.setAttribute("aria-busy", "true");
+    try { const r = await fn(); if (gut) Rahmen.melde(typeof gut === "function" ? gut(r) : gut); }
+    catch (fehler) { Rahmen.melde(fehler.message, {art: "fehler"}); }
+    b.removeAttribute("aria-busy");
+    await ladeAnlagen();
+  };
+  if (tun === "laden") {
+    if (!await frage(`„${a.name}“ laden?`, "Alle Stelltische, der Editor und der Gleisplaner wechseln auf diese Anlage. " +
+        "Eingestellte Fahrstraßen gehen dabei verloren – Weichen und Signale bleiben, wie sie sind.", "Laden")) return;
+    return versuche(() => Rahmen.api(`anlagen/${id}/aktivieren`, {methode: "POST", daten: {}}), `„${a.name}“ geladen`);
+  }
+  if (tun === "version") {
+    const kommentar = await Rahmen.eingabe({titel: "Version festhalten", text: `Merkt sich Stelltisch und Gleisplan von „${a.name}“, wie sie jetzt sind.`,
+                                            ja: "Festhalten", mehrzeilig: true, platzhalter: "Was ist neu? Zum Beispiel: Bahnhof Süd fertig verdrahtet", leerErlaubt: true});
+    if (kommentar === null) return;
+    A.offen.add(id);
+    return versuche(async () => { const r = await Rahmen.api(`anlagen/${id}/versionen`, {daten: {kommentar}}); await ladeVersionen(id); return r; },
+                    r => `Version ${r.version} festgehalten`);
+  }
+  if (tun === "name") {
+    const name = await Rahmen.eingabe({titel: "Anlage umbenennen", wert: a.name, ja: "Umbenennen"});
+    if (name === null || name === a.name) return;
+    return versuche(() => Rahmen.api(`anlagen/${id}`, {methode: "PUT", daten: {name}}));
+  }
+  if (tun === "kopie") {
+    const name = await Rahmen.eingabe({titel: "Kopie anlegen", text: "Kopiert Stelltisch und Gleisplan, wie sie jetzt sind – ohne die Versionen.",
+                                       wert: `${a.name} (Kopie)`, ja: "Anlegen"});
+    if (name === null) return;
+    return versuche(() => Rahmen.api("anlagen", {daten: {name, vorlage: id}}), `„${name}“ angelegt`);
+  }
+  if (tun === "loeschen") {
+    if (!await frage(`„${a.name}“ löschen?`, `Stelltisch, Gleisplan, ${a.versionen} Version${a.versionen === 1 ? "" : "en"} und alle früheren Stände dieser Anlage ` +
+        "sind danach weg. Das lässt sich nicht rückgängig machen – vorher unter „Alles sichern“ herunterladen, wenn du unsicher bist.", "Endgültig löschen")) return;
+    A.offen.delete(id);
+    return versuche(() => Rahmen.api(`anlagen/${id}`, {methode: "DELETE"}), `„${a.name}“ gelöscht`);
+  }
+  if (tun === "zurueck") {
+    const nr = Number(b.dataset.nr), v = A.versionen[id].find(x => x.nr === nr);
+    if (!await frage(`Version ${nr} wiederherstellen?`, `${v.kommentar ? `„${v.kommentar}“ – ` : ""}Stelltisch und Gleisplan von „${a.name}“ werden auf diesen Stand gesetzt. ` +
+        "Der jetzige Stand landet vorher in den früheren Ständen.", "Wiederherstellen")) return;
+    return versuche(() => Rahmen.api(`anlagen/${id}/versionen/${nr}/wiederherstellen`, {daten: {}}), `Version ${nr} wiederhergestellt`);
+  }
+});
+
+$("anlage-neu").onclick = async () => {
+  const name = await Rahmen.eingabe({titel: "Neue Anlage", text: "Beginnt leer. Danach laden und im Gleisplaner oder Editor anfangen.", ja: "Anlegen", platzhalter: "Name, z. B. Messeanlage"});
+  if (name === null) return;
+  try {
+    const r = await Rahmen.api("anlagen", {daten: {name}});
+    A.offen.add(r.id);
+    Rahmen.melde(`„${name}“ angelegt`);
+  } catch (fehler) { Rahmen.melde(fehler.message, {art: "fehler"}); }
+  ladeAnlagen();
+};
+
+// ---------------------------------------------------------------- Sicherung
+const groesse = b => b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`;
+
+async function ladeSicherungen() {
+  const host = $("sicherungen"), liste = await Anzeige.holeJson("api/sicherungen");
+  if (!liste) return host.innerHTML = `<div class="zeile"><span class="sub">Frühere Stände gibt es auf diesem Pi noch nicht.</span></div>`;
+  if (!liste.length) return host.innerHTML = `<div class="zeile"><span class="sub">Noch keine. Vor jedem Überschreiben legt der Pi hier eine Kopie ab.</span></div>`;
+  host.innerHTML = liste.map(s => `<div class="sicherung-zeile"><span class="titel">${s.art === "gleisplan" ? "Gleisplan" : "Stelltisch"}${s.name ? " · " + esc(s.name) : ""}</span>` +
+    `<button type="button" class="klein" data-id="${esc(s.id)}" data-art="${esc(s.art)}">Wiederherstellen</button>` +
+    `<span class="sub">${Anzeige.vor(s.zeit)} · ${groesse(s.groesse)}</span></div>`).join("");
+}
+
+$("sicherungen").addEventListener("click", async ev => {
+  const b = ev.target.closest("button[data-id]");
+  if (!b) return;
+  const art = b.dataset.art === "gleisplan" ? "Gleisplan" : "Stelltisch";
+  if (!await frage(`${art} wiederherstellen?`, `Der jetzige ${art} wird vorher selbst gesichert, du kannst also zurück.`, "Wiederherstellen")) return;
+  b.setAttribute("aria-busy", "true");
+  try {
+    await Rahmen.api(`sicherungen/${encodeURIComponent(b.dataset.id)}/wiederherstellen`, {methode: "POST", daten: {}});
+    Rahmen.melde("Wiederhergestellt");
+  } catch (fehler) { Rahmen.melde(`Nicht wiederhergestellt: ${fehler.message}`, {art: "fehler"}); }
+  b.removeAttribute("aria-busy");
+  ladeSicherungen();
+});
+
+// Erst fragen, dann speichern: Eine zu große Komplettsicherung lehnt der Pi ab – das soll als Satz erscheinen, nicht als Datei
+$("sichern").onclick = async ev => {
+  ev.preventDefault();
+  try {
+    const a = await Rahmen.api("komplett", {roh: true});
+    if (!a.ok) throw new Error((await a.json().catch(() => null))?.fehler || `Fehler ${a.status}`);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(await a.blob());
+    link.download = /filename="([^"]+)"/.exec(a.headers.get("Content-Disposition") || "")?.[1] || "stellwerk-komplett.zip";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  } catch (fehler) { Rahmen.melde(fehler.message, {art: "fehler"}); }
+};
+$("einspielen").onclick = () => $("komplett-datei").click();
+$("komplett-datei").addEventListener("change", async ev => {
+  const datei = ev.target.files[0];
+  ev.target.value = "";
+  if (!datei) return;
+  if (!await frage("Sicherung einspielen?", `Anlagen, Spurplan, Gleisplan und Einstellungen auf dem Pi werden durch „${datei.name}“ ersetzt. Der jetzige Stand wird vorher gesichert.`, "Einspielen")) return;
+  try {
+    const a = await fetch("api/komplett", {method: "PUT", headers: {"Content-Type": "application/zip", "X-Suite": "1"}, body: datei});
+    if (!a.ok) throw new Error((await a.json().catch(() => ({}))).fehler || `Fehler ${a.status}`);
+    Rahmen.melde("Sicherung eingespielt");
+    ladeBedienung();
+    ladeSicherungen();
+  } catch (fehler) { Rahmen.melde(`Nicht eingespielt: ${fehler.message}`, {art: "fehler"}); }
+});
+
+// ---------------------------------------------------------------- Über
+async function ueber() {
+  const adressen = new Set([location.host]);
+  if (!piDa) return $("adressen").innerHTML = `<code>${esc(location.href.replace(/[#?].*/, ""))}</code>`;
+  const [info, netz] = await Promise.all([Anzeige.holeJson("api/info"), Anzeige.holeJson("/api/netz/stand")]);
+  if (info?.version) $("version").textContent = info.version;
+  for (const a of [netz?.lan?.adresse, netz?.wlan?.adresse, netz?.hotspot?.adresse]) if (a) adressen.add(a.replace(/\/\d+$/, ""));
+  for (const n of netz?.namen || []) adressen.add(n);
+  $("adressen").innerHTML = [...adressen].map(a => `<code>${esc(a)}</code>`).join("");
+}
+
+(async () => {
+  const info = Rahmen.amPi ? await Anzeige.holeJson("api/info") : null;
+  piDa = Rahmen.amPi && info?.name === "stellwerk";
+  if (!piDa) document.querySelectorAll("[data-nur-pi]").forEach(e => e.classList.add("versteckt"));
+  await ladeBedienung();
+  if (piDa) { netzwerk(); anlage(); ladeSicherungen(); ladeAnlagen(); }
+  ueber();
+  markiereAbschnitt();
+  if (location.hash && $(location.hash.slice(1))) requestAnimationFrame(() => $(location.hash.slice(1)).scrollIntoView());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[Unit]
+Description=Stellwerk-Netz: hält den Pi per Kabel, WLAN oder Notfall-Hotspot erreichbar
+# bewusst nicht nach docker: der Hotspot soll gerade dann da sein, wenn sonst nichts läuft
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stellwerk-netz
+ExecStart=/usr/bin/python3 -m netz
+Restart=always
+RestartSec=3
+RuntimeDirectory=stellwerk-netz
+RuntimeDirectoryMode=0755
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+# beim Stoppen auch hostapd, dnsmasq und wpa_supplicant mitnehmen; das Kabel bleibt unberührt
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kachel" viewBox="0 0 54 34" width="216" height="136" data-kachel="signal-ls-ogm-2r_NO-SW">
+<style>
+.feld{fill:#9d9e99}
+.feld.gtf-blau{fill:#2f4fae}
+.feld.gtf-rot{fill:#df3a2c}
+.feld.gtf-gruen{fill:#5aa843}
+.feld.gtf-dunkelgruen{fill:#33833c}
+.feld.gtf-dunkelgrau{fill:#4d4e4c}
+.feld.gtf-grau{fill:#9b9c97}
+.feld.gtf-gelb{fill:#dcbd36}
+.feld.gtf-braun{fill:#5b2320}
+.feld.gtf-hellgrau{fill:#c4c5c0}
+.feld.gtf-beige{fill:#d6d6c2}
+.bahnsteig{fill:#7c7d77}
+.kette{fill:#f3f2eb}
+.pfeil-marke{fill:#f3f2eb;stroke:#2a2a28;stroke-width:.3;stroke-linejoin:round}
+.kante-licht{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.5}
+.kante-schatten{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:.5}
+.band{fill:none;stroke:#131313;stroke-width:5;stroke-linejoin:round}
+.band-duenn{fill:none;stroke:#131313;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mast{fill:none;stroke:#131313;stroke-width:1.3}
+.voll{fill:#131313}
+.bue-streifen{fill:#5a5b55}
+.m{fill:#3d3e3b;stroke:#242422;stroke-width:.25}
+.ms{fill:none;stroke:#3d3e3b;stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+.m.gelb{fill:#f7d94c;stroke:#f7d94c}
+.m.weiss{fill:#f6f4ea;stroke:#f6f4ea}
+.m.rot{fill:#ec4230;stroke:#ec4230}
+.m.gruen{fill:#45d860;stroke:#45d860}
+.m.blau{fill:#4f8cff;stroke:#4f8cff}
+.m.gelb,.m.weiss,.m.rot,.m.gruen,.m.blau{stroke-opacity:.45;stroke-width:.9}
+.ms.gelb{stroke:#f7d94c}.ms.weiss{stroke:#f6f4ea}.ms.rot{stroke:#ec4230}
+.m.gtm{fill:#a9aaa5;stroke:#2c2c2a;stroke-width:.25;stroke-opacity:1}
+.m.gtm.gelb{fill:#f7d94c}.m.gtm.rot{fill:#ec4230}.m.gtm.weiss{fill:#f6f4ea}
+.blink{animation:blinken 1s steps(1,end) infinite}
+.ms.blink{animation-name:blinken-strich}
+@keyframes blinken{50%{fill:#3d3e3b;stroke:#242422;stroke-opacity:1;stroke-width:.25}}
+@keyframes blinken-strich{50%{stroke:#3d3e3b}}
+.taste{cursor:pointer}
+.wt{fill:#171717;stroke:#62635e;stroke-width:.5}
+.gtaste{fill:#a6a7a2;stroke:#3f403c;stroke-width:.45}
+.punkt-rot{fill:#cc2c21}.punkt-gelb{fill:#e6bc2c}
+.glanz{fill:#fff;opacity:.2;pointer-events:none}
+.taste.zu .ring{stroke:#ec4230;stroke-width:1.1}
+.taste.selbst .ring{stroke:#45d860;stroke-width:1.1}
+.taste.gewaehlt .ring{stroke:#f6f4ea;stroke-width:1;animation:blinken-ring .5s steps(1,end) infinite}
+@keyframes blinken-ring{50%{stroke:#242422}}
+.schild{fill:#f3f2eb;stroke:#6a6b66;stroke-width:.3}
+.schrift,.schrift-gross,.schrift-gt,.schrift-gtm,.zw-ziffer{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schrift{font-size:3.6px;fill:#151515}
+.schrift-gross{font-size:5.2px;fill:#151515}
+.schrift-gt{font-size:2.9px;fill:#151515}
+.schrift-gtm{font-size:2.6px;fill:#151515}
+.zw-gehaeuse{fill:#f4f3ec;stroke:#2a2a28;stroke-width:.35}
+.zw-strich{stroke:#2a2a28;stroke-width:.3}
+.zw-ziffer{font-family:"Courier New",Courier,monospace;font-size:4.6px;fill:#141414}
+.strasse{fill:#7b7c76}
+.zn-feld{fill:#fbfaf5;stroke:#2a2a28;stroke-width:.35}
+.zn-ziffer{font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:6.4px;fill:#d8261b;
+  fill-opacity:.35;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schraffur{fill:none;stroke:#3a3b38;stroke-width:.45}
+.rahmen-dunkel{fill:#6a6b66;stroke:#1d1d1c;stroke-width:.8}
+.drehknopf{fill:#e9e8e1;stroke:#1d1d1c;stroke-width:.7}
+.gelaender{fill:none;stroke:#131313;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.tunnelwand{fill:none;stroke:#131313;stroke-width:1;stroke-dasharray:2.2 1.4}
+</style>
+<rect class="feld" width="54" height="34"/><polyline class="kante-licht" points="0.25,34 0.25,0.25 54,0.25"/><polyline class="kante-schatten" points="0,33.75 53.75,33.75 53.75,0"/>
+<polyline class="band" points="54,0 0,34"/>
+<polygon class="kette" points="53.44,1.65 51.58,2.82 50.41,0.96 52.27,-0.21"/>
+<polygon class="kette" points="49.29,4.27 47.42,5.44 46.25,3.58 48.11,2.41"/>
+<polygon class="kette" points="45.13,6.88 43.27,8.06 42.1,6.19 43.96,5.02"/>
+<polygon class="kette" points="40.98,9.5 39.12,10.67 37.94,8.81 39.81,7.64"/>
+<polygon class="kette" points="36.82,12.11 34.96,13.29 33.79,11.42 35.65,10.25"/>
+<polygon class="kette" points="32.67,14.73 30.81,15.9 29.64,14.04 31.5,12.87"/>
+<polygon class="kette" points="28.52,17.34 26.66,18.52 25.48,16.66 27.34,15.48"/>
+<polygon class="kette" points="24.36,19.96 22.5,21.13 21.33,19.27 23.19,18.1"/>
+<polygon class="kette" points="20.21,22.58 18.35,23.75 17.18,21.89 19.04,20.71"/>
+<polygon class="kette" points="16.06,25.19 14.19,26.36 13.02,24.5 14.88,23.33"/>
+<polygon class="kette" points="11.9,27.81 10.04,28.98 8.87,27.12 10.73,25.94"/>
+<polygon class="kette" points="7.75,30.42 5.89,31.59 4.71,29.73 6.58,28.56"/>
+<polygon class="kette" points="3.59,33.04 1.73,34.21 0.56,32.35 2.42,31.18"/>
+<g class="taste" data-rolle="rt">
+<circle class="gtaste ring" cx="45.4" cy="5.41" r="3.2"/>
+<circle class="glanz" cx="44.38" cy="4.26" r="1.34"/>
+</g>
+<g class="taste" data-rolle="rt">
+<circle class="gtaste ring" cx="8.6" cy="28.59" r="3.2"/>
+<circle class="glanz" cx="7.58" cy="27.43" r="1.34"/>
+</g>
+<g data-richtung="NO">
+<polygon class="voll" points="32.84,8.12 23.4,8.12 23.4,3.08 32.84,3.08 35,4.68 35,6.52"/>
+<rect class="m" x="30.76" y="3.96" width="1.44" height="3.28" rx="0.24" data-rolle="hm" data-farbe="rot"/>
+<polygon class="m" points="28.28,3.8 27.08,3.8 25.88,7.4 27.08,7.4" data-rolle="sh1m" data-farbe="weiss"/>
+<polyline class="mast" points="23.4,5.6 19.8,5.6"/>
+<polyline class="mast" points="19.8,8.36 19.8,2.84"/>
+<circle class="m" cx="16.6" cy="5.6" r="1.2" data-rolle="sperrm" data-farbe="gelb"/>
+<rect class="schild" x="5" y="13" width="14" height="6" rx="0.5"/>
+<text class="schrift" x="12" y="16" data-rolle="name">Ls</text>
+</g>
+<g data-richtung="SW">
+<polygon class="voll" points="21.16,25.88 30.6,25.88 30.6,30.92 21.16,30.92 19,29.32 19,27.48"/>
+<rect class="m" x="21.8" y="26.76" width="1.44" height="3.28" rx="0.24" data-rolle="hm" data-farbe="rot"/>
+<polygon class="m" points="25.72,30.2 26.92,30.2 28.12,26.6 26.92,26.6" data-rolle="sh1m" data-farbe="weiss"/>
+<polyline class="mast" points="30.6,28.4 34.2,28.4"/>
+<polyline class="mast" points="34.2,25.64 34.2,31.16"/>
+<circle class="m" cx="37.4" cy="28.4" r="1.2" data-rolle="sperrm" data-farbe="gelb"/>
+<rect class="schild" x="35" y="15" width="14" height="6" rx="0.5"/>
+<text class="schrift" x="42" y="18" data-rolle="name">Ls</text>
+</g>
+</svg>

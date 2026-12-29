@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24740",
+  "system": "maerklin-c",
+  "article": "24740",
+  "name": {
+    "en": "Slim crossing, 236.1 mm, 12.1°",
+    "de": "Schlanke Kreuzung, Länge 236,1 mm, 12,1°"
+  },
+  "kind": "crossing",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 236.1
+        }
+      ]
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "segments": [
+        {
+          "line": 236.1
+        }
+      ],
+      "at": {
+        "x": 2.6191,
+        "y": 24.7285,
+        "angle": 167.9084
+      }
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "source": "The 24720 slim double slip without its moving parts. Length 236,1 mm and 12,1°, the slim family's figures. Unlike the standard crossings this one does not land on a C-track parallel spacing - its ends are 49,5 mm apart - which matches the slim turnouts, whose crossover also needs a filler piece to reach one. The angle is the 24720's exact one, so the two are interchangeable. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["crossing", "slim"]
+}

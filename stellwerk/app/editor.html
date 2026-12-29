@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stellwerk">
+<title>Stelltisch-Editor – Stellwerk</title>
+<!-- Vorlage: app/baue.py setzt CSS, Skripte, Kacheln und Beispiel ein → ../Stelltisch-Editor.html -->
+<style>
+/*{{SEITE_CSS}}*/
+/*{{DECODER_CSS}}*/
+/*{{KACHEL_CSS}}*/
+/*{{TISCH_CSS}}*/
+/* ---------------------------------------------------------------- Aufbau: die Seite scrollt nicht, der Plan füllt den Rest */
+body[data-seite=editor]{height:100dvh;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+body[data-seite=editor] .kopf{flex:none}
+.werk{flex:1;min-height:0;max-width:none;margin:0;padding:0;display:flex;flex-direction:column}
+.werkzeug{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--flaeche);border-bottom:1px solid var(--rand);
+  padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+.werkzeug .platz{flex:1}
+.werkzeug .wahl button{min-height:42px}
+.werkzeug button .text{white-space:nowrap}
+.punkt{width:9px;height:9px;border-radius:50%;background:var(--akzent-text);flex:none}
+.haupt .punkt{background:var(--auf-akzent)}
+#gleisplan-knopf{position:relative}
+#gleisplan-knopf .punkt{position:absolute;top:7px;right:7px;background:var(--akzent);outline:2px solid var(--flaeche)}
+.zahl{min-width:22px;height:22px;border-radius:11px;padding:0 6px;font-size:13px;font-weight:700;line-height:22px;text-align:center;background:var(--rand);color:var(--text)}
+#pruef-knopf[data-art=warn] .zahl{background:var(--warn-flaeche);color:var(--warn)}
+#pruef-knopf[data-art=fehler] .zahl{background:var(--fehler-flaeche);color:var(--fehler)}
+#pruef-knopf[data-art=ok] .zahl{background:var(--ok-flaeche);color:var(--ok)}
+#banner{flex:none;margin:0;border-radius:0;border-width:0 0 1px;align-items:center;flex-wrap:wrap;padding:8px max(14px,env(safe-area-inset-left))}
+#banner span{flex:1;min-width:180px}
+.buehne{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.flaeche{position:relative;min-width:0;min-height:0;background:#3a3d39;overflow:hidden;display:flex;flex-direction:column}
+.plan-zone{position:relative;flex:1;min-height:0;container-type:size}
+@container (max-height:430px){.plan-zone .zoomgruppe{flex-direction:row;bottom:auto;top:10px}.plan-zone .zoomgruppe hr{border-top:0;border-left:1px solid var(--rand);margin:6px 1px}}
+.ablage-bereich{flex:none;height:min(34%,260px);min-height:120px;display:flex;flex-direction:column;background:#262725;border-top:2px solid #151614}
+.ablage-bereich.zu{height:auto;min-height:0}
+.ablage-bereich.zu #ablage-plan,.ablage-bereich.zu .ablage-kopf button{display:none}
+.ablage-bereich.drueber{outline:3px dashed var(--akzent);outline-offset:-3px}
+.ablage-kopf{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 12px;color:#e6e4dc}
+.ablage-kopf .sub{color:#a8a69e}
+.ablage-kopf .platz{flex:1}
+.ablage-kopf button{width:44px;min-height:40px;color:#e6e4dc}
+#ablage-plan{position:relative;flex:1;min-height:0;inset:auto}
+#ablage-svg{touch-action:none;margin:0 auto;flex:none}
+.plan{position:absolute;inset:0;display:flex;align-items:flex-start;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#welt-svg{touch-action:none;margin:0 auto;flex:none}
+.panel{min-height:0;display:flex;flex-direction:column;background:var(--seite);border-left:1px solid var(--rand);padding-right:env(safe-area-inset-right)}
+.panel-inhalt{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.buehne.ohne-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.griff{display:none}
+@media (max-width:900px){
+  .werkzeug .text-breit{display:none}
+  .kopfzeile h2{visibility:hidden;height:0;margin:0}
+  .kopfzeile{justify-content:flex-end;margin:0 0 4px}
+  .buehne{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .panel{border-left:0;border-top:1px solid var(--rand);border-radius:14px 14px 0 0;box-shadow:0 -6px 20px #0003;max-height:52dvh;z-index:5}
+  .griff{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;border-radius:14px 14px 0 0;background:none;min-height:48px;padding:6px 16px;font-weight:650;flex:none}
+  .griff::before{content:"";position:absolute;left:50%;translate:-50% 0;margin-top:-34px;width:40px;height:4px;border-radius:2px;background:var(--rand2)}
+  .griff .icon{transition:rotate .2s}
+  .panel[data-zu] .panel-inhalt{display:none}
+  .panel:not([data-zu]) .griff .icon{rotate:180deg}
+  .panel-inhalt{padding-top:4px}}
+@media (max-width:700px){.werkzeug{gap:6px 4px;padding:6px 8px}.werkzeug .wahl{order:-1;width:100%;margin-bottom:2px}.werkzeug .wahl button{flex:1;padding:6px 8px}
+  .werkzeug .haupt{padding:8px 12px}.werkzeug .haupt .icon{display:none}
+  #pruef-knopf{min-width:var(--tipp);padding:0 8px}#pruef-knopf .icon{display:none}
+  .panel{max-height:42dvh}}
+body[data-seite=editor] .zettel{top:calc(var(--kopf) + 78px);bottom:auto;left:calc((100% - 340px) / 2);max-width:min(560px,calc(100% - 380px));z-index:60}
+body[data-seite=editor] .zettel{pointer-events:none}body[data-seite=editor] .zettel button{pointer-events:auto}
+@media (max-width:900px){body[data-seite=editor] .zettel{top:auto;left:50%;max-width:min(560px,92vw);bottom:calc(64px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){body[data-seite=editor] .zettel{bottom:calc(122px + env(safe-area-inset-bottom))}}
+
+/* ---------------------------------------------------------------- schwebende Gruppen auf dem Plan */
+.schwebend{position:absolute;background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;box-shadow:var(--schatten)}
+.zoomgruppe{right:max(12px,env(safe-area-inset-right));bottom:12px;display:flex;flex-direction:column;padding:3px;gap:2px}
+.zoomgruppe button{width:46px;min-height:46px;border-radius:11px}
+.zoomgruppe hr{border:0;border-top:1px solid var(--rand);margin:1px 6px}
+.aktionen{flex:none;display:flex;justify-content:safe center;gap:2px;align-items:center;padding:2px 8px;overflow-x:auto;scrollbar-width:none;background:var(--flaeche);border-top:1px solid var(--rand);box-shadow:0 -2px 8px #0003}
+.aktionen::-webkit-scrollbar{display:none}
+.aktion{flex:none;flex-direction:column;gap:1px;width:66px;min-height:48px;padding:3px 2px;font-size:12px;font-weight:600;background:none;border-color:#0000;line-height:1.15}
+.aktion span{display:block;text-align:center}
+.aktion .icon{width:22px;height:22px}
+.aktion.gefahr .icon{color:var(--fehler)}
+.schieben{flex:none;display:flex;gap:2px;margin-left:4px;padding-left:6px;border-left:1px solid var(--rand)}
+.schieben button{width:44px;min-height:44px;padding:0;border-radius:10px;background:none;border-color:#0000}
+.ablage-ziel{left:50%;translate:-50% 0;top:12px;min-height:52px;padding:0 22px;display:flex;align-items:center;gap:10px;font-weight:600;border-style:dashed;border-width:2px;border-color:var(--akzent-text)}
+.ablage-ziel.drueber{background:var(--akzent-flaeche)}
+.leer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.leer>div{background:var(--flaeche);border:1px solid var(--rand);border-radius:16px;padding:22px 24px;max-width:460px;width:100%;box-shadow:var(--schatten)}
+.leer h2{margin:0 0 4px}
+.leer .knoepfe{flex-direction:column;align-items:stretch}
+.leer .knoepfe .knopf,.leer .knoepfe button{justify-content:flex-start}
+.leer .haupt{min-height:52px}
+/* Probebetrieb füllt die Fläche */
+.probe{position:absolute;inset:0;display:flex;flex-direction:column;background:#3a3d39}
+.probebar{flex:none;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px max(12px,env(safe-area-inset-left));background:var(--flaeche);border-bottom:1px solid var(--rand)}
+.probebar .auswahl{margin-left:auto;font-size:14px}
+.probe-tempo{display:flex;align-items:center;gap:6px;font-size:14px}
+.probe-tempo select{min-height:44px}
+.probebar button[aria-pressed=true]{background:var(--akzent);color:var(--auf-akzent);border-color:transparent}
+.probe-hinweis{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:5;background:var(--akzent);color:var(--auf-akzent);font-weight:600;border-radius:12px;padding:9px 16px;box-shadow:var(--schatten);max-width:92%}
+.zug-liste{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:12px;right:190px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.zug-karte{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:2px 2px 2px 12px;border-radius:12px;background:#0f1110d9;color:#eaeee6;box-shadow:0 2px 12px #0006;font-size:13px;max-width:100%}
+.zug-karte i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--zug)}
+.zug-karte div{margin:0 6px;min-width:0;line-height:1.25}
+.zug-karte b{display:block}
+.zug-karte span{display:block;color:#b9c0b4;width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zug-karte button{background:none;border:0;color:inherit;width:44px;min-height:44px;padding:0;border-radius:9px}
+@media (hover:hover){.zug-karte button:hover{background:#ffffff1f}}
+@media (max-width:700px){.zug-liste{right:12px;bottom:74px}.probebar .auswahl{display:none}}
+#probe-svg.zugmodus .k{cursor:copy}
+.probe-zone{position:relative;flex:1;min-height:0;display:flex}
+
+/* ---------------------------------------------------------------- Plan (SVG) */
+.luft{stroke:var(--luft);stroke-width:1.1;stroke-dasharray:4 3;fill:none;pointer-events:none}
+.luft.fehler{stroke:#ff6b5a}
+.luft.markiert{stroke-width:2.2}
+.luft-treffer{stroke:transparent;stroke-width:12;fill:none;cursor:pointer}
+.ablage-flaeche{fill:#202123;stroke:#45464a;stroke-width:.6}
+.ablage-titel{fill:#a8a69e;font:600 6px system-ui,sans-serif}
+.chip{cursor:grab}
+.chip rect{fill:#34363a;stroke:#7d7f84;stroke-width:.6}
+.chip text{fill:#ebe9e1;font:600 4.4px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.chip.weiche rect,.chip.dreiweg rect,.chip.dkw rect,.chip.ekw rect,.chip.kreuzung rect{stroke:#7aa6ff}
+.chip.signal rect{stroke:#ff8a7a}
+.chip.anschluss rect{stroke:#f7d94c}
+.chip.gewaehlt rect{stroke:#f7d94c;stroke-width:1.4}
+.k[data-knoten],.k[data-zusatz]{cursor:grab}
+.k.weg{cursor:grab}
+.markierung{fill:none;stroke:#f7d94c;stroke-width:1.3;pointer-events:none}
+.weg-markiert{fill:#5aa2ff2e;stroke:#5aa2ff;stroke-width:.8;pointer-events:none}
+.wegpunkt{fill:#5aa2ff;stroke:#0d2a55;stroke-width:.5;pointer-events:none}
+.wegpunkt-nr{fill:#0d2a55;font:700 4.6px system-ui,sans-serif;pointer-events:none}
+.auswahl-rahmen{fill:#f7d94c18;stroke:#f7d94c;stroke-width:.9;stroke-dasharray:3 2;pointer-events:none}
+.kreuzung-warnung{fill:none;stroke:#ff9d3a;stroke-width:1.2;stroke-dasharray:2.5 1.5;pointer-events:none}
+.kreuzung-hinweis{fill:none;stroke:#ffcf6a;stroke-width:.8;stroke-dasharray:1.5 1.5;pointer-events:none}
+.ziel-ok{fill:#7fdc8f30;stroke:#7fdc8f;stroke-width:1.2;pointer-events:none}
+.ziel-nein{fill:#ff8a7a30;stroke:#ff8a7a;stroke-width:1.2;pointer-events:none}
+.ab-frei{fill:#7fdc8f22;stroke:#7fdc8f;stroke-width:.9;pointer-events:none}
+.ab-besetzt{fill:#ff5a4a55;stroke:#ff5a4a;stroke-width:1.1;pointer-events:none}
+.ab-unbekannt{fill:#ff5a4a2a;stroke:#ff5a4a;stroke-width:.9;stroke-dasharray:2 1.5;pointer-events:none;animation:ab-blinken 1s steps(1,end) infinite}
+.ab-ohne{fill:#9aa0a81c;stroke:#9aa0a8;stroke-width:.7;stroke-dasharray:1.5 1.5;pointer-events:none}
+.ab-warten{fill:#f7d94c38;stroke:#f7d94c;stroke-width:1.5;pointer-events:none;animation:ab-blinken .8s steps(1,end) infinite}
+@keyframes ab-blinken{50%{fill-opacity:.25;stroke-opacity:.35}}
+.adr-schild{pointer-events:none}
+.adr-schild text{font:700 5.2px system-ui,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums}
+.adr-ok rect{fill:#20231f;stroke:#f2f0e6;stroke-width:.35}.adr-ok text{fill:#f2f0e6}
+.adr-teil rect{fill:#20231f;stroke:#f4d03a;stroke-width:.6;stroke-dasharray:1.2 .8}.adr-teil text{fill:#f4d03a}
+.adr-virtuell rect{fill:#20231f;stroke:#8fa6bd;stroke-width:.4;stroke-dasharray:2 1}.adr-virtuell text{fill:#8fa6bd;font-weight:600}
+.adr-fehlt rect{fill:#c0392b;stroke:#fff;stroke-width:.35}.adr-fehlt text{fill:#fff}
+.adr-doppelt rect{fill:#f39c12;stroke:#20231f;stroke-width:.4}.adr-doppelt text{fill:#20231f}
+.adr-gewaehlt rect{stroke:#f4d03a;stroke-width:1.1;stroke-dasharray:none}
+.adr-liste{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.adr-zeile{justify-content:flex-start;gap:12px;min-height:42px;border:0;background:none;border-radius:8px;padding:4px 10px;font-weight:450;text-align:left}
+@media (hover:hover){.adr-zeile:hover{background:var(--flaeche2)}}
+.adr-nr{min-width:6ch;font-weight:700;font-variant-numeric:tabular-nums}
+.adr-doppelt-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0}
+.adr-eingabe{font-size:22px!important;font-weight:650;font-variant-numeric:tabular-nums;max-width:12ch}
+.ab-kennung{fill:#ebe9e1;font:700 4.6px system-ui,sans-serif;pointer-events:none}
+#probe-svg.besetztmodus .k{cursor:crosshair}
+
+/* ---------------------------------------------------------------- Seitenfeld */
+.panel h2{font-size:18px;margin:0 0 4px}
+.panel h3{font-size:14px;margin:18px 0 6px;color:var(--text2);font-weight:650}
+.kopfzeile{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.kopfzeile h2{flex:1;min-width:0}
+.panel .zeilen{margin:0 0 12px}
+.panel .zeile{grid-template-columns:minmax(0,1fr) auto;min-height:52px;padding:5px 12px;gap:0 12px}
+.panel .zeile>label{font-size:15px}
+.panel .zeile .ctl{display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}
+.panel .zeile input[type=text],.panel .zeile select{width:156px;max-width:100%}
+.panel .zeile input[type=number]{width:96px}
+.panel .zeile>:nth-child(2):not(.sub){grid-row:1}
+.panel .zeile.angabe{padding-top:8px;padding-bottom:8px}
+.panel .zeile.angabe .sub{grid-column:1/-1;margin:2px 0 0}
+.panel .zeile.voll{grid-template-columns:minmax(0,1fr);padding-bottom:8px}
+.panel .zeile.voll>.ctl{justify-content:stretch;grid-column:1;grid-row:2}
+.panel .zeile.voll input[type=text],.panel .zeile.voll select,.panel .zeile.voll textarea{width:100%}
+.panel textarea{font:inherit;min-height:3.2em;resize:vertical}
+.panel .sub{font-size:14px}
+.hilfe-link{font-size:14px;white-space:nowrap}
+.panel details{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);margin:0 0 12px}
+.panel summary{min-height:46px;display:flex;align-items:center;padding:6px 12px;font-weight:600;cursor:pointer;list-style:none;gap:8px}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 2px 0 auto;transition:rotate .15s}
+.panel details[open]>summary::after{rotate:225deg;margin-top:4px}
+.panel details>.drin{padding:0 12px 12px}
+.panel details .zeilen{border:0;margin:0}
+.panel details .zeile{padding-left:0;padding-right:0}
+.vorschau{display:flex;gap:12px;align-items:center;margin:0 0 10px}
+.vorschau-kachel{width:120px;height:auto;display:block;border-radius:3px;flex:none}
+.vorschau p{margin:0}
+.baukasten{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0}
+.panel .baukasten select{width:100%}
+.zusaetze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.zusatz{min-height:44px;padding:6px 12px;border:1px solid var(--rand);border-radius:22px;background:var(--flaeche2);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.zusatz.an{background:var(--akzent-flaeche);border-color:var(--akzent-text);font-weight:600}
+.zusatz.an::before{content:"✓ ";}
+.zusatz:focus-visible{outline:2px solid var(--akzent-text);outline-offset:2px}
+.zusatz-titel{margin:6px 0 0}
+.farben{display:flex;flex-wrap:wrap;gap:4px}
+.farbe{width:46px;min-height:44px;padding:4px;border:2px solid transparent;border-radius:8px;background:none}
+.farbe svg{display:block;width:100%;border-radius:3px;outline:1px solid var(--rand2)}
+.farbe.an{border-color:var(--akzent-text);background:var(--akzent-flaeche)}
+.aktion.mal-farbe{width:48px}.aktion.mal-farbe span{display:none}
+.aktion[data-tat=mal-ende]{position:sticky;right:-8px;margin-left:auto;background:var(--flaeche);border-left:1px solid var(--rand);border-radius:0}
+.mal-trenner{width:1px;align-self:stretch;background:var(--rand);margin:6px 4px;flex:none}
+.mal-titel{font-weight:650;padding:0 8px 0 10px;white-space:nowrap}
+.aktion.mal .mal-muster{width:40px;height:25px;border-radius:3px;display:block;flex:none}
+.aktion.an{background:var(--akzent-flaeche);box-shadow:inset 0 0 0 2px var(--akzent-text)}
+#malen.aktiv{background:var(--akzent);color:var(--auf-akzent)}
+.lagen-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;min-height:44px}
+.lagen-kopf h3{margin:0}
+.dreh-reihe{display:flex;gap:6px;margin:0 0 4px}
+.dreh-reihe button{flex:1 1 auto;min-width:0;min-height:48px;padding:0 8px;gap:6px;font-size:14px}
+.facette{display:block;margin:0 0 12px}
+.facette-titel{font-size:13px;color:var(--text2);margin:0 0 6px}
+label.schalter.facette{display:flex;align-items:center;gap:8px;min-height:44px}
+.wahl-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:0 0 12px}
+.panel select.wahl-reiter{width:100%;margin:0 0 8px}
+.vorschau-oben{position:sticky;top:0;z-index:2;background:var(--seite);padding:6px 0;margin:0 0 6px}
+.vorschau-oben .vorschau-kachel{width:150px}
+.wahl-gitter[hidden]{display:none}
+button.wahl{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:3px;border:2px solid transparent;border-radius:6px;background:var(--flaeche);color:var(--text);font:inherit;font-size:12px;line-height:1.2;text-align:center;min-height:44px;cursor:pointer}
+button.wahl svg{display:block;width:100%;height:auto;border-radius:3px;pointer-events:none}
+button.wahl span{padding:0 2px 2px;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+button.wahl.an{border-color:var(--akzent-text);background:var(--akzent-flaeche);font-weight:600}
+button.wahl:focus-visible{outline:2px solid var(--akzent-text);outline-offset:2px}
+.weg-pfeil{fill:#f7d94c;stroke:#1b1f1b;stroke-width:.9;stroke-linejoin:round}
+.lagen-kopf button{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.lagen{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:0 0 12px}
+.lage{padding:3px;border:2px solid transparent;border-radius:6px;background:var(--flaeche);min-height:44px;cursor:pointer}
+.lage svg{display:block;width:100%;height:auto;border-radius:3px;pointer-events:none}
+.lage.an{border-color:var(--akzent-text);background:var(--akzent-flaeche)}
+.lage:focus-visible{outline:2px solid var(--akzent-text);outline-offset:2px}
+.knoepfe.test{margin-top:0}
+.zaehlung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 12px;font-size:15px;padding:10px 14px}
+.zaehlung span{color:var(--text2)}
+.zaehlung b{overflow-wrap:anywhere;font-weight:650;font-variant-numeric:tabular-nums}
+.pruefung{list-style:none;margin:0;padding:0}
+.pruefung li+li{border-top:1px solid var(--rand)}
+.pruefung button{display:flex;width:100%;justify-content:flex-start;align-items:flex-start;text-align:left;gap:10px;border:0;background:none;border-radius:0;font-weight:450;min-height:46px;padding:9px 12px;font-size:15px;line-height:1.35}
+.pruefung button[disabled]{opacity:1;cursor:default}
+.pruefung .icon{width:20px;height:20px;margin-top:1px}
+.pruefung .fehler .icon,.pruefung .fehler{color:var(--fehler)}
+.pruefung .warn .icon,.pruefung .warn{color:var(--warn)}
+.pruefung .ok .icon,.pruefung .ok{color:var(--ok)}
+.pruefung .hinweis{color:var(--text2)}
+.kopfzeile.klein-titel{align-items:baseline;margin-top:18px}.kopfzeile.klein-titel h3{margin:0}
+.vorschlaege+.vorschlaege{border-top:1px solid var(--rand)}
+.vorschlaege summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;cursor:pointer;font-weight:600;list-style:none}
+.vorschlaege summary::-webkit-details-marker{display:none}
+.vorschlaege summary b{font-weight:500;color:var(--text2)}
+.vorschlaege[open] summary{border-bottom:1px solid var(--rand)}
+.belegung{border-collapse:collapse;font-size:14px;margin:4px 0;width:100%}
+.belegung th{color:var(--text2);font-weight:500;text-align:left;padding:2px 6px 2px 0}
+.belegung td{padding:3px 6px 3px 0;white-space:nowrap}
+.belegung select{width:100%;min-width:84px;padding:6px 8px;font-size:16px}
+.schaltet{font-size:14px;text-align:right}
+.wegpunkte,.kreuzt{margin:4px 0 8px;padding-left:20px;font-size:15px}
+.wegpunkte li,.kreuzt li{padding:2px 0}
+.wegpunkte button.klein,.kreuzt button.klein{margin-left:8px}
+.kanaele{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.kanal{display:inline-block;padding:3px 10px;border-radius:12px;font-size:13.5px;border:1px solid var(--rand2);white-space:nowrap}
+.kanal.frei{border-color:var(--ok);color:var(--ok)}
+.kanal.besetzt{border-color:var(--fehler);background:var(--fehler-flaeche);color:var(--fehler)}
+.kanal.unbekannt{border-color:var(--fehler);border-style:dashed;color:var(--fehler)}
+.kanal[data-sim]{cursor:pointer;min-height:34px;line-height:26px}
+.abschnitt{border-top:1px solid var(--rand);padding:6px 0}
+.teil{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;padding:1px 0}
+.anlern-warten{border:1px solid var(--akzent-text);background:var(--akzent-flaeche);border-radius:var(--r);padding:10px 12px;font-size:15px;margin:6px 0 10px}
+.panel p.ok{color:var(--ok)}.panel p.warn{color:var(--warn)}.panel p.fehler{color:var(--fehler)}
+.bericht ul{margin:2px 0 8px;padding-left:20px}
+#melder-modus-an{outline:2px solid var(--akzent)}
+</style>
+</head>
+<body data-seite="editor">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-runter" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-links" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-rechts" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-zieltaste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M2 12h3.5M18.5 12H22"/></symbol>
+<symbol id="i-ablage" viewBox="0 0 24 24"><path d="M4 14l2-8h12l2 8M4 14v5h16v-5M4 14h5l1 2h4l1-2h5M12 3v5M9.5 5.5L12 8l2.5-2.5"/></symbol>
+<symbol id="i-neu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+/*{{KOPF:Stelltisch-Editor}}*/
+<main class="werk">
+  <div class="werkzeug" role="toolbar" aria-label="Werkzeuge">
+    <div class="wahl" id="modi" role="group" aria-label="Betriebsart">
+      <button type="button" data-modus="bauen" aria-pressed="true">Bauen</button>
+      <button type="button" data-modus="adressen" aria-pressed="false">Adressen</button>
+      <button type="button" data-modus="melder" aria-pressed="false">Melder</button>
+      <button type="button" data-modus="probe" aria-pressed="false">Probebetrieb</button>
+    </div>
+    <button type="button" id="rueckgaengig" class="nur-icon still" aria-label="Rückgängig" title="Rückgängig (Strg/⌘ Z)" disabled><svg class="icon"><use href="#i-rueckgaengig"/></svg></button>
+    <button type="button" id="wiederholen" class="nur-icon still" aria-label="Wiederholen" title="Wiederholen (Umschalt + Strg/⌘ Z)" disabled><svg class="icon"><use href="#i-wiederholen"/></svg></button>
+    <button type="button" id="gleisplan-knopf" popovertarget="gleisplan-menue" data-nur-pi aria-label="Gleisplan"><svg class="icon"><use href="#i-gleisplan"/></svg><span class="text text-breit">Gleisplan</span><span class="punkt versteckt" id="gleisplan-punkt"></span></button>
+    <span class="platz"></span>
+    <button type="button" id="pruef-knopf" aria-label="Prüfung" data-art="ok"><svg class="icon"><use href="#i-warnung"/></svg><span class="zahl" id="pruef-zahl">0</span></button>
+    <button type="button" id="speichern" class="haupt"><svg class="icon" id="speichern-haken"><use href="#i-haken"/></svg><span class="punkt versteckt" id="speichern-punkt"></span><span class="text" id="speichern-text">Speichern</span></button>
+    <button type="button" id="mehr-knopf" class="nur-icon" popovertarget="mehr-menue" aria-label="Mehr"><svg class="icon"><use href="#i-mehr"/></svg></button>
+  </div>
+  <div id="banner" class="meldung warn versteckt" role="status">
+    <span id="banner-text">Der Gleisplan wurde geändert.</span>
+    <button type="button" id="banner-ja" class="haupt klein">Übernehmen</button>
+    <button type="button" id="banner-spaeter" class="klein">Später</button>
+  </div>
+  <div class="buehne" id="buehne">
+    <div class="flaeche" id="flaeche">
+      <div class="plan-zone" id="plan-zone">
+      <div class="plan tischrahmen" id="plan"><svg id="welt-svg" class="stelltisch" xmlns="http://www.w3.org/2000/svg"><g id="welt"></g></svg></div>
+      <div class="schwebend zoomgruppe" id="zoomgruppe" role="group" aria-label="Ansicht">
+        <button type="button" id="groesser" class="still nur-icon" aria-label="Vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+        <button type="button" id="kleiner" class="still nur-icon" aria-label="Verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+        <button type="button" id="einpassen-ansicht" class="still nur-icon" aria-label="Ganzen Plan zeigen"><svg class="icon"><use href="#i-einpassen"/></svg></button>
+        <hr>
+        <button type="button" id="malen" class="still nur-icon" aria-pressed="false" aria-label="Malen" title="Malen: Farben, Bahnsteige, Brücken und Tunnel über Felder wischen"><svg class="icon"><use href="#i-pinsel"/></svg></button>
+        <button type="button" id="mehrfach" class="still nur-icon" aria-pressed="false" aria-label="Mehrere wählen" title="Mehrere wählen: Tippen nimmt Felder dazu oder heraus"><svg class="icon"><use href="#i-mehrfach"/></svg></button>
+      </div>
+      </div>
+      <div class="aktionen versteckt" id="aktionen" role="toolbar" aria-label="Auswahl bearbeiten"></div>
+      <section class="ablage-bereich" id="ablage-bereich" aria-label="Ablage">
+        <div class="ablage-kopf"><svg class="icon"><use href="#i-ablage"/></svg><b>Ablage</b><span class="sub" id="ablage-text"></span><span class="platz"></span>
+          <button type="button" id="ablage-kleiner" class="still nur-icon" aria-label="Ablage verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <button type="button" id="ablage-groesser" class="still nur-icon" aria-label="Ablage vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <button type="button" id="ablage-einpassen" class="still nur-icon" aria-label="Ganze Ablage zeigen"><svg class="icon"><use href="#i-einpassen"/></svg></button></div>
+        <div class="plan tischrahmen" id="ablage-plan"><svg id="ablage-svg" class="stelltisch" xmlns="http://www.w3.org/2000/svg"><g id="ablage-welt"></g></svg></div>
+      </section>
+      <div class="leer versteckt" id="leer"><div>
+        <h2>Noch kein Stelltisch</h2>
+        <p class="sub">Der Stelltisch entsteht aus einem Gleisplan.</p>
+        <div class="knoepfe">
+          <button type="button" id="leer-uebernehmen" class="haupt versteckt"><svg class="icon"><use href="#i-laden"/></svg><span id="leer-uebernehmen-text">Gleisplan übernehmen</span></button>
+          <a class="knopf" href="../gleisplan/" data-nur-pi data-gleisplaner><svg class="icon"><use href="#i-gleisplan"/></svg>Gleisplan zeichnen</a>
+          <button type="button" id="leer-import"><svg class="icon"><use href="#i-oeffnen"/></svg>Datei importieren</button>
+          <button type="button" id="leer-beispiel"><svg class="icon"><use href="#i-fahren"/></svg>Beispiel: Oval</button>
+        </div>
+        <p class="sub" style="margin-top:12px"><a href="Hilfe.html#editor-verlegen">Wie geht der Editor?</a></p>
+      </div></div>
+      <div class="probe versteckt" id="probe-flaeche">
+        <div class="probebar">
+          <label class="schalter"><input type="checkbox" id="probe-komfort"> Komfort</label>
+          <button type="button" id="probe-zug" aria-pressed="false"><svg class="icon"><use href="#i-plus"/></svg>Zug</button>
+          <button type="button" id="probe-automatik" aria-pressed="false"><svg class="icon"><use href="#i-fahren"/></svg>Automatik</button>
+          <label class="probe-tempo">Tempo <select id="probe-tempo"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <button type="button" id="probe-besetzt">Besetzt setzen</button>
+          <button type="button" id="probe-log-knopf"><svg class="icon"><use href="#i-protokoll"/></svg>Protokoll</button>
+          <span class="auswahl sub">Auswahl <b id="probe-auswahl">–</b></span>
+        </div>
+        <div class="leistenzeile" id="probe-leistenzeile">
+          <div class="leisten-rahmen" id="probe-leiste-rahmen"><svg id="probe-leiste" class="stelltisch" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gruppentasten"></svg></div>
+          <div class="leistenzoom" role="group" aria-label="Größe der Gruppentasten">
+            <button type="button" id="probe-l-kleiner" data-zoom="kleiner" aria-label="Gruppentasten verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <button type="button" id="probe-l-groesser" data-zoom="groesser" aria-label="Gruppentasten vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="probe-zone">
+          <div class="tischrahmen bedienbar" id="probe-plan"><svg id="probe-svg" class="stelltisch" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stelltisch im Probebetrieb"></svg></div>
+          <div class="probe-hinweis versteckt" id="probe-hinweis" role="status">Tippe das Gleis an, auf dem der Zug stehen soll</div>
+          <div class="zug-liste" id="probe-zuege" aria-label="Züge"></div>
+          <div class="zoom" role="group" aria-label="Ansicht">
+            <button type="button" id="probe-kleiner" aria-label="Verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <button type="button" id="probe-passend" aria-label="Ganzen Plan zeigen"><svg class="icon"><use href="#i-einpassen"/></svg></button>
+            <button type="button" id="probe-groesser" aria-label="Vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel" id="panel" data-zu aria-label="Eigenschaften">
+      <button type="button" class="griff" id="panel-griff" aria-expanded="false"><span id="griff-titel">Übersicht</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+      <div class="panel-inhalt" id="inspektor"></div>
+    </aside>
+  </div>
+</main>
+
+<div class="menue" id="gleisplan-menue" popover>
+  <button type="button" id="gp-uebernehmen"><svg class="icon"><use href="#i-laden"/></svg>Gleisplan vom Pi übernehmen</button>
+  <a href="../gleisplan/" data-gleisplaner><svg class="icon"><use href="#i-gleisplan"/></svg>Im Gleisplaner zeichnen</a>
+</div>
+<div class="menue" id="mehr-menue" popover>
+  <button type="button" id="m-import"><svg class="icon"><use href="#i-oeffnen"/></svg>Datei importieren</button>
+  <button type="button" id="m-beispiel"><svg class="icon"><use href="#i-fahren"/></svg>Beispiel: Oval</button>
+  <button type="button" id="m-oeffnen"><svg class="icon"><use href="#i-oeffnen"/></svg>Datei öffnen</button>
+  <button type="button" id="m-datei"><svg class="icon"><use href="#i-laden"/></svg>Als Datei speichern</button>
+  <button type="button" id="m-gleisplan"><svg class="icon"><use href="#i-laden"/></svg>Gleisplan mit Adressen herunterladen</button>
+  <button type="button" id="m-pi-laden" data-nur-pi><svg class="icon"><use href="#i-laden"/></svg>Vom Pi laden</button>
+  <button type="button" id="m-version" data-nur-pi><svg class="icon"><use href="#i-haken"/></svg>Speichern als Version…</button>
+  <a href="Einstellungen.html#anlagen" data-nur-pi><svg class="icon"><use href="#i-einstellungen"/></svg>Anlagen und Versionen</a>
+  <hr>
+  <button type="button" id="m-schnitte">Schnitte neu vorschlagen</button>
+  <button type="button" id="m-anordnen">Alles anordnen</button>
+  <button type="button" id="m-einpassen">Raster einpassen</button>
+  <button type="button" id="m-tasten">Gruppentastenreihe anlegen</button>
+  <hr>
+  <button type="button" id="m-raster"><svg class="icon"><use href="#i-einstellungen"/></svg>Raster &amp; Protokoll</button>
+  <a href="Hilfe.html#editor-verlegen"><svg class="icon"><use href="#i-hilfe"/></svg>Hilfe zum Editor</a>
+</div>
+<input type="file" id="import" accept=".omrp,.json,application/json,application/zip" hidden>
+<input type="file" id="oeffnen" accept=".json,application/json" hidden>
+
+<dialog id="import-frage">
+  <h2>Anordnung behalten?</h2>
+  <p class="sub">Der Stelltisch hat schon eine Anordnung. Die neue Datei kann darauf aufbauen – was es noch gibt, bleibt, wo es ist.</p>
+  <div class="knoepfe">
+    <button type="button" class="haupt" id="if-behalten">Anordnung behalten</button>
+    <button type="button" id="if-neu">Neu beginnen</button>
+    <button type="button" class="still" data-zu>Abbrechen</button>
+  </div>
+</dialog>
+<dialog class="schublade" id="decoder-dialog">
+  <div class="dialog-kopf"><h2>Decoder-Helfer</h2><button type="button" class="nur-icon still" data-zu aria-label="Schließen"><svg class="icon"><use href="#i-zu"/></svg></button></div>
+  <div id="decoder-dialog-inhalt"></div>
+</dialog>
+<dialog class="schublade" id="protokoll-dialog">
+  <div class="dialog-kopf"><h2>Protokoll &amp; CAN-Rahmen</h2><button type="button" class="nur-icon still" data-zu aria-label="Schließen"><svg class="icon"><use href="#i-zu"/></svg></button></div>
+  <div id="probe-protokoll" class="protokoll"></div>
+</dialog>
+
+<script src="/*{{KACHELN_SRC}}*/"></script>
+<script>/*{{JS:rahmen.js}}*/</script>
+<script>/*{{JS:kern.js}}*/</script>
+<script>/*{{JS:topologie.js}}*/</script>
+<script>/*{{JS:decoder.js}}*/</script>
+<script>/*{{JS:planer.js}}*/</script>
+<script>/*{{JS:plan-abgleich.js}}*/</script>
+<script>/*{{JS:gleisnetz.js}}*/</script>
+<script>/*{{JS:signalplan.js}}*/</script>
+<script>/*{{JS:selbsttaetig.js}}*/</script>
+<script>/*{{JS:zusatztasten.js}}*/</script>
+<script>/*{{JS:stellwerk.js}}*/</script>
+<script>/*{{JS:stelltisch.js}}*/</script>
+<script>/*{{JS:zuege.js}}*/</script>
+<script>/*{{JS:anzeige.js}}*/</script>
+<script>/*{{JS:anlernen.js}}*/</script>
+<script>
+const BEISPIEL = /*{{BEISPIEL}}*/null;
+</script>
+<script>/*{{JS:editor.js}}*/</script>
+</body>
+</html>

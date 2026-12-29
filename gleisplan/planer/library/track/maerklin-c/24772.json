@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24772",
+  "system": "maerklin-c",
+  "article": "24772",
+  "name": {
+    "en": "Slim curved turnout right, R3 = 515 mm, 30°",
+    "de": "Schlanke Bogenweiche rechts, Innenbogen R3 = 515 mm, 30°"
+  },
+  "kind": "turnout",
+  "origin": "a",
+  "states": ["inner", "outer"],
+  "defaultState": "inner",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "inner",
+      "segments": [
+        {
+          "arc": {
+            "radius": 515,
+            "sweep": 30
+          }
+        }
+      ]
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "outer",
+      "segments": [
+        {
+          "line": 64.3
+        },
+        {
+          "arc": {
+            "radius": 515,
+            "sweep": 30
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "mirror": "maerklin-c/24771",
+  "source": "Märklin: R3, 30°, with the two roads offset by 64 mm. The same construction as the 24671/24672 curved turnouts one size up: inner road a plain 24330 (R3 515 mm / 30°), outer road a 24064 followed by a 24330. 64,3 mm is article 24064 and the C-track's other parallel spacing, which is what \"64 mm\" names. That leaves the two ends 64,3 * sin(30°) = 32,2 mm apart, between the slim turnout's 24,8 mm and the standard turnout's 38,8 mm, which is where a slim curved turnout belongs. Unverified: the article number is not confirmed against a catalogue.",
+  "verified": false,
+  "tags": ["turnout", "curved", "slim", "right", "r3"]
+}

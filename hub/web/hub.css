@@ -1,0 +1,132 @@
+/* Hub: eine schmale Leiste, darunter die Bereiche. Die Seite selbst scrollt nie. */
+:root{--hoehe:48px;--rot:#c0261b;--spalt:6px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;font-size:15px;touch-action:manipulation}
+#leiste,#reiter,#anordnen{background:var(--leiste);color:var(--leiste-text);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#leiste{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;
+  min-height:calc(var(--hoehe) + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+.seite{display:flex;align-items:center;gap:6px;min-width:0}
+.seite.rechts{justify-content:flex-end}
+#leiste .seite button{background:none;color:inherit;border-color:#ffffff30;min-height:44px;padding:0 10px;white-space:nowrap;min-width:44px}
+#layout-knopf{overflow:hidden}
+#layout-knopf span{overflow:hidden;text-overflow:ellipsis}
+#module-knopf .kurz{display:none;margin:0}
+.mod{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.mod+.mod{margin-left:6px}
+.mod i{font-style:normal;font-weight:700}
+.mod.laeuft i{color:#6fd284}.mod.weg i,.mod.weg-zahl i{color:#ff8a7c}.mod.weg{text-decoration:line-through}
+.marke{font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 6px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;line-height:1.4}
+.marke.sim{color:#a8c8ff}.marke.warn{color:#ffcb74}.marke.fehler{color:#fff;background:var(--rot);border-color:var(--rot)}
+#zeichen{display:flex;gap:4px;align-items:center;min-width:0}
+
+/* STOPP und Fahrt frei: groß, mit Form und Wort, nie nur Farbe */
+#strom{display:flex;justify-content:center}
+#strom button{min-height:44px;width:172px;justify-content:flex-start;gap:10px;padding:0 14px;border-radius:8px;border:2px solid #fff;touch-action:none;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#strom .wort{display:flex;flex-direction:column;line-height:1.05;text-align:left;position:relative}
+#strom b{font-size:19px;letter-spacing:.03em}
+#strom small{font-size:11px;font-weight:600;white-space:nowrap}
+#stopp{background:var(--rot);color:#fff}
+#stopp:active{background:#7d150e}
+.achteck{width:26px;height:26px;flex:none;background:#fff;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);position:relative}
+.achteck::after{content:"";position:absolute;inset:8px;background:var(--rot)}
+#stopp.gesperrt{background:var(--leiste);color:#ffcb74;border:2px dashed currentColor}
+#stopp.gesperrt .achteck{background:#ffcb74}
+#stopp.gesperrt .achteck::after{background:var(--leiste)}
+#stopp[aria-busy=true]{opacity:1;pointer-events:auto;box-shadow:0 0 0 3px #fff8}
+#los{background:var(--akzent);color:var(--auf-akzent);border-color:var(--akzent)}
+#los::before{content:"";position:absolute;inset:0;background:#6fd284;transform-origin:left;transform:scaleX(0)}
+#los.haelt::before{transform:scaleX(1);transition:transform .9s linear!important}
+.pfeil{width:0;height:0;border-left:20px solid currentColor;border-top:13px solid transparent;border-bottom:13px solid transparent;margin:0 3px;position:relative;flex:none}
+/* Beim Halt stehen STOPP und „Fahrt frei“ nebeneinander */
+body.angehalten #strom{gap:6px}
+body.angehalten #strom button{width:150px;padding:0 8px;gap:7px}
+@media (max-width:620px){body.angehalten #strom button{width:auto;min-width:92px;justify-content:center}
+  body.angehalten #strom .achteck,body.angehalten #strom .pfeil,body.angehalten #strom small,body.angehalten .marke.sim{display:none}
+  body.angehalten #strom b{font-size:15px}}
+.anlage-kann{margin:0 0 8px;padding-left:18px;font-size:14px;line-height:1.5}
+body[data-strom=aus] #leiste{box-shadow:inset 0 -4px 0 #ff5a4a}
+
+#banner{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;background:var(--warn-flaeche);color:var(--warn);font-weight:650;text-align:center;line-height:1.3}
+
+#anordnen{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));border-top:1px solid #ffffff20}
+#anordnen input{width:min(260px,40vw);min-height:44px}
+#anordnen .rest{flex:1}
+
+/* ---------------------------------------------------------------- Bühne */
+#rahmen{flex:1;min-height:0;display:flex;max-width:none;margin:0;background:var(--leiste);
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.mit-reiter #rahmen{padding-bottom:0}
+#buehne{flex:1;position:relative;overflow:hidden;background:var(--rand2)}
+.bereich{position:absolute;display:flex;flex-direction:column;background:var(--seite);visibility:hidden;pointer-events:none;overflow:hidden}
+.bereich.sichtbar{visibility:visible;pointer-events:auto}
+.bereich iframe{flex:1;width:100%;height:100%;min-height:0;border:0;display:block}
+.bereich-reiter{flex:none;display:flex;background:var(--flaeche);border-bottom:1px solid var(--rand)}
+.bereich-reiter button{flex:1;min-width:0;min-height:44px;border:0;border-radius:0;background:none;border-bottom:4px solid #0000;color:var(--text2)}
+.bereich-reiter button[aria-selected=true]{color:var(--text);border-bottom-color:var(--akzent-text);font-weight:700}
+/* kleiner Griff oben in der Mitte: deckt nichts Wichtiges zu, Tippfläche größer als gezeichnet */
+.griff{position:absolute;z-index:3;top:0;left:50%;translate:-50% 0;width:64px;height:24px;min-height:0;padding:0;background:none;border:0;border-radius:0}
+.griff::before{content:"•••";display:block;width:40px;height:14px;margin:0 auto;border-radius:0 0 8px 8px;background:var(--leiste);color:var(--leiste-text);font-size:11px;line-height:11px;letter-spacing:1px;text-align:center;opacity:.8}
+.griff:active::before{opacity:1;background:var(--akzent);color:var(--auf-akzent)}
+.bereich>.griff{align-self:center}
+.hat-reiter>.griff{top:44px}
+.platzhalter{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 16px;text-align:center;color:var(--text2);overflow:auto}
+.platzhalter .icon{width:40px;height:40px}
+.platzhalter h2{margin:0;color:var(--text);font-size:18px}
+.platzhalter p{margin:0;max-width:36ch}
+.teiler{position:absolute;z-index:5;top:0;bottom:0;width:24px;translate:-12px 0;cursor:col-resize;touch-action:none}
+.teiler::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:6px;background:var(--leiste)}
+.teiler::after{content:"";position:absolute;left:11px;top:calc(50% - 24px);width:2px;height:48px;border-radius:1px;background:var(--leiste-text)}
+.teiler.zieht::before{background:var(--akzent-text)}
+#schutz{position:fixed;inset:0;z-index:60;cursor:col-resize;touch-action:none}
+.leerbuehne{position:absolute;inset:0;display:flex;background:var(--seite)}
+
+/* Anordnen: Tafel über jedem Bereich */
+.tafel{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:color-mix(in srgb,var(--seite) 82%,transparent)}
+.tafel>*{width:100%;max-width:260px}
+
+#reiter{flex:none;display:flex;justify-content:space-around;padding:4px max(2px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(2px,env(safe-area-inset-left))}
+#reiter button{flex:1;min-width:0;flex-direction:column;gap:1px;min-height:48px;padding:2px;border:0;background:none;color:inherit;font-size:11px}
+#reiter button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reiter button[aria-current]{background:var(--schild);color:var(--schild-text)}
+
+/* ---------------------------------------------------------------- Menü und Blätter */
+.decke{position:fixed;inset:0;z-index:70}
+.klappe{position:fixed;z-index:71;min-width:230px;max-width:min(340px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;background:var(--flaeche);color:var(--text);border:1px solid var(--rand2);border-radius:12px;box-shadow:var(--schatten);padding:6px}
+.klappe button,.klappe a{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:0;background:none;border-radius:8px;text-align:left;color:var(--text);text-decoration:none;font-weight:550}
+.klappe [aria-current]{background:var(--akzent-flaeche)}
+.klappe h3{margin:8px 10px 2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)}
+.klappe p{margin:6px 10px;font-size:13px;color:var(--text2)}
+.klappe .icon{width:20px;height:20px}
+.bild{display:inline-flex;gap:2px;width:34px;height:20px;flex:none}
+.bild i{flex:1;border:1.5px solid currentColor;border-radius:2px}
+.bild i.breit{flex:2.6}
+
+#blatt{position:fixed;z-index:50;top:calc(var(--hoehe) + env(safe-area-inset-top));bottom:0;right:0;width:min(760px,78vw);display:flex;flex-direction:column;background:var(--seite);border-left:2px solid var(--leiste);box-shadow:var(--schatten)}
+#blatt.links{right:auto;left:0;border-left:0;border-right:2px solid var(--leiste)}
+#blatt .blatt-kopf{display:flex;align-items:center;gap:8px;padding:2px 6px 2px 14px;background:var(--flaeche);border-bottom:1px solid var(--rand)}
+#blatt .blatt-kopf b{flex:1}
+#blatt .inhalt{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+#blatt iframe{flex:1;width:100%;border:0}
+dialog.einst{position:fixed;z-index:55;top:calc(var(--hoehe) + env(safe-area-inset-top));bottom:0;right:0;left:auto;margin:0;height:auto;max-height:none;border-radius:0;padding-top:14px}
+dialog.einst[open]{animation:none}
+@media (max-width:700px){dialog.einst{left:0;width:100%;max-width:none}}
+.einst fieldset{border:1px solid var(--rand);border-radius:var(--r);margin:0 0 12px;padding:8px 12px 4px}
+.einst legend{font-weight:680;padding:0 4px}
+.einst h3{margin-top:22px}
+.modulzeile{display:flex;align-items:center;gap:8px}.modulzeile .icon{width:20px;height:20px}
+.nachfrage{margin-top:12px;padding:12px;border:2px solid #b23a2a;border-radius:10px}
+
+/* schmal: nur Lämpchenzahl statt Namen */
+@media (max-width:1480px){#module-knopf .lang{display:none}#module-knopf .kurz{display:inline-flex}}
+#module-knopf{overflow:hidden}
+@media (max-width:700px){
+  #leiste{gap:4px}
+  #layout-knopf{display:none!important}
+  #strom button{width:142px;padding:0 9px;gap:8px}
+  #strom b{font-size:17px}
+  #zeichen{flex-direction:column;gap:2px;align-items:flex-end}
+  .marke{font-size:10px;padding:0 4px}
+  #blatt{width:100%;border-left:0}
+  #leiste .seite button{padding:0 7px}
+}

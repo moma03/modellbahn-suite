@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76472",
+  "system": "db",
+  "name": {
+    "en": "Colour-light dwarf shunting signal, DB standard design",
+    "de": "Licht-Gleissperrsignal (DB-Einheitsbauart)"
+  },
+  "scale": "H0",
+  "kind": "shunting",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "sh0",
+      "name": {
+        "en": "Sh 0 — shunting forbidden",
+        "de": "Sh 0 (Ra 11) — Fahrverbot"
+      },
+      "colours": [
+        "white",
+        "white"
+      ]
+    },
+    {
+      "id": "sh1",
+      "name": {
+        "en": "Sh 1 — shunting permitted",
+        "de": "Sh 1 (Ra 12) — Fahrverbot aufgehoben"
+      },
+      "colours": [
+        "white",
+        "white"
+      ]
+    }
+  ],
+  "heightMm": 16,
+  "offsetMm": 25,
+  "baseWidthMm": 14,
+  "icon": {
+    "signal": "icons/sh-db.svg",
+    "schematic": "icons/sh-light.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76472",
+  "source": "Märklin 76472, Licht-Gleissperrsignal (DB-Einheitsbauart). Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Dimensions copied from the nearest entry and still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

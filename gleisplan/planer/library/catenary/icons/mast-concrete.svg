@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 64" width="40" height="64">
+  <title>Concrete mast</title>
+  <!-- Tapered, the way a cast mast is: wider at the foot than at the head. -->
+  <path d="M9 60 L15 60 L13.5 10 L10.5 10 Z" fill="#9ca3af" stroke="#6b7280" stroke-width="1"/>
+  <path d="M12 12 H34" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 12 V18" stroke="#6b7280" stroke-width="1.5"/>
+  <path d="M14 22 H38" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="5" y="59" width="14" height="4" rx="1" fill="#6b7280"/>
+</svg>

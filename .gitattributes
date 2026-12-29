@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.omrp binary
+
+# Gebaute Dateien: in Vergleichen eingeklappt
+gleisplan/web/** linguist-generated=true
+gleisplan/planer/package-lock.json linguist-generated=true
+stellwerk/*.html linguist-generated=true
+stellwerk/kacheln.js linguist-generated=true
+stellwerk/kacheln/kacheln.json linguist-generated=true
+stellwerk/kacheln/**/*.svg linguist-generated=true

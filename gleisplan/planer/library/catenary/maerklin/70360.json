@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "maerklin/70360",
+  "vendor": "Märklin",
+  "article": "70360",
+  "name": {
+    "en": "Catenary wire, 360 mm, straight",
+    "de": "Fahrdraht, 360 mm, gerade Strecke"
+  },
+  "scale": "H0",
+  "kind": "wire",
+  "heightMm": null,
+  "offsetMm": null,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": 360,
+  "forRadiusMm": null,
+  "icon": "icons/wire-straight.svg",
+  "topIcon": null,
+  "source": "https://www.maerklin.de/de/produkte/details/article/70360 — Länge 360 mm, vorgesehen für gerade Strecken, Packung mit 5 Stück.",
+  "verified": true
+}

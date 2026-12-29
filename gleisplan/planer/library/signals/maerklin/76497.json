@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76497",
+  "system": "db",
+  "name": {
+    "en": "Colour-light home signal with distant signal (entry signal)",
+    "de": "Lichthauptsignal mit Lichtvorsignal (Einfahrsignal)"
+  },
+  "scale": "H0",
+  "kind": "home",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "hp0",
+      "name": {
+        "en": "Hp 0 — stop",
+        "de": "Hp 0 — Halt"
+      },
+      "colours": [
+        "red"
+      ]
+    },
+    {
+      "id": "hp1",
+      "name": {
+        "en": "Hp 1 — proceed",
+        "de": "Hp 1 — Fahrt"
+      },
+      "colours": [
+        "green"
+      ]
+    },
+    {
+      "id": "hp2",
+      "name": {
+        "en": "Hp 2 — proceed slowly",
+        "de": "Hp 2 — Langsamfahrt"
+      },
+      "colours": [
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "id": "hp1-vr0",
+      "name": {
+        "en": "Hp 1 with Vr 0 — proceed, expect stop",
+        "de": "Hp 1 mit Vr 0 — Fahrt, Halt erwarten"
+      },
+      "colours": [
+        "green",
+        "yellow",
+        "yellow"
+      ]
+    },
+    {
+      "id": "hp1-vr1",
+      "name": {
+        "en": "Hp 1 with Vr 1 — proceed, expect clear",
+        "de": "Hp 1 mit Vr 1 — Fahrt, Fahrt erwarten"
+      },
+      "colours": [
+        "green",
+        "green",
+        "green"
+      ]
+    }
+  ],
+  "heightMm": 69,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/hp-einfahr-vr.svg",
+    "schematic": "icons/hp-light.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76497",
+  "source": "Märklin 76497, Lichthauptsignal mit Lichtvorsignal (Einfahrsignal). Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Dimensions copied from the nearest entry and still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

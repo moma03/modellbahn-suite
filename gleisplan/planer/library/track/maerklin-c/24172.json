@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24172",
+  "system": "maerklin-c",
+  "article": "24172",
+  "name": {
+    "en": "Straight track, 171.7 mm",
+    "de": "Gerades C-Gleis, Länge 171,7 mm (Länge des Gegenbogens)"
+  },
+  "kind": "straight",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 171.7
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "assertPorts": {
+    "b": {
+      "x": 171.7,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24172",
+  "verified": true,
+  "tags": ["straight"]
+}

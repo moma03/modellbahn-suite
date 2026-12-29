@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "id": "h0/g10-van",
+  "name": {
+    "en": "Two-axle covered van (G 10)",
+    "de": "Gedeckter Güterwagen (G 10)"
+  },
+  "scale": "H0",
+  "kind": "wagon",
+  "lengthOverBuffersMm": 105.7,
+  "bodyLengthMm": 89.7,
+  "bodyWidthMm": 34.7,
+  "pivotSpacingMm": 51.7,
+  "bogieWheelbaseMm": 0,
+  "minRadiusMm": 360,
+  "source": "G 10 covered van at 1:87 - 9.2 m over buffers, 4.5 m wheelbase, 3.02 m wide. A rigid wagon, so its axles are its pivots.",
+  "verified": false
+}

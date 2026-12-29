@@ -1,0 +1,131 @@
+/* Betriebswerk – nur Anordnung; Farben und Bausteine kommen aus suite.css */
+main.bw{max-width:1320px;padding:12px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
+#liste,#blatt{min-width:0}
+.ohne-liste #liste{display:none}
+.ohne-liste #blatt{max-width:920px;margin:0 auto}
+@media (max-width:899px){
+  .akte-offen #liste{display:none}
+  .liste-offen #blatt{display:none}
+}
+@media (min-width:900px){
+  main.bw:not(.ohne-liste){display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:16px;align-items:start}
+  main.bw:not(.ohne-liste) #liste{position:sticky;top:calc(var(--kopf) + 8px);max-height:calc(100dvh - var(--kopf) - 16px);overflow:auto;overscroll-behavior:contain}
+  .nur-schmal{display:none!important}
+}
+.kopf nav a .icon{display:none}
+@media (max-width:700px){.kopf nav a .icon{display:block}}
+/* Im Hub: keine eigene Kopfleiste. Die Bereiche stehen als Reiter über der Seite, der Speicherstand unten. */
+.bereiche{display:none}
+.eingebettet .kopf{position:static;min-height:0;height:0;padding:0;background:none}
+.eingebettet .kopf>:not(.kopf-rechts),.eingebettet #lampe[data-st=ok],.eingebettet #hub{display:none}
+.eingebettet .kopf-rechts{position:fixed;z-index:80;right:8px;bottom:8px;margin:0}
+.eingebettet #stand:not(:empty),.eingebettet #lampe{background:var(--leiste);color:var(--leiste-text);padding:6px 12px;border-radius:8px}
+.eingebettet .bereiche{display:flex;margin:0;padding:0 8px;background:var(--flaeche)}
+.eingebettet .bereiche a{display:flex;align-items:center;min-height:var(--tipp);padding:0 10px;text-decoration:none;font-size:14px}
+.eingebettet body{padding-bottom:0}
+.eingebettet{--kopf:0px}
+#hub .icon{width:22px;height:22px}
+#stand{font-size:14px;white-space:nowrap}
+#stand.fehler{color:#ff9a8c;font-weight:680}
+@media (max-width:419px){#lampe{font-size:0;gap:0}}
+
+h1{font-size:23px;margin:0}
+h2{margin:20px 0 8px;font-size:17px}
+h2:first-child{margin-top:0}
+
+.filter{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:8px 0}
+.filter select{min-width:0;width:100%}
+.zeile-kopf{display:flex;gap:8px;align-items:center}
+.zeile-kopf>input,.zeile-kopf>h2{flex:1;min-width:0;margin:0}
+.bildchen{width:64px;height:44px;object-fit:cover;border-radius:5px;background:var(--flaeche2);border:1px solid var(--rand);flex:none;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+#liste .eintrag{gap:10px;padding:7px 10px}
+
+.akte-kopf{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.akte-kopf>div{flex:1;min-width:0}
+.akte-kopf h1{overflow-wrap:anywhere}
+.akte-kopf .bildchen{width:92px;height:62px}
+.akte-kopf .sub{font-size:14px}
+.reiter{margin-bottom:12px;scrollbar-width:none}
+.reiter a{display:flex;align-items:center;min-height:var(--tipp);padding:0 12px;text-decoration:none;font-size:15px}
+
+.felder{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px;margin:0 0 8px}
+.felder .feld{margin:0;min-width:0}
+.felder .breit{grid-column:1/-1}
+.paar{display:flex;gap:8px}
+.paar>select{flex:1;min-width:0}
+.paar>input{flex:1;min-width:0}
+.feldmeldung{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--fehler-flaeche);color:var(--fehler);font-size:14px;font-weight:550;margin-top:4px}
+.feldmeldung.tipp{background:var(--warn-flaeche);color:var(--warn)}
+.feldmeldung button{font-size:14px}
+.feldmeldung span{flex:1 1 100%}
+input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
+
+.posten{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);margin:0 0 8px}
+.posten>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;cursor:pointer;list-style:none}
+.posten>summary::-webkit-details-marker{display:none}
+.posten>summary::after{content:"";width:8px;height:8px;border:solid var(--text2);border-width:0 2px 2px 0;rotate:45deg;flex:none;margin:0 4px 4px 0}
+.posten[open]>summary::after{rotate:225deg;margin-bottom:-4px}
+.posten>summary .eintrag-text>*{white-space:normal;overflow-wrap:anywhere}
+.posten>.innen{padding:10px 12px 12px;border-top:1px solid var(--rand)}
+.neu{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 12px}
+.neu>.feld{flex:1 1 150px;margin:0;min-width:0}
+.neu>.feld.schmal{flex:0 1 100px}
+.neu>select{flex:1 1 180px;min-width:0;width:auto}
+
+.funktion{display:grid;grid-template-columns:40px minmax(0,1fr) 150px 110px 44px;gap:6px;align-items:start;padding:8px 10px}
+.funktion+.funktion{border-top:1px solid var(--rand)}
+.funktion>b{line-height:var(--tipp);font-variant-numeric:tabular-nums}
+.funktion .unten{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.funktion .unten:empty{display:none}
+.funktion input[type=text]{min-width:0}
+.tafel{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);margin:0 0 12px}
+@media (max-width:559px){
+  .funktion{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 44px}
+  .funktion>.fname{grid-column:2/4}
+  .funktion>.fsymbol{grid-column:2}
+  .funktion>.fart{grid-column:3}
+  .funktion>.weg{grid-column:4;grid-row:1}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .funktion{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 44px}
+  .funktion>.fname{grid-column:2/4}
+  .funktion>.fsymbol{grid-column:2}
+  .funktion>.fart{grid-column:3}
+  .funktion>.weg{grid-column:4;grid-row:1}
+}
+.funktion>select{width:100%;min-width:0;padding-left:8px}
+
+.vorschlag{display:grid;grid-template-columns:44px 40px minmax(0,1fr);gap:6px;padding:8px 10px;align-items:start}
+.vorschlag+.vorschlag{border-top:1px solid var(--rand)}
+.vorschlag>label{display:flex;align-items:center;justify-content:center;min-height:var(--tipp)}
+.vorschlag>b{line-height:var(--tipp)}
+.vorschlag .quelle{font-size:13px;color:var(--text2);overflow-wrap:anywhere;margin:4px 0 0}
+.vorschlag .quelle a{display:inline-block;padding:10px 8px 10px 0;font-size:14px}
+
+.cv{display:grid;grid-template-columns:64px 90px minmax(0,1fr) 44px;gap:6px;align-items:start;padding:8px 10px}
+.cv+.cv{border-top:1px solid var(--rand)}
+.cv>b{line-height:var(--tipp);font-variant-numeric:tabular-nums}
+.cv input{width:100%;min-width:0}
+.cv .datum{grid-column:3;font-size:13px;color:var(--text2)}
+@media (max-width:479px){.cv{grid-template-columns:64px minmax(0,1fr) 44px}.cv>.cvnotiz{grid-column:1/-1;grid-row:2}.cv>.weg{grid-column:3;grid-row:1}.cv>.datum{grid-column:1/-1}}
+
+.fortschritt{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.fortschritt progress{flex:1}
+.wahl{display:flex;gap:10px;align-items:center;min-height:var(--tipp)}
+.titelbild{display:block;max-width:min(100%,360px);border-radius:var(--r);border:1px solid var(--rand);margin:0 0 8px}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.eintrag.doppelt .eintrag-text>*{white-space:normal;overflow-wrap:anywhere}
+input[type=file]{display:none}
+.funktion .wahl{white-space:nowrap}
+.funktion .wahl input[type=text]{width:90px}
+@media (max-width:479px){
+  .akte-kopf{gap:8px}
+  .akte-kopf span.bildchen{display:none}
+  .akte-kopf img.bildchen{width:60px;height:42px}
+  .akte-kopf h1{font-size:20px}
+}
+.neu>.feld.schmal:has(input[type=date]){flex:0 1 170px}
+#blatt>h1{margin:0 0 10px}
+@media (max-width:359px){.eingebettet .bereiche{gap:0;padding:0 2px}.eingebettet .bereiche a{padding:0 6px;font-size:13px}}
+.knopfreihe>.neu{flex:1 1 100%;min-width:0;margin:0}
+.knopfreihe>.knopf{max-width:100%;overflow:hidden;white-space:nowrap}

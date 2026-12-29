@@ -1,0 +1,54 @@
+<!-- Im Hub (in einem Rahmen) ohne Bereichsleiste; steht vor der Kopfleiste, damit nichts aufblitzt -->
+<script>if (window.parent !== window) document.documentElement.classList.add("eingebettet");</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+<symbol id="i-stelltisch" viewBox="0 0 24 24"><path d="M2 15.5h20M8 15.5l6-7h8"/><circle cx="5" cy="9" r="1.8"/></symbol>
+<symbol id="i-editor" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5l3.5 3.5"/></symbol>
+<symbol id="i-gleisplan" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="6.5"/><path d="M8 18.5c4-.5 5.5-4.5 9.5-5.5"/></symbol>
+<symbol id="i-hilfe" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5zM12 6.5V20"/></symbol>
+<symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+<symbol id="i-mehr" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+<symbol id="i-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+<symbol id="i-weiter" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+<symbol id="i-rueckgaengig" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 010 11h-4"/></symbol>
+<symbol id="i-wiederholen" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5.5 5.5 0 000 11h4"/></symbol>
+<symbol id="i-drehen" viewBox="0 0 24 24"><path d="M20 5v5h-5M19.5 10A8 8 0 1020 14"/></symbol>
+<symbol id="i-drehen-links" viewBox="0 0 24 24"><path d="M4 5v5h5M4.5 10A8 8 0 114 14"/></symbol>
+<symbol id="i-tauschen" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+<symbol id="i-umkehren" viewBox="0 0 24 24"><path d="M7 20V9a5 5 0 0110 0v11M13.5 16.5L17 20l3.5-3.5"/></symbol>
+<symbol id="i-spiegeln" viewBox="0 0 24 24"><path d="M3 12h18M6 9l6-6 6 6zM6 15l6 6 6-6z"/></symbol>
+<symbol id="i-ausrichten" viewBox="0 0 24 24"><path d="M9 9h6v6H9zM12 2v4M12 18v4M2 12h4M18 12h4M10 4l2-2 2 2M10 20l2 2 2-2M4 10l-2 2 2 2M20 10l2 2-2 2"/></symbol>
+<symbol id="i-pinsel" viewBox="0 0 24 24"><path d="M19.5 3.5c-3 1.5-7.5 6-9.5 9l2.5 2.5c3-2 7.5-6.5 9-9.5zM9.5 13.5c-2.5 0-4 1.5-4 3.5 0 1.5-1 2.5-2.5 3 3 1.5 8 1 8.5-3.5z"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+<symbol id="i-form" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 13h7v7h-7zM14 4l6 6M4 20l7-7" /></symbol>
+<symbol id="i-loeschen" viewBox="0 0 24 24"><path d="M4 6.5h16M9 6.5V4h6v2.5M6.5 6.5L7.5 20h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol>
+<symbol id="i-mehrfach" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8.5 12.5l2.5 2.5 4.5-5.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-einpassen" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-protokoll" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></symbol>
+<symbol id="i-laden" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-oeffnen" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14"/></symbol>
+<symbol id="i-suchen" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-melder" viewBox="0 0 24 24"><circle cx="12" cy="14" r="2"/><path d="M8 10.5a6 6 0 018 0M5 7.5a10 10 0 0114 0M4 20h16"/></symbol>
+<symbol id="i-fahren" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+<symbol id="i-frage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.6a2.7 2.7 0 015.4.2c0 1.9-2.7 2.2-2.7 4M12 17h.01"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-warnung" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.5M12 17.300h.01"/></symbol>
+</defs></svg>
+<header class="kopf">
+  <a class="kopf-zurueck" href="Stelltisch.html">‹ Stelltisch</a>
+  <span class="kopf-titel">{{TITEL}}</span>
+  <nav aria-label="Bereiche">
+    <a href="index.html" data-seite="start"><svg class="icon"><use href="#i-start"/></svg>Start</a>
+    <a href="Stelltisch.html" data-seite="stelltisch"><svg class="icon"><use href="#i-stelltisch"/></svg>Stelltisch</a>
+    <a href="Stelltisch-Editor.html" data-seite="editor"><svg class="icon"><use href="#i-editor"/></svg>Editor</a>
+    <a href="../gleisplan/" data-seite="gleisplan" data-gleisplaner><svg class="icon"><use href="#i-gleisplan"/></svg>Gleisplan</a>
+    <a href="Hilfe.html" data-seite="hilfe"><svg class="icon"><use href="#i-hilfe"/></svg>Hilfe</a>
+    <a href="Einstellungen.html" data-seite="einstellungen"><svg class="icon"><use href="#i-einstellungen"/></svg>Einstellungen</a>
+  </nav>
+  <div class="kopf-rechts" id="kopf-rechts"></div>
+  <button type="button" class="stopp nur-allein" id="kopf-stop" data-nur-pi aria-label="STOP – Gleisspannung ausschalten">STOP</button>
+</header>

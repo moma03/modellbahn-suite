@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/131",
+  "vendor": "Sommerfeldt",
+  "article": "131",
+  "name": {
+    "en": "Cross span bridge with mast, 360 mm",
+    "de": "Quertragwerk mit Mast, 360 mm"
+  },
+  "scale": "H0",
+  "kind": "portal",
+  "heightMm": null,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": 360,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/portal.svg",
+  "topIcon": "icons/top/portal-foot.svg",
+  "source": "https://www.sommerfeldt.de/en/catenary-systems/rail-gauge-h0-h0m/germany/ — cross span bridge with mast, 360 mm, kit. The 360 mm is the span it crosses.",
+  "verified": true
+}

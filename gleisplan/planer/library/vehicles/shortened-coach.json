@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "id": "h0/shortened-coach",
+  "name": {
+    "en": "Shortened coach, 26.4 m body at 1:100",
+    "de": "Verkürzter Reisezugwagen"
+  },
+  "scale": "H0",
+  "kind": "coach",
+  "lengthOverBuffersMm": 264,
+  "bodyLengthMm": 254,
+  "bodyWidthMm": 32.5,
+  "pivotSpacingMm": 190,
+  "bogieWheelbaseMm": 26,
+  "minRadiusMm": 360,
+  "source": "The shortened main-line coach most makers sell for set-track curves: a 26.4 m prototype drawn nearer 1:100 so it will take R1. Included to show what the shortening buys.",
+  "verified": false
+}

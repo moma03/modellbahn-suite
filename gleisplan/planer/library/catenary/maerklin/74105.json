@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "maerklin/74105",
+  "vendor": "Märklin",
+  "article": "74105",
+  "name": {
+    "en": "Centre mast",
+    "de": "Mittelmast"
+  },
+  "scale": "H0",
+  "kind": "middle-mast",
+  "heightMm": null,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-middle.svg",
+  "topIcon": "icons/top/mast-middle.svg",
+  "source": "https://www.maerklin.de/en/products/gauge-h0/accessories/catenaries — Märklin's H0 catenary range. Height and track spacing are not published for this article. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/185",
+  "vendor": "Sommerfeldt",
+  "article": "185",
+  "name": {
+    "en": "Lineside mast, lattice type",
+    "de": "Streckenmast, Gittermast"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 102,
+  "offsetMm": 34,
+  "baseWidthMm": 11,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-lattice.svg",
+  "topIcon": "icons/top/mast-lattice.svg",
+  "source": "https://www.sommerfeldt.de/en/product-2-3.html — mast height 102 mm, distance to track centre 34 mm, base 11 × 7 mm, 5 pieces.",
+  "verified": true
+}

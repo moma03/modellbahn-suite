@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76493",
+  "system": "db",
+  "name": {
+    "en": "Colour-light home signal (entry signal)",
+    "de": "Lichthauptsignal (Einfahrsignal)"
+  },
+  "scale": "H0",
+  "kind": "home",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "hp0",
+      "name": {
+        "en": "Hp 0 — stop",
+        "de": "Hp 0 — Halt"
+      },
+      "colours": [
+        "red"
+      ]
+    },
+    {
+      "id": "hp1",
+      "name": {
+        "en": "Hp 1 — proceed",
+        "de": "Hp 1 — Fahrt"
+      },
+      "colours": [
+        "green"
+      ]
+    },
+    {
+      "id": "hp2",
+      "name": {
+        "en": "Hp 2 — proceed slowly",
+        "de": "Hp 2 — Langsamfahrt"
+      },
+      "colours": [
+        "green",
+        "yellow"
+      ]
+    }
+  ],
+  "heightMm": 69,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/hp-einfahr.svg",
+    "schematic": "icons/hp-light.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76493",
+  "source": "Märklin 76493, Lichthauptsignal (Einfahrsignal). Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Dimensions copied from the nearest entry and still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

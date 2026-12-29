@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "viessmann/4144",
+  "vendor": "Viessmann",
+  "article": "4144",
+  "name": {
+    "en": "Catenary wire for anchoring, 400 mm",
+    "de": "Fahrdraht zum Abspannen, 400 mm"
+  },
+  "scale": "H0",
+  "kind": "wire",
+  "heightMm": null,
+  "offsetMm": null,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": 400,
+  "forRadiusMm": null,
+  "icon": "icons/wire-straight.svg",
+  "topIcon": null,
+  "source": "https://viessmann-modell.com/sortiment/spur-h0/oberleitung/ — Fahrdraht zum Abspannen, 400 mm.",
+  "verified": true
+}

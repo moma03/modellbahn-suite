@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 24" width="46" height="24">
+  <title>Semaphore distant signal, panel symbol</title>
+  <path d="M1 5h3v14H1z" fill="#26262b"/>
+  <path d="M4 10h8v4H4z" fill="#26262b"/>
+  <rect x="8" y="2" width="36" height="20" rx="3" fill="#26262b"/>
+  <rect x="14" y="5" width="5" height="14" rx="1.5" fill="#facc15" transform="rotate(-35 20 12)"/>
+  <circle cx="33" cy="12" r="4.6" fill="#16a34a"/>
+</svg>

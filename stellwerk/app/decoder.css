@@ -1,0 +1,21 @@
+/* Decoder-Helfer – nutzt die Variablen aus seite.css, hell und dunkel */
+.decoder-helfer{display:flex;flex-direction:column;gap:12px;color:var(--text);max-width:640px}
+.decoder-helfer [hidden]{display:none}
+.dh-zeile{display:flex;gap:12px;flex-wrap:wrap}
+.dh-feld{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--text2);flex:none}
+.dh-zeile .dh-feld{flex:1 1 120px}
+.dh-feld select,.dh-feld input{min-height:var(--tipp);padding:0 10px;font:inherit;color:var(--text);
+  background:var(--flaeche2);border:1px solid var(--rand2);border-radius:var(--r)}
+.dh-versatz{display:flex;align-items:center;gap:10px;min-height:var(--tipp);font-size:.95rem}
+.dh-versatz input{width:24px;height:24px;margin:0}
+.dh-ergebnis{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--flaeche);
+  border:1px solid var(--rand);border-radius:var(--r)}
+.dh-zeichnung{display:flex;justify-content:center}
+.dh-schalter{width:100%;max-width:420px;height:auto}
+.dh-kopf{margin:0;font-size:1.05rem}
+.dh-cv{margin:0;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.dh-schritte{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.dh-warnung{margin:0;padding:8px 10px;color:var(--warn);background:var(--warn-flaeche);border-radius:var(--r)}
+.dh-hinweis,.dh-leer{margin:0;color:var(--text2);font-size:.9rem}
+.dh-quelle{margin:0;font-size:.85rem}
+.dh-quelle a{display:inline-flex;align-items:center;min-height:var(--tipp);color:var(--luft)}

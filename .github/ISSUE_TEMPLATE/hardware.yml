@@ -1,0 +1,18 @@
+name: Hardware report
+description: Tell us how it works with your command station
+labels: [hardware]
+body:
+  - type: input
+    attributes: {label: Command station and firmware}
+    validations: {required: true}
+  - type: checkboxes
+    attributes:
+      label: What did you try?
+      options:
+        - label: STOP cuts the track power and is confirmed
+        - label: Driving, direction, functions
+        - label: Points and signals (addresses match)
+        - label: Occupancy detectors
+        - label: RailCom
+  - type: textarea
+    attributes: {label: "What did not work?"}

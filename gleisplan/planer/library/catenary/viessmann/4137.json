@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "viessmann/4137",
+  "vendor": "Viessmann",
+  "article": "4137",
+  "name": {
+    "en": "Catenary wire, 163.5 mm",
+    "de": "Fahrdraht, 163,5 mm"
+  },
+  "scale": "H0",
+  "kind": "wire",
+  "heightMm": null,
+  "offsetMm": null,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": 163.5,
+  "forRadiusMm": null,
+  "icon": "icons/wire-straight.svg",
+  "topIcon": null,
+  "source": "https://viessmann-modell.com/spur-h0/oberleitung/283h0-fahrdraht-163-5-mm-5-stueck/4137 — Fahrdraht 163,5 mm, 5 Stück.",
+  "verified": true
+}

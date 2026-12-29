@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>Lattice mast, from above</title>
+  <!-- Seen from above, as a plan sees everything: the mast's own footprint beside
+       the rail. Up in this drawing is toward the road it carries; the bracket
+       reaching over that road is drawn by the plan itself, out to the pin the
+       wire hangs from, because its length is the mast's published offset. -->
+  <rect x="6" y="6" width="12" height="12" fill="#ffffff" stroke="#4b5563" stroke-width="1.6"/>
+  <path d="M6 6 L18 18 M18 6 L6 18" stroke="#4b5563" stroke-width="1.1"/>
+</svg>

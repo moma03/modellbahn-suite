@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/125",
+  "vendor": "Sommerfeldt",
+  "article": "125",
+  "name": {
+    "en": "Tower mast, 140 mm",
+    "de": "Turmmast, 140 mm"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 140,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-tower.svg",
+  "topIcon": "icons/top/mast-tower.svg",
+  "source": "https://www.sommerfeldt.de/en/catenary-systems/rail-gauge-h0-h0m/germany/ — tower mast 140 mm high, lacquered, 4 pieces. It carries a span across several tracks rather than a bracket over one, so the plan offers its wire at the mast's own top; the span itself is a separate article, strung from tower mast to tower mast. Where a maker does not publish the distance from track centre, the plan uses the 34 mm both Sommerfeldt and Viessmann give for a plain H0 lineside mast; it is marked here as unpublished rather than measured, which is why the entry is unverified.",
+  "verified": false,
+  "pins": [
+    {
+      "alongMm": 0,
+      "acrossMm": 0
+    }
+  ]
+}

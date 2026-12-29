@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24994",
+  "system": "maerklin-c",
+  "article": "24994",
+  "name": {
+    "en": "Switch track, 94.2 mm",
+    "de": "Schaltgleis, Länge 94,2 mm"
+  },
+  "kind": "special",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 94.2
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "feature": "switch",
+  "assertPorts": {
+    "b": {
+      "x": 94.2,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "Märklin: 94,2 mm, the length of the plain straight 24094 - these are that piece with something wired into it, so they drop into a plan wherever it would go. A Schaltgleis closes a contact as a train passes, to trigger something else - it is operated by the train rather than by you.",
+  "verified": false,
+  "tags": ["special", "switch"]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "db/hp-form",
+  "system": "db",
+  "name": {
+    "en": "Semaphore home signal (Hp)",
+    "de": "Formhauptsignal"
+  },
+  "scale": "H0",
+  "kind": "home",
+  "form": "semaphore",
+  "aspects": [
+    {
+      "id": "hp0",
+      "name": { "en": "Hp 0 — stop, arm horizontal", "de": "Hp 0 — Halt, Flügel waagerecht" },
+      "colours": ["red"]
+    },
+    {
+      "id": "hp1",
+      "name": { "en": "Hp 1 — proceed, one arm raised", "de": "Hp 1 — Fahrt, ein Flügel schräg" },
+      "colours": ["green"]
+    },
+    {
+      "id": "hp2",
+      "name": {
+        "en": "Hp 2 — proceed slowly, two arms raised",
+        "de": "Hp 2 — Langsamfahrt, zwei Flügel schräg"
+      },
+      "colours": ["green", "yellow"]
+    }
+  ],
+  "heightMm": 92,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/hp-form.svg",
+    "schematic": "icons/hp-form.panel.svg"
+  },
+  "vendor": null,
+  "article": null,
+  "source": "Aspects: DB Richtlinie 301 (Signalbuch) — arm horizontal for Hp 0, one arm inclined for Hp 1, two arms for Hp 2. The colours recorded here are the night indications the same signal shows through its lamp. Height and offset are prototype dimensions divided by 87: about 8.0 m tall, about 3.0 m from track centre. Base width is model practice, not a catalogue figure.",
+  "verified": false
+}

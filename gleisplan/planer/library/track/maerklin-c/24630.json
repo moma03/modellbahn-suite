@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24630",
+  "system": "maerklin-c",
+  "article": "24630",
+  "name": {
+    "en": "Three-way turnout, 188.3 mm, 2 x 24.3°",
+    "de": "Dreiwegweiche, Länge 188,3 mm, 2 x 24,3°"
+  },
+  "kind": "turnout",
+  "origin": "a",
+  "states": ["left", "straight", "right"],
+  "defaultState": "straight",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "straight",
+      "segments": [
+        {
+          "line": 188.3
+        }
+      ]
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "left",
+      "segments": [
+        {
+          "arc": {
+            "radius": 437.5,
+            "sweep": -24.3
+          }
+        }
+      ]
+    },
+    {
+      "from": "a",
+      "to": "d",
+      "state": "right",
+      "segments": [
+        {
+          "arc": {
+            "radius": 437.5,
+            "sweep": 24.3
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "assertPorts": {
+    "b": {
+      "x": 188.3,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24630 | Anschlussmaße beidseitig wie Weichen 24611/24612.",
+  "verified": true,
+  "tags": ["turnout", "three-way", "r2"]
+}

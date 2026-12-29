@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "id": "h0/uic-x-coach",
+  "name": {
+    "en": "UIC-X coach, 26.4 m",
+    "de": "UIC-X-Wagen, 26,4 m"
+  },
+  "scale": "H0",
+  "kind": "coach",
+  "lengthOverBuffersMm": 303.4,
+  "bodyLengthMm": 292,
+  "bodyWidthMm": 32.5,
+  "pivotSpacingMm": 218.4,
+  "bogieWheelbaseMm": 29.9,
+  "minRadiusMm": 437.5,
+  "source": "UIC-X standard coach at 1:87 - 26.4 m over buffers, 19.0 m bogie centres, 2.825 m wide, 2.6 m bogie wheelbase. The long main-line coach that will not take R1.",
+  "verified": false
+}

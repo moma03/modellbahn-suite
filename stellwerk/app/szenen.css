@@ -1,0 +1,50 @@
+/* Stellwerk – Lehrszenen (szenenspieler.js) und die Felderklärung am Stelltisch. */
+.stelltisch .taste-ersatz{display:none}
+.szene{margin:0 0 22px;border:1px solid var(--rand);border-radius:var(--r);background:var(--flaeche);overflow:hidden}
+.szene-titel{padding:11px 16px 9px;font-weight:650}
+.szene-buehne{position:relative;background:#3a3d39;padding:12px;min-height:90px}
+.szene-buehne svg.stelltisch{display:block;width:100%;height:auto;max-height:46vh;pointer-events:none;user-select:none;-webkit-user-select:none}
+.szene-steuer{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 16px;border-top:1px solid var(--rand);min-height:72px}
+.szene-text{flex:1;min-width:0}
+.szene-jetzt{font-weight:550;line-height:1.4}
+.szene-meldung{font-size:14px;line-height:1.35;color:var(--fehler)}
+.szene-schritte{list-style:none;counter-reset:schritt;margin:0!important;padding:6px 16px 14px!important}
+.szene-schritte li{counter-increment:schritt;position:relative;margin:0!important;padding:5px 8px 5px 34px;border-radius:7px;line-height:1.45!important;color:var(--text2)}
+.szene-schritte li::before{content:counter(schritt);position:absolute;left:8px;font-weight:650;font-variant-numeric:tabular-nums}
+.szene-schritte li[aria-current]{background:var(--akzent-flaeche);color:var(--text)}
+/* Der Finger: Ring mit Welle beim Tippen */
+.finger{pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .25s}
+.finger.da{opacity:1}
+.finger .kuppe{fill:#fff;fill-opacity:.38;stroke:#fff;stroke-width:.9}
+.finger .welle{fill:none;stroke:#fff;stroke-width:.9;opacity:0}
+.finger.tippt .kuppe{animation:fingerdruck .4s ease-out}
+.finger.tippt .welle{animation:fingerwelle .6s ease-out}
+@keyframes fingerdruck{40%{fill-opacity:.85;r:4.6px}}
+@keyframes fingerwelle{from{opacity:.95;r:5px}to{opacity:0;r:13px}}
+/* Felderklärung über dem Plan; STOP in der Kopfleiste bleibt erreichbar */
+.erklaerung{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:12px;background:#0b0d0b80}
+.erklaerung-karte{display:flex;flex-direction:column;width:min(920px,100%);max-height:100%;background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;box-shadow:var(--schatten);overflow:hidden;animation:erklaerung-auf .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes erklaerung-auf{from{transform:translateY(14px);opacity:.3}}
+.erklaerung .dialog-kopf{margin:0;padding:12px 10px 4px 20px}
+.erklaerung-inhalt{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px 14px}
+.erklaerung-inhalt>p{max-width:68ch}
+.erklaerung .wahl{margin:2px 0 12px}
+.erklaerung .szene{margin:0}
+.erklaerung .szene-titel{display:none}
+.erklaerung .szene-buehne svg.stelltisch{max-height:max(150px,30vh)}
+.erklaerung-fuss{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--rand)}
+.erklaerung-kachel{display:block;width:216px;max-width:100%;border-radius:3px}
+.hilfe-rahmen{fill:#f4d03a33;stroke:#f4d03a;stroke-width:1.6;pointer-events:none}
+.erklaermodus .k{cursor:help}
+.erklaermodus .taste{cursor:help}
+.banner.frage{background:var(--akzent);color:var(--auf-akzent)}
+.banner.frage button{color:var(--auf-akzent)}
+@media (min-width:860px){
+  .erklaerung .szene-jetzt{display:none}
+  .erklaerung .szene.gespielt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+  .erklaerung .szene.gespielt .szene-buehne{grid-area:1/1}
+  .erklaerung .szene.gespielt .szene-steuer{grid-area:2/1;align-self:start;border-top:0}
+  .erklaerung .szene.gespielt .szene-schritte{grid-area:1/2/3/3;border-left:1px solid var(--rand);padding:12px!important}
+}
+@media (max-width:700px){.erklaerung-inhalt{padding:0 14px 12px}.erklaerung .dialog-kopf{padding-left:14px}.erklaerung-fuss{padding:10px 14px;flex-wrap:nowrap}.erklaerung-fuss>*{flex:1;padding:8px 6px;font-size:15px;white-space:nowrap}}
+@media print{.szene-buehne,.szene-steuer{display:none}.szene{break-inside:avoid}}

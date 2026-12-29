@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24064",
+  "system": "maerklin-c",
+  "article": "24064",
+  "name": {
+    "en": "Straight track, 64.3 mm",
+    "de": "Gerades C-Gleis, Länge 64,3 mm (Ausgleichsstück)"
+  },
+  "kind": "straight",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 64.3
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "assertPorts": {
+    "b": {
+      "x": 64.3,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "https://www.maerklin.de/de/produkte/details/article/24064",
+  "verified": true,
+  "tags": ["straight"]
+}

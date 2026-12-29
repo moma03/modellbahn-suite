@@ -1,0 +1,175 @@
+/* Suite – Gestaltung aller Module, verwandt mit dem Stellwerk: graugrüne Platten, weiße Schilder,
+ * Fahrstraßengelb für das, was gerade gilt. Hell und dunkel folgen dem Gerät, data-thema übersteuert. */
+:root{color-scheme:light;
+  --seite:#dfe2da;--flaeche:#eef0ea;--flaeche2:#fff;--rand:#bfc4b9;--rand2:#8d9488;--text:#1b1f1b;--text2:#4d544b;
+  --akzent:#f4d03a;--auf-akzent:#1b1a10;--akzent-text:#6a5300;--akzent-flaeche:#f8ebae;
+  --fehler:#a8231a;--fehler-flaeche:#f8dcd7;--ok:#1d6632;--ok-flaeche:#d5ebd8;--warn:#7a4b00;--warn-flaeche:#f9e5c3;
+  --luft:#1b55b5;--leiste:#272b28;--leiste-text:#d3d8cf;--schild:#fbfbf6;--schild-text:#15170f;--schatten:0 6px 24px #1b1f1b2e;
+  --r:10px;--tipp:44px;--kopf:calc(56px + env(safe-area-inset-top))}
+@media (prefers-color-scheme:dark){:root:not([data-thema=hell]){color-scheme:dark;
+  --seite:#171a18;--flaeche:#212522;--flaeche2:#2c312d;--rand:#3c433d;--rand2:#69726a;--text:#eaeee6;--text2:#a7afa4;
+  --akzent-text:#f4d03a;--akzent-flaeche:#443c17;--fehler:#ff9a8c;--fehler-flaeche:#4b221d;--ok:#86dc98;--ok-flaeche:#1e3b26;
+  --warn:#ffcb74;--warn-flaeche:#463415;--luft:#8fbcff;--leiste:#0f1110;--schatten:0 8px 30px #0008}}
+:root[data-thema=dunkel]{color-scheme:dark;
+  --seite:#171a18;--flaeche:#212522;--flaeche2:#2c312d;--rand:#3c433d;--rand2:#69726a;--text:#eaeee6;--text2:#a7afa4;
+  --akzent-text:#f4d03a;--akzent-flaeche:#443c17;--fehler:#ff9a8c;--fehler-flaeche:#4b221d;--ok:#86dc98;--ok-flaeche:#1e3b26;
+  --warn:#ffcb74;--warn-flaeche:#463415;--luft:#8fbcff;--leiste:#0f1110;--schatten:0 8px 30px #0008}
+*{box-sizing:border-box}
+[hidden],.versteckt{display:none!important}
+html{-webkit-text-size-adjust:100%;accent-color:var(--akzent-text)}
+body{margin:0;background:var(--seite);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+::selection{background:var(--akzent);color:var(--auf-akzent)}
+:focus-visible{outline:3px solid var(--luft);outline-offset:2px}
+.icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------------------------------------------------------------- Kopfleiste
+   <header class="kopf"><b class="kopf-marke">…</b><nav><a aria-current="page">…</a></nav><div class="kopf-rechts">…</div></header> */
+.kopf{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;min-height:var(--kopf);background:var(--leiste);color:var(--leiste-text);
+  padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.kopf-marke{font-weight:680;white-space:nowrap}
+.kopf nav{display:flex;gap:2px}
+.kopf nav a{display:flex;align-items:center;gap:8px;min-height:var(--tipp);padding:0 13px;border-radius:6px;color:inherit;text-decoration:none;font-size:15px;font-weight:550}
+.kopf nav a .icon{width:21px;height:21px}
+.kopf nav a[aria-current]{background:var(--schild);color:var(--schild-text)}
+.kopf-rechts{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.kopf button,.kopf .knopf{background:none;color:inherit;border-color:#ffffff30}
+.lampe{display:inline-flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.lampe::before{content:"";width:11px;height:11px;border-radius:50%;background:#545b54;border:1.5px solid #000a}
+.lampe[data-st=an]::before{background:#f4d03a}.lampe[data-st=aus]::before{background:#e2382b}.lampe[data-st=ok]::before{background:#6fd284}.lampe[data-st=halt]::before{background:#f09a2e}
+@media (max-width:700px){:root{--kopf:calc(52px + env(safe-area-inset-top))}
+  .kopf nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--leiste);padding:5px 4px calc(5px + env(safe-area-inset-bottom));justify-content:space-around}
+  .kopf nav a{flex-direction:column;justify-content:center;gap:1px;height:46px;padding:4px 6px;font-size:11px}
+  body:has(.kopf nav){padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
+/* im Hub: Marke und Navigation zeigt der Rahmen */
+.eingebettet{--kopf:calc(48px + env(safe-area-inset-top))}
+.eingebettet .kopf-marke,.eingebettet .kopf nav{display:none}
+.eingebettet body{padding-bottom:0}
+
+/* ---------------------------------------------------------------- Text */
+main{max-width:1120px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right)) 56px max(20px,env(safe-area-inset-left))}
+.eingebettet main{padding-top:14px}
+h1{font-size:27px;line-height:1.2;margin:0 0 6px;font-weight:680;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:32px 0 10px;font-weight:660}
+h3{font-size:16px;line-height:1.35;margin:22px 0 6px;font-weight:650}
+p{margin:0 0 10px}
+a{color:var(--luft);text-underline-offset:3px}
+.sub{color:var(--text2)}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------------------------------------------------------------- Knöpfe: .haupt, .gefahr, .still, .nur-icon */
+button,.knopf,select,textarea,input:not([type=checkbox],[type=radio],[type=range]){font:inherit;color:var(--text);
+  background:var(--flaeche2);border:1px solid var(--rand);border-radius:8px;min-height:var(--tipp);padding:8px 14px}
+button,.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;text-decoration:none;cursor:pointer;
+  touch-action:manipulation;transition:background .15s,border-color .15s,transform .1s}
+@media (hover:hover){button:hover:not(:disabled),.knopf:hover{border-color:var(--rand2)}}
+button:active:not(:disabled),.knopf:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button.haupt,.knopf.haupt{background:var(--akzent);border-color:#0000;color:var(--auf-akzent)}
+button.aktiv,button[aria-pressed=true]{background:var(--akzent-flaeche);border-color:var(--akzent-text)}
+button.gefahr,.knopf.gefahr{color:var(--fehler);border-color:currentColor}
+button.haupt.gefahr{background:var(--fehler);border-color:#0000;color:var(--flaeche2)}
+button.still,.knopf.still{background:none;border-color:#0000}
+button.nur-icon,.knopf.nur-icon{width:var(--tipp);padding:0;flex:none}
+[aria-busy=true]{opacity:.65;pointer-events:none}
+
+/* ---------------------------------------------------------------- Eingaben: <label class="feld">Name<input></label> */
+input:not([type=checkbox],[type=radio],[type=range],[type=number]),textarea,select{width:100%}
+select{padding-right:8px}
+input[type=number]{width:110px;font-variant-numeric:tabular-nums}
+input::placeholder,textarea::placeholder{color:var(--text2);opacity:1}
+textarea{resize:vertical;min-height:88px}
+input[type=range]{width:100%;min-height:var(--tipp)}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;margin:0;flex:none}
+.feld{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;font-size:14px;font-weight:600}
+.feld>:not(span){font-size:16px;font-weight:400}
+/* Schalter: <label class="schalter"><input type="checkbox" role="switch"> Text</label> – die Stellung zeigt auch der Knopfort */
+.schalter{display:inline-flex;gap:10px;align-items:center;min-height:var(--tipp);cursor:pointer}
+input[role=switch]{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:var(--rand2);position:relative;cursor:pointer;transition:background .15s}
+input[role=switch]::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:translate .15s}
+input[role=switch]:checked{background:var(--akzent)}
+input[role=switch]:checked::after{translate:20px 0;background:#1b1a10}
+input[role=switch]:disabled{opacity:.45}
+
+/* ---------------------------------------------------------------- Flächen, Listen, Reiter */
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.knoepfe.ende{justify-content:flex-end}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);padding:16px 18px;margin:0 0 12px}
+.karte>:first-child{margin-top:0}.karte>:last-child{margin-bottom:0}
+/* <ul class="liste"><li><a class="eintrag">icon <span class="eintrag-text"><b>…</b><span class="sub">…</span></span> …</a></li></ul> */
+.liste{list-style:none;margin:0 0 12px;padding:0;background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);overflow:hidden}
+.liste>*+*{border-top:1px solid var(--rand)}
+.eintrag{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;color:inherit;text-decoration:none;text-align:left}
+button.eintrag{justify-content:flex-start;background:none;border:0;border-radius:0;font-weight:400}
+button.eintrag:active:not(:disabled){transform:none}
+@media (hover:hover){a.eintrag:hover,button.eintrag:hover:not(:disabled){background:var(--flaeche2)}}
+.eintrag[aria-current],.eintrag[aria-selected=true]{background:var(--akzent-flaeche);box-shadow:inset 4px 0 var(--akzent-text)}
+.eintrag-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.eintrag-text>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eintrag-text .sub{font-size:14px}
+/* <div class="reiter" role="tablist"><button role="tab" aria-selected="true">…</button></div> */
+.reiter{display:flex;gap:2px;overflow-x:auto;border-bottom:2px solid var(--rand);margin:0 0 16px}
+.reiter>*{background:none;border:0;border-bottom:4px solid #0000;border-radius:0;white-space:nowrap;color:var(--text2)}
+.reiter>[aria-selected=true],.reiter>[aria-current]{color:var(--text);border-bottom-color:var(--akzent-text);font-weight:680}
+.reiter>:focus-visible{outline-offset:-3px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border:1px solid var(--rand2);border-radius:4px;font-size:13px;font-weight:550;white-space:nowrap;background:var(--flaeche2)}
+.chip .icon{width:16px;height:16px}
+.chip.ok{background:var(--ok-flaeche);color:var(--ok);border-color:currentColor}
+.chip.warn{background:var(--warn-flaeche);color:var(--warn);border-color:currentColor}
+.chip.fehler{background:var(--fehler-flaeche);color:var(--fehler);border-color:currentColor}
+.chip.akzent{background:var(--akzent-flaeche);border-color:var(--akzent-text)}
+button.chip{min-height:var(--tipp);font-size:15px;padding:4px 14px}
+/* <div class="leer">icon<h2>Noch keine Loks</h2><p>…</p><button class="haupt">…</button></div> */
+.leer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:40px 20px;color:var(--text2);border:1px dashed var(--rand2);border-radius:var(--r)}
+.leer .icon{width:40px;height:40px}
+.leer h2,.leer h3{margin:0;color:var(--text)}
+.leer p{max-width:44ch}
+/* <div class="tabellenrahmen"><table class="tabelle">…</table></div> */
+.tabellenrahmen{overflow-x:auto;background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--r);margin:0 0 12px}
+.tabelle{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabelle th,.tabelle td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rand);vertical-align:middle}
+.tabelle th{font-size:13px;color:var(--text2);font-weight:650;white-space:nowrap}
+.tabelle tr:last-child>td{border-bottom:0}
+.tabelle .zahl{text-align:right}
+
+/* ---------------------------------------------------------------- Dialog; .blatt = Seitenblatt, am Telefon von unten */
+dialog{background:var(--flaeche);color:var(--text);border:1px solid var(--rand);border-radius:14px;padding:20px;width:min(480px,94vw);
+  max-height:90dvh;overflow:auto;overscroll-behavior:contain;box-shadow:var(--schatten)}
+dialog::backdrop{background:#0b0d0b80}
+dialog h2{margin-top:0}
+.dialog-kopf{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.dialog-kopf h2{margin:0;flex:1}
+dialog.blatt{margin:0 0 0 auto;height:100dvh;max-height:none;border-radius:14px 0 0 14px;border-width:0 0 0 1px;
+  padding:calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+dialog.blatt[open]{animation:herein .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes herein{from{transform:translateX(40px);opacity:.3}}
+@media (max-width:700px){dialog.blatt{margin:auto 0 0;width:100%;max-width:none;height:auto;max-height:85dvh;border-radius:14px 14px 0 0;border-width:1px 0 0}
+  @keyframes herein{from{transform:translateY(40px);opacity:.3}}}
+
+/* ---------------------------------------------------------------- Meldungen: .zettel (Suite.meldung), .hinweis (fest in der Seite) */
+.zettel{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;z-index:90;width:max-content;max-width:min(560px,92vw);
+  background:var(--leiste);color:#f3f5ef;border-radius:10px;padding:12px 18px;box-shadow:var(--schatten);font-size:15px;display:flex;gap:10px;align-items:center}
+.zettel.ok{background:#1d5a30}.zettel.warn{background:#6b4300}.zettel.fehler{background:#8f2019}
+@media (max-width:700px){.zettel{bottom:calc(72px + env(safe-area-inset-bottom))}}
+.eingebettet .zettel{bottom:calc(16px + env(safe-area-inset-bottom))}
+.hinweis{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r);padding:11px 14px;margin:10px 0;background:var(--flaeche);border:1px solid var(--rand)}
+.hinweis.ok{background:var(--ok-flaeche);color:var(--ok);border-color:#0000}
+.hinweis.warn{background:var(--warn-flaeche);color:var(--warn);border-color:#0000}
+.hinweis.fehler{background:var(--fehler-flaeche);color:var(--fehler);border-color:#0000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Alarm von Suite.stopp() */
+.stopp-alarm{position:fixed;z-index:9999;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;background:#a8140c;color:#fff;text-align:center;box-shadow:0 8px 30px #000a}
+.stopp-alarm h2{margin:0 0 4px;font-size:26px;line-height:1.2;color:#fff}
+.stopp-alarm p{margin:0 0 10px}
+.stopp-alarm button{background:#fff;color:#7d150e;margin:0 4px;border:0}
+
+/* ---------------------------------------------------------------- Loks ein- und ausgeben (einlesen.js) */
+.einlesen input[type=file]{max-width:100%}
+.einlesen summary{display:flex;align-items:center;min-height:var(--tipp);cursor:pointer;font-weight:550}
+.einlesen dt{font-weight:650}.einlesen dd{margin:0 0 8px}
+.einlesen .eintrag-text>*{white-space:normal;overflow-wrap:anywhere}
+.einlesen label.eintrag{cursor:pointer}
+.einlesen-lok>select{display:block;width:calc(100% - 24px);margin:0 12px 10px}
+.einlesen-fuss{position:sticky;bottom:-18px;display:flex;justify-content:flex-end;padding:10px 0;background:var(--flaeche)}

@@ -1,0 +1,1256 @@
+{
+  "$schema": "../../schema/track-system-bundle.schema.json",
+  "system": {
+    "id": "maerklin-k",
+    "name": {
+      "en": "Märklin K-track (H0)",
+      "de": "Märklin K-Gleis (H0)"
+    },
+    "vendor": "Märklin",
+    "scale": "H0",
+    "gaugeMm": 16.5,
+    "currentSystem": "ac-3-rail",
+    "roadbedWidth": 25,
+    "parallelSpacings": [57, 64.6],
+    "radii": {
+      "Industriekreis": 295.4,
+      "R1": 360,
+      "R2": 424.6,
+      "R3": 553.9,
+      "R4": 618.5
+    },
+    "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\") and the article pages on maerklin.de. Five radii: 2210 = 295,4 mm at 45° (Industriekreis, 8 to a circle), 2221 = 360 mm, 2231 = 424,6 mm, 2241 = 553,9 mm, 2251 = 618,5 mm, each 30° and 12 to a circle. \"Die aufgeführten Weichen sind auf den einheitlichen Parallelgleisabstand von 64,6 mm ausgelegt\", and the slim turnout programme is offered at a \"Parallelgleisabstand ab 57 mm\" - both figures come back out of the turnout arcs themselves, which is the check on the whole system: a 22° 30' turnout and its counter-curve on 424,6 mm give 64,6 mm, a 14° 26' slim turnout and its counter-curve on 902,4 mm give 56,9 mm. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified."
+  },
+  "pieces": [
+    {
+      "id": "maerklin-k/2200",
+      "system": "maerklin-k",
+      "article": "2200",
+      "name": {
+        "en": "Straight track, 180 mm",
+        "de": "Gerades K-Gleis, Länge 180 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 180,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2200 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2201",
+      "system": "maerklin-k",
+      "article": "2201",
+      "name": {
+        "en": "Straight track, 90 mm",
+        "de": "Gerades K-Gleis, Länge 90 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 90
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 90,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2201 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2202",
+      "system": "maerklin-k",
+      "article": "2202",
+      "name": {
+        "en": "Straight track, 45 mm",
+        "de": "Gerades K-Gleis, Länge 45 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 45
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 45,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2202 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2203",
+      "system": "maerklin-k",
+      "article": "2203",
+      "name": {
+        "en": "Straight track, 30 mm",
+        "de": "Gerades K-Gleis, Länge 30 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 30
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 30,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2203 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2204",
+      "system": "maerklin-k",
+      "article": "2204",
+      "name": {
+        "en": "Straight track, 22.5 mm",
+        "de": "Gerades K-Gleis, Länge 22,5 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 22.5
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 22.5,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2204 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2205",
+      "system": "maerklin-k",
+      "article": "2205",
+      "name": {
+        "en": "Flexible track, 900 mm",
+        "de": "Flexibles K-Gleis, Länge 900 mm"
+      },
+      "kind": "flex",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 900
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "flex": {
+        "maxLengthMm": 900,
+        "minRadiusMm": 360
+      },
+      "assertPorts": {
+        "b": {
+          "x": 900,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2205 — \"Flexibles K-Gleis\", Länge 5 x 1/1 = 900 mm, für Gleiskrümmungen mit verschiedenen Radien; \"Verkürzungen sind mit einer Laubsäge möglich\". Märklin publish no bending limit for it, so the 360 mm minimum radius here is this system's own smallest published curve (2221, R1 = 360 mm) rather than a catalogue figure for the flex track itself - which is why the entry is unverified. The 900 mm is the length in the packet: the shape it is bent into is a fact about the plan, not about the article.",
+      "verified": false,
+      "tags": ["flex", "straight"]
+    },
+    {
+      "id": "maerklin-k/2206",
+      "system": "maerklin-k",
+      "article": "2206",
+      "name": {
+        "en": "Straight track, 168.9 mm (turnout length)",
+        "de": "Gerades K-Gleis, Länge 168,9 mm (Weichenlänge)"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 168.9,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2206 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2209",
+      "system": "maerklin-k",
+      "article": "2209",
+      "name": {
+        "en": "Straight track, 217.9 mm",
+        "de": "Gerades K-Gleis, Länge 217,9 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 217.9
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 217.9,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.maerklin.de/de/produkte/details/article/2209 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "maerklin-k/2210",
+      "system": "maerklin-k",
+      "article": "2210",
+      "name": {
+        "en": "Curved track, R = 295.4 mm, 45°",
+        "de": "Gebogenes Gleis, Radius 295,4 mm, Länge 1/1 = 45°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 295.4,
+                "sweep": 45
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2210 Gebogenes Gleis\", Industriekreis, Radius 295,4 mm, Länge 1/1. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2221",
+      "system": "maerklin-k",
+      "article": "2221",
+      "name": {
+        "en": "Curved track, R1 = 360 mm, 30°",
+        "de": "Gebogenes K-Gleis, Radius R1 = 360 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.maerklin.de/de/produkte/details/article/2221 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r1"]
+    },
+    {
+      "id": "maerklin-k/2223",
+      "system": "maerklin-k",
+      "article": "2223",
+      "name": {
+        "en": "Curved track, R = 360 mm, 15°",
+        "de": "Gebogenes Gleis, Radius 360 mm, Länge 1/2 = 15°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2223 Gebogenes Gleis\", Normalkreis I, Radius 360 mm, Länge 1/2. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2224",
+      "system": "maerklin-k",
+      "article": "2224",
+      "name": {
+        "en": "Curved track, R = 360 mm, 7.5°",
+        "de": "Gebogenes Gleis, Radius 360 mm, Länge 1/4 = 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2224 Gebogenes Gleis\", Normalkreis I, Radius 360 mm, Länge 1/4. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2231",
+      "system": "maerklin-k",
+      "article": "2231",
+      "name": {
+        "en": "Curved track, R2 = 424.6 mm, 30°",
+        "de": "Gebogenes K-Gleis, Radius R2 = 424,6 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.maerklin.de/de/produkte/details/article/2231 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r2"]
+    },
+    {
+      "id": "maerklin-k/2232",
+      "system": "maerklin-k",
+      "article": "2232",
+      "name": {
+        "en": "Curved track, R = 424.6 mm, 22.5°",
+        "de": "Gebogenes Gleis, Radius 424,6 mm, Länge 3/4 = 22,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2232 Gebogenes Gleis\", Normalkreis II, Radius 424,6 mm, Länge 3/4. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2233",
+      "system": "maerklin-k",
+      "article": "2233",
+      "name": {
+        "en": "Curved track, R = 424.6 mm, 15°",
+        "de": "Gebogenes Gleis, Radius 424,6 mm, Länge 1/2 = 15°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2233 Gebogenes Gleis\", Normalkreis II, Radius 424,6 mm, Länge 1/2. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2234",
+      "system": "maerklin-k",
+      "article": "2234",
+      "name": {
+        "en": "Curved track, R = 424.6 mm, 7.5°",
+        "de": "Gebogenes Gleis, Radius 424,6 mm, Länge 1/4 = 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2234 Gebogenes Gleis\", Normalkreis II, Radius 424,6 mm, Länge 1/4. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2235",
+      "system": "maerklin-k",
+      "article": "2235",
+      "name": {
+        "en": "Curved track, R = 424.6 mm, 3.75°",
+        "de": "Gebogenes Gleis, Radius 424,6 mm, Länge 1/8 = 3,75°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 3.75
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2235 Gebogenes Gleis\", Normalkreis II, Radius 424,6 mm, Länge 1/8. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve"]
+    },
+    {
+      "id": "maerklin-k/2241",
+      "system": "maerklin-k",
+      "article": "2241",
+      "name": {
+        "en": "Curved track, R3 = 553.9 mm, 30°",
+        "de": "Gebogenes K-Gleis, Radius R3 = 553,9 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 553.9,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.maerklin.de/de/produkte/details/article/2241 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r3"]
+    },
+    {
+      "id": "maerklin-k/2251",
+      "system": "maerklin-k",
+      "article": "2251",
+      "name": {
+        "en": "Curved track, R4 = 618.5 mm, 30°",
+        "de": "Gebogenes K-Gleis, Radius R4 = 618,5 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 618.5,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.maerklin.de/de/produkte/details/article/2251 | Märklin K-track article pages on maerklin.de. Radii: 2221 = 360 mm, 2231 = 424.6 mm, 2241 = 553.9 mm, 2251 = 618.5 mm, each 30°. Straight lengths are the ones Märklin's own article names carry. K-track has no ballast bed, so the 25 mm 'roadbed width' here is the sleeper band, taken as model practice rather than a catalogue figure - it decides drawing and the overlap check only, and is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r4"]
+    },
+    {
+      "id": "maerklin-k/2257",
+      "system": "maerklin-k",
+      "article": "2257",
+      "name": {
+        "en": "Slim crossing, 225 mm, 14°26'",
+        "de": "Schlanke Kreuzung, Länge der Gleise 225 mm, Kreuzungswinkel 14° 26'"
+      },
+      "kind": "crossing",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 225
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "segments": [
+            {
+              "line": 225
+            }
+          ],
+          "at": {
+            "x": 3.5507,
+            "y": 28.0409,
+            "angle": 165.5667
+          }
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2257 Kreuzung. Kreuzungswinkel 14° 26'. Länge der Gleise 225 mm\". Two straights of equal length meeting at their midpoints, the same ground as the slim double slip 2275. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["crossing", "slim"]
+    },
+    {
+      "id": "maerklin-k/2258",
+      "system": "maerklin-k",
+      "article": "2258",
+      "name": {
+        "en": "Crossing, 90 mm, 45°",
+        "de": "Kreuzung, Länge der Gleise 90 mm, Kreuzungswinkel 45°"
+      },
+      "kind": "crossing",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 90
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "segments": [
+            {
+              "line": 90
+            }
+          ],
+          "at": {
+            "x": 13.1802,
+            "y": 31.8198,
+            "angle": 135
+          }
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2258 Kreuzung. Kreuzungswinkel 45°. Länge der Gleise 90 mm\". Two straights of equal length meeting at their midpoints. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["crossing"]
+    },
+    {
+      "id": "maerklin-k/2259",
+      "system": "maerklin-k",
+      "article": "2259",
+      "name": {
+        "en": "Crossing, 168.9 mm, 22.5°",
+        "de": "Kreuzung, Länge der Gleise 168,9 mm, Kreuzungswinkel 22° 30'"
+      },
+      "kind": "crossing",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ],
+          "at": {
+            "x": 6.4272,
+            "y": 32.3148,
+            "angle": 157.5021
+          }
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2259 Kreuzung. Kreuzungswinkel 22° 30'. Länge der Gleise 168,9 mm\". Two straights of equal length meeting at their midpoints, so the four ends sit L x sin(angle) = 64,6 mm apart across the piece - the system's own parallel spacing, which is what makes it the piece for two parallel routes to cross. The angle is the double slip's exact 22.4979°, because a crossing swapped for its slip must not move anything downstream of it. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["crossing"]
+    },
+    {
+      "id": "maerklin-k/2260",
+      "system": "maerklin-k",
+      "article": "2260",
+      "name": {
+        "en": "Double slip, 168.9 mm, 22.5°, R2 = 424.6 mm",
+        "de": "Doppelte Kreuzungsweiche, Länge der geraden Gleise 168,9 mm, Kreuzungswinkel 22° 30'"
+      },
+      "kind": "slip",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ],
+          "at": {
+            "x": 6.4272,
+            "y": 32.3148,
+            "angle": 157.5021
+          }
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": -22.4979
+              }
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "b",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 22.4979
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2260 Doppelte Kreuzungsweiche ... Kreuzungswinkel 22° 30'. Bogen entspricht 2232. Länge der geraden Gleise 168,9 mm\". The angle here is 22.4979° rather than the printed 22° 30': a slip arc of radius R joins two roads of length L only when tan(angle/2) = L/(2R), so holding both published figures - 168,9 mm and the 424,6 mm of 2232 - leaves the angle no freedom, and it comes out a few thousandths of a degree from what the catalogue prints. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["slip", "double-slip"]
+    },
+    {
+      "id": "maerklin-k/2262",
+      "system": "maerklin-k",
+      "article": "2262",
+      "name": {
+        "en": "Turnout left, 168.9 mm, R2 = 424.6 mm, 22.5°",
+        "de": "Weiche links, Länge des geraden Gleises 168,9 mm, Weichenbogen 22° 30'"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": -22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/2263",
+      "assertPorts": {
+        "b": {
+          "x": 168.9,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2262 Weiche links ... Weichenbogen 22° 30'. Bogen entspricht 2232. Länge des geraden Gleises 168,9 mm\" - and 2232 is the 424,6 mm curve, so the diverging road is that arc exactly. The check is Märklin's own parallel spacing: a turnout and a 2232 counter-curve give 2 x 424,6 x (1 - cos 22,5°) = 64,6 mm, which is the 64,6 mm the whole turnout programme is laid out on. 2265 is the same piece with a hand lever. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "left"]
+    },
+    {
+      "id": "maerklin-k/2263",
+      "system": "maerklin-k",
+      "article": "2263",
+      "name": {
+        "en": "Turnout right, 168.9 mm, R2 = 424.6 mm, 22.5°",
+        "de": "Weiche rechts, Länge des geraden Gleises 168,9 mm, Weichenbogen 22° 30'"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/2262",
+      "assertPorts": {
+        "b": {
+          "x": 168.9,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2263 Weiche rechts ... Weichenbogen 22° 30'. Bogen entspricht 2232. Länge des geraden Gleises 168,9 mm\". The right hand of 2262; 2266 is the same piece with a hand lever. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "right"]
+    },
+    {
+      "id": "maerklin-k/2268",
+      "system": "maerklin-k",
+      "article": "2268",
+      "name": {
+        "en": "Curved turnout left, inner R1 = 360 mm, outer R2 = 424.6 mm, 30°",
+        "de": "Bogenweiche links, Innenbogen R1 = 360 mm, Außenbogen R2 = 424,6 mm, je 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": -30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": -30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/2269",
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2268 Bogenweiche links ... Innenbogen 30°. Außenbogen 30° im Parallelkreisabstand 64,6 mm. Länge und Krümmung des Innenbogens entsprechen 2221\" - so the through road is the 360 mm curve and the branch is the 30° arc of the circle one parallel spacing outside it, 424,6 mm. Both roads leave the entry on the same tangent and turn through the same 30°, which parts them by a few millimetres over the piece - the way Piko describe their own curved turnouts, \"the branch track occurring at the same angle but with a small offset\". Unverified: that reading of \"im Parallelkreisabstand\" is the literal one, and Märklin publish no dimension for the branch end itself. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "curved", "left"]
+    },
+    {
+      "id": "maerklin-k/2269",
+      "system": "maerklin-k",
+      "article": "2269",
+      "name": {
+        "en": "Curved turnout right, inner R1 = 360 mm, outer R2 = 424.6 mm, 30°",
+        "de": "Bogenweiche rechts, Innenbogen R1 = 360 mm, Außenbogen R2 = 424,6 mm, je 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/2268",
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2269 Bogenweiche rechts\", the right hand of 2268. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "curved", "right"]
+    },
+    {
+      "id": "maerklin-k/2270",
+      "system": "maerklin-k",
+      "article": "2270",
+      "name": {
+        "en": "Three-way turnout, 168.9 mm, 2 x 22.5°, R2 = 424.6 mm",
+        "de": "Symmetrische Dreiwegweiche, Länge des geraden Gleises 168,9 mm, Weichenbögen 2 x 22° 30'"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["left", "straight", "right"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 168.9
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "left",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": -22.5
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "d",
+          "state": "right",
+          "segments": [
+            {
+              "arc": {
+                "radius": 424.6,
+                "sweep": 22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 168.9,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2270 Symmetrische Dreiwegweiche. Länge des geraden Gleises 168,9 mm. Weichenbögen 2 x 22° 30'. Radius Zweiggleis 424,6 mm. Bogen entspricht 2232\" - the two roads of a 2262 and a 2263 sharing one straight. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "three-way"]
+    },
+    {
+      "id": "maerklin-k/2274",
+      "system": "maerklin-k",
+      "article": "2274",
+      "name": {
+        "en": "Curved track, R = 902.4 mm, 14°26' (slim turnout counter-curve)",
+        "de": "Gebogenes Gleis, Länge 14° 26', Gegenbogen der schlanken Weichen"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 902.4,
+                "sweep": 14.4333
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2274 Gebogenes Gleis. Länge 14° 26'. Gegenbogen der Weiche 2272 und 2273\" - the counter-curve for the slim turnouts, so it is their arc: 902,4 mm over 14° 26'. Two of them, one each way, give 2 x 902,4 x (1 - cos 14° 26') = 56,9 mm, which is the \"Parallelgleisabstand ab 57 mm\" the catalogue offers the slim programme at. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["curve", "slim"]
+    },
+    {
+      "id": "maerklin-k/2275",
+      "system": "maerklin-k",
+      "article": "2275",
+      "name": {
+        "en": "Slim double slip, 225 mm, 14°26'",
+        "de": "Schlanke Doppelte Kreuzungsweiche, Länge des geraden Gleises 225 mm, Kreuzungswinkel 14° 26'"
+      },
+      "kind": "slip",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 225
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 225
+            }
+          ],
+          "at": {
+            "x": 3.5507,
+            "y": 28.0409,
+            "angle": 165.5667
+          }
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 888.4528,
+                "sweep": -14.4333
+              }
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "b",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 888.4528,
+                "sweep": 14.4333
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"2275 Doppelte Kreuzungsweiche ... Kreuzungswinkel 14° 26'. Radius der Bögen 902,4 mm. Länge des geraden Gleises 225 mm\". All three cannot hold at once - an arc joining two 225 mm roads at 14° 26' has to be 888.4528 mm, not 902,4 mm - so the angle and the length are kept and the slip radius follows from them. That way the piece occupies exactly the same ground as the slim crossing 2257 and mates with everything else cut to 14° 26', which is what a plan needs of it. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["slip", "double-slip", "slim"]
+    },
+    {
+      "id": "maerklin-k/22715",
+      "system": "maerklin-k",
+      "article": "22715",
+      "name": {
+        "en": "Slim turnout left, 225 mm, R = 902.4 mm, 14°26'",
+        "de": "Schlanke Weiche links, Länge des geraden Gleises 225 mm, Weichenbogen 14° 26'"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 225
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 902.4,
+                "sweep": -14.4333
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/22716",
+      "assertPorts": {
+        "b": {
+          "x": 225,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"22715 Weiche links ... Länge des geraden Gleises 225 mm. Weichenbogen 14° 26'. Radius des Bogens 902,4 mm\". The check is again Märklin's own: a slim turnout and its counter-curve 2274 give 2 x 902,4 x (1 - cos 14° 26') = 56,9 mm, and the catalogue offers the slim programme at a \"Parallelgleisabstand ab 57 mm\". K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "left", "slim"]
+    },
+    {
+      "id": "maerklin-k/22716",
+      "system": "maerklin-k",
+      "article": "22716",
+      "name": {
+        "en": "Slim turnout right, 225 mm, R = 902.4 mm, 14°26'",
+        "de": "Schlanke Weiche rechts, Länge des geraden Gleises 225 mm, Weichenbogen 14° 26'"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 225
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 902.4,
+                "sweep": 14.4333
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "maerklin-k/22715",
+      "assertPorts": {
+        "b": {
+          "x": 225,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Märklin's own K-track catalogue pages (\"K-Gleis – das Gleis mit den vielen Möglichkeiten\"), which give the geometry piece by piece. \"22716 Weiche rechts\", the right hand of 22715: straight 225 mm, arc 902,4 mm over 14° 26'. K-track has no ballast bed, so the 25 mm 'roadbed width' is the sleeper band, taken as model practice rather than a catalogue figure.",
+      "verified": false,
+      "tags": ["turnout", "right", "slim"]
+    }
+  ]
+}

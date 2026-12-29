@@ -1,0 +1,1758 @@
+{
+  "$schema": "../../schema/track-system-bundle.schema.json",
+  "system": {
+    "id": "piko-a",
+    "name": {
+      "en": "Piko A-track (H0)",
+      "de": "Piko A-Gleis (H0)"
+    },
+    "vendor": "Piko",
+    "scale": "H0",
+    "gaugeMm": 16.5,
+    "currentSystem": "dc-2-rail",
+    "roadbedWidth": 25,
+    "parallelSpacings": [61.88],
+    "radii": {
+      "R1": 360,
+      "R2": 421.88,
+      "R3": 483.75,
+      "R4": 545.63,
+      "R9": 907.97
+    },
+    "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"), and the article lists at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html, https://www.piko-shop.de/de/warengruppe/a-gleis-mit-betonschwelle-341.html and https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html. The system is built on a 470 mm module (\"Die Modullänge von 470 mm wird in der Geraden in zwei unterschiedlich lange Gleise von 231 mm und 239 mm aufgeteilt\") with a parallel track spacing of 61,88 mm. Wooden sleepers, concrete sleepers and clip-on roadbed are three ranges of one system rather than three systems: same rail profile, same geometry, and they join one another directly, so a plan may mix them freely. Every piece here is unverified until somebody checks it against the catalogue with the track in their hands."
+  },
+  "pieces": [
+    {
+      "id": "piko-a/55150",
+      "system": "piko-a",
+      "article": "55150",
+      "name": {
+        "en": "Flexible track, G940 = 940 mm, concrete sleepers",
+        "de": "Flexgleis G940, Länge 940 mm mit Betonschwellen"
+      },
+      "kind": "flex",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 940
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "flex": {
+        "maxLengthMm": 940,
+        "minRadiusMm": 358
+      },
+      "assertPorts": {
+        "b": {
+          "x": 940,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-betonschwelle-341.html — article 55150. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Flexgleis G 940 mm, VE 24 mit Betonschwellen ... Flexibles Gleis, Länge 940 mm, entspricht 2 x Modullänge von 470,0 mm\". The bend limit is PIKO's own figure for the A-Gleis flex track: under a radius of 358 mm larger locomotives and coaches may derail. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["flex", "straight", "concrete"]
+    },
+    {
+      "id": "piko-a/55170",
+      "system": "piko-a",
+      "article": "55170",
+      "name": {
+        "en": "Turnout left, concrete sleepers, 15°, straight G239, diverging R9",
+        "de": "Weiche links WL mit Betonschwellen, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55171",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-betonschwelle-341.html — article 55170. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it. Same geometry as the wooden-sleeper WL 55220; only the sleepers differ. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "left", "concrete"]
+    },
+    {
+      "id": "piko-a/55171",
+      "system": "piko-a",
+      "article": "55171",
+      "name": {
+        "en": "Turnout right, concrete sleepers, 15°, straight G239, diverging R9",
+        "de": "Weiche rechts WR mit Betonschwellen, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55170",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-betonschwelle-341.html — article 55171. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it. Same geometry as the wooden-sleeper WR 55221; only the sleepers differ. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "right", "concrete"]
+    },
+    {
+      "id": "piko-a/55200",
+      "system": "piko-a",
+      "article": "55200",
+      "name": {
+        "en": "Straight track, G239 = 239.07 mm",
+        "de": "Gerades Gleis G239, Länge 239,07 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55200. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G239 Gerades Gleis, 239,07 mm, zusammen mit dem geraden Gleis G231 ergibt sich die Modullänge von 470 mm\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55201",
+      "system": "piko-a",
+      "article": "55201",
+      "name": {
+        "en": "Straight track, G231 = 230.93 mm",
+        "de": "Gerades Gleis G231, Länge 230,93 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 230.93
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 230.93,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55201. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G231 Gerades Gleis, 230,93 mm\", which with G239 makes the 470 mm module. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55202",
+      "system": "piko-a",
+      "article": "55202",
+      "name": {
+        "en": "Straight track, G119 = 119.54 mm",
+        "de": "Gerades Gleis G119, Länge 119,54 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 119.535
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 119.535,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55202. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G119 Gerades Gleis, 119,54 mm, 2 x G119 ergeben ein Gleis G239\". PIKO print the half-length rounded and also state that two of them make the whole, and the two cannot both be exact; the library holds the half PIKO's own relation implies, so that two of these lay to exactly the length of the piece they are meant to replace. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55203",
+      "system": "piko-a",
+      "article": "55203",
+      "name": {
+        "en": "Straight track, G115 = 115.46 mm",
+        "de": "Gerades Gleis G115, Länge 115,46 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 115.465
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 115.465,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55203. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G115 Gerades Gleis, 115,46 mm, 2 x G115 ergeben ein Gleis G231\". PIKO print the half-length rounded and also state that two of them make the whole, and the two cannot both be exact; the library holds the half PIKO's own relation implies, so that two of these lay to exactly the length of the piece they are meant to replace. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55204",
+      "system": "piko-a",
+      "article": "55204",
+      "name": {
+        "en": "Straight track, G107 = 107.32 mm (parallel track for the 30° crossing)",
+        "de": "Gerades Gleis G107, Länge 107,32 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 107.32
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 107.32,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55204. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G107 Gerades Gleis, 107,32 mm, Parallelgleis zur 30°-Kreuzung\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55205",
+      "system": "piko-a",
+      "article": "55205",
+      "name": {
+        "en": "Straight track, G62 = 61.88 mm (the system's parallel track spacing)",
+        "de": "Gerades Gleis G62, Länge 61,88 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 61.88
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 61.88,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55205. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G62 Gerades Gleis, 61,88 mm\", which is exactly the system's parallel track spacing. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55207",
+      "system": "piko-a",
+      "article": "55207",
+      "name": {
+        "en": "Straight track, GUE62-H = 61.88 mm — transition to the old Piko Hohlprofil track",
+        "de": "Gerades Gleis GUE62-H, Länge 61,88 mm — Übergangsgleis zum alten PIKO Hohlprofilgleis"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 61.88
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 61.88,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55207. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"GUE62-H Übergangsgleis 62 mm ... Länge 61,88 mm\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55208",
+      "system": "piko-a",
+      "article": "55208",
+      "name": {
+        "en": "Straight track, GUE62-U = 61.88 mm — transition to other 2.5 mm profile track",
+        "de": "Gerades Gleis GUE62-U, Länge 61,88 mm — Übergangsgleis zu anderen Gleisen mit 2,5 mm Profilhöhe"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 61.88
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 61.88,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55208. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"GUE62-U Übergangsgleis 62 mm ... Länge 61,88 mm\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "wood"]
+    },
+    {
+      "id": "piko-a/55209",
+      "system": "piko-a",
+      "article": "55209",
+      "name": {
+        "en": "Flexible track, G940 = 940 mm",
+        "de": "Flexgleis G940, Länge 940 mm"
+      },
+      "kind": "flex",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 940
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "flex": {
+        "maxLengthMm": 940,
+        "minRadiusMm": 358
+      },
+      "assertPorts": {
+        "b": {
+          "x": 940,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55209. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G940 Flexibles Gleis, 940 mm, entspricht 2 x der Modullänge von 470 mm\". The bend limit is PIKO's own: \"Das Flexgleis kann zu einem weitaus kleineren Radius als R1 (360 mm) gebogen werden. Unter einem Radius von 358 mm kann es bei größeren Loks und Wagen jedoch zu Entgleisungen führen.\" The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["flex", "straight", "wood"]
+    },
+    {
+      "id": "piko-a/55211",
+      "system": "piko-a",
+      "article": "55211",
+      "name": {
+        "en": "Curved track, R1 = 360 mm, 30°",
+        "de": "Gebogenes Gleis R1, r = 360 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55211. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R1, r = 360 mm/30°, 12 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r1", "wood"]
+    },
+    {
+      "id": "piko-a/55212",
+      "system": "piko-a",
+      "article": "55212",
+      "name": {
+        "en": "Curved track, R2 = 421.88 mm, 30°",
+        "de": "Gebogenes Gleis R2, r = 421,88 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55212. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R2, r = 421,88 mm/30°, 12 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r2", "wood"]
+    },
+    {
+      "id": "piko-a/55213",
+      "system": "piko-a",
+      "article": "55213",
+      "name": {
+        "en": "Curved track, R3 = 483.75 mm, 30°",
+        "de": "Gebogenes Gleis R3, r = 483,75 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55213. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R3, r = 483,75 mm/30°, 12 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r3", "wood"]
+    },
+    {
+      "id": "piko-a/55214",
+      "system": "piko-a",
+      "article": "55214",
+      "name": {
+        "en": "Curved track, R4 = 545.63 mm, 30°",
+        "de": "Gebogenes Gleis R4, r = 545,63 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 545.63,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55214. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R4, r = 545,63 mm/30°, 12 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r4", "wood"]
+    },
+    {
+      "id": "piko-a/55219",
+      "system": "piko-a",
+      "article": "55219",
+      "name": {
+        "en": "Curved track, R9 = 907.97 mm, 15°",
+        "de": "Gebogenes Gleis R9, r = 907,97 mm, 15°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55219. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weichen-Gegenbogen R9, r = 907,97 mm/15°, 24 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r9", "wood"]
+    },
+    {
+      "id": "piko-a/55220",
+      "system": "piko-a",
+      "article": "55220",
+      "name": {
+        "en": "Turnout left, 15°, straight G239, diverging R9",
+        "de": "Weiche links WL, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55221",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55220. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it.  The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "left", "wood"]
+    },
+    {
+      "id": "piko-a/55221",
+      "system": "piko-a",
+      "article": "55221",
+      "name": {
+        "en": "Turnout right, 15°, straight G239, diverging R9",
+        "de": "Weiche rechts WR, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55220",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55221. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it.  The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "right", "wood"]
+    },
+    {
+      "id": "piko-a/55222",
+      "system": "piko-a",
+      "article": "55222",
+      "name": {
+        "en": "Curved turnout left, through R2 = 421.88 mm, branch R3 = 483.75 mm, 30°",
+        "de": "Bogenweiche links BWL, Stammgleis R2 = 421,88 mm, Abzweig R3 = 483,75 mm, 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": -30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": -30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55223",
+      "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf) and the article pages at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html. \"BWL 55222 Bogenweiche BWL. Bogenweiche, links. Befahrbar von R2 nach R3 bzw. von R3 nach R4, Radius des Stamm- bzw. Abzweiggleises R2\", listed by dealers as \"BWL R2, Bogen 30° mit Radius 421,88 mm\". PIKO give the piece as a 30° curved turnout on the radius of its through road, and describe the family as \"curved switches [that] combine curves and switches, with the branch track occurring at the same angle but with a small offset\" - so both roads leave the entry on the same tangent and turn through the same 30°, the branch on the next radius out. Unverified: PIKO publish no dimension for the branch end itself, and one dealer lists the piece as 15° where the maker's own figure and the geometry both say 30°. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "curved", "left"]
+    },
+    {
+      "id": "piko-a/55223",
+      "system": "piko-a",
+      "article": "55223",
+      "name": {
+        "en": "Curved turnout right, through R2 = 421.88 mm, branch R3 = 483.75 mm, 30°",
+        "de": "Bogenweiche rechts BWR, Stammgleis R2 = 421,88 mm, Abzweig R3 = 483,75 mm, 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": 30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55222",
+      "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf) and the article pages at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html. \"BWR 55223 Bogenweiche BWR\", the right hand of 55222. PIKO give the piece as a 30° curved turnout on the radius of its through road, and describe the family as \"curved switches [that] combine curves and switches, with the branch track occurring at the same angle but with a small offset\" - so both roads leave the entry on the same tangent and turn through the same 30°, the branch on the next radius out. Unverified: PIKO publish no dimension for the branch end itself, and one dealer lists the piece as 15° where the maker's own figure and the geometry both say 30°. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "curved", "right"]
+    },
+    {
+      "id": "piko-a/55224",
+      "system": "piko-a",
+      "article": "55224",
+      "name": {
+        "en": "Double slip, 239.07 mm, 15°, R9 = 907.97 mm",
+        "de": "Doppelkreuzungsweiche DKW, Winkel 15°, Gerade Gleise = G239"
+      },
+      "kind": "slip",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ],
+          "at": {
+            "x": 4.0729,
+            "y": 30.9375,
+            "angle": 165.0002
+          }
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -14.9998
+              }
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "b",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 14.9998
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf) and the article pages at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html. \"DKW 55224 Doppelkreuzungsweiche. Doppelkreuzungsweiche, Winkel 15°, Gerade Gleise = G239\", with R9 given as r = 907,97 mm/15°. The three figures agree exactly, which is worth saying: a slip arc of radius R joins two roads of length L only when tan(angle/2) = L/(2R), and 239,07 / (2 x 907,97) is the tangent of 7,5° to seven figures - so the angle comes out at 14.9998° with nothing to reconcile. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["slip", "double-slip"]
+    },
+    {
+      "id": "piko-a/55225",
+      "system": "piko-a",
+      "article": "55225",
+      "name": {
+        "en": "Three-way turnout, 2 x 15°, straight G239, diverging R9",
+        "de": "3-Wegeweiche W3, Winkel 2 x 15°, Gerades Gleis = G239, Abzweigungen = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["left", "straight", "right"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "left",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -15
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "d",
+          "state": "right",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55225. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"3-Wegeweiche, Winkel 2x15°, Gerades Gleis = G239, Abzweigungen = R9\" - the same two roads as a WL and a WR sharing one straight. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "three-way", "wood"]
+    },
+    {
+      "id": "piko-a/55226",
+      "system": "piko-a",
+      "article": "55226",
+      "name": {
+        "en": "Y turnout, 2 x 15°, both legs R9",
+        "de": "Y-Weiche WY, Winkel 30°, Abzweigungen = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["left", "right"],
+      "defaultState": "right",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "left",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -15
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "right",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55226. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Y-Weiche, Winkel 30°, Abzweigungen = R9\", with R9 given as r = 907,97 mm/15°. The 30° is the angle between the two legs, so each is one R9 arc. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "y", "wood"]
+    },
+    {
+      "id": "piko-a/55227",
+      "system": "piko-a",
+      "article": "55227",
+      "name": {
+        "en": "Curved turnout left, through R3 = 483.75 mm, branch R4 = 545.63 mm, 30°",
+        "de": "Bogenweiche links BWL-R3, Stammgleis R3 = 483,75 mm, Abzweig R4 = 545,63 mm, 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": -30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 545.63,
+                "sweep": -30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55228",
+      "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf) and the article pages at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html. \"BWL-R3 55227 Bogenweiche BWL-R3, links. Bogenweiche, links. Befahrbar von R3 nach R4, Radius des Stamm- bzw. Abzweiggleises R3\". PIKO give the piece as a 30° curved turnout on the radius of its through road, and describe the family as \"curved switches [that] combine curves and switches, with the branch track occurring at the same angle but with a small offset\" - so both roads leave the entry on the same tangent and turn through the same 30°, the branch on the next radius out. Unverified: PIKO publish no dimension for the branch end itself, and one dealer lists the piece as 15° where the maker's own figure and the geometry both say 30°. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "curved", "left"]
+    },
+    {
+      "id": "piko-a/55228",
+      "system": "piko-a",
+      "article": "55228",
+      "name": {
+        "en": "Curved turnout right, through R3 = 483.75 mm, branch R4 = 545.63 mm, 30°",
+        "de": "Bogenweiche rechts BWR-R3, Stammgleis R3 = 483,75 mm, Abzweig R4 = 545,63 mm, 30°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["inner", "outer"],
+      "defaultState": "inner",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "inner",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": 30
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "outer",
+          "segments": [
+            {
+              "arc": {
+                "radius": 545.63,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "mirror": "piko-a/55227",
+      "source": "PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf) and the article pages at https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html. \"BWR-R3 55228 Bogenweiche BWR-R3, rechts\", the right hand of 55227. PIKO give the piece as a 30° curved turnout on the radius of its through road, and describe the family as \"curved switches [that] combine curves and switches, with the branch track occurring at the same angle but with a small offset\" - so both roads leave the entry on the same tangent and turn through the same 30°, the branch on the next radius out. Unverified: PIKO publish no dimension for the branch end itself, and one dealer lists the piece as 15° where the maker's own figure and the geometry both say 30°. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "curved", "right"]
+    },
+    {
+      "id": "piko-a/55240",
+      "system": "piko-a",
+      "article": "55240",
+      "name": {
+        "en": "Crossing K15, 239.07 mm, 15°",
+        "de": "Kreuzung K15, Länge 239,07 mm, 15°"
+      },
+      "kind": "crossing",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ],
+          "at": {
+            "x": 4.0731,
+            "y": 30.9379,
+            "angle": 165
+          }
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55240. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Kreuzung K15, Winkel 15°, Gerades Gleis = G239\". A crossing is two straights of equal length meeting at their midpoints, so its four ends sit L*sin(angle) apart across the piece: 239,07 * sin(15°) = 61,88 mm, exactly the system's parallel spacing, which is a check on this construction rather than an assumption in it. The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["crossing", "wood"]
+    },
+    {
+      "id": "piko-a/55241",
+      "system": "piko-a",
+      "article": "55241",
+      "name": {
+        "en": "Crossing K30, 119.54 mm, 30°",
+        "de": "Kreuzung K30, Länge 119,54 mm, 30°"
+      },
+      "kind": "crossing",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 119.54
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "segments": [
+            {
+              "line": 119.54
+            }
+          ],
+          "at": {
+            "x": 8.0077,
+            "y": 29.885,
+            "angle": 150
+          }
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55241. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Kreuzung K30, Winkel 30°, Gerades Gleis = G119\". Two straights of equal length meeting at their midpoints; the parallel track that goes with it is the G107, which PIKO name as \"Parallelgleis zur 30°-Kreuzung\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["crossing", "wood"]
+    },
+    {
+      "id": "piko-a/55251",
+      "system": "piko-a",
+      "article": "55251",
+      "name": {
+        "en": "Curved track, R1 = 360 mm, 7.5°",
+        "de": "Gebogenes Gleis R1, r = 360 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55251. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R1, r = 360 mm/7,5°, 48 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r1", "wood"]
+    },
+    {
+      "id": "piko-a/55252",
+      "system": "piko-a",
+      "article": "55252",
+      "name": {
+        "en": "Curved track, R2 = 421.88 mm, 7.5°",
+        "de": "Gebogenes Gleis R2, r = 421,88 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 25,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-holzschwelle-349.html — article 55252. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weichen-Bogen R2, r = 421,88 mm/7,5°, 48 Stck./Kreis\". The 25 mm sleeper band is model practice rather than a catalogue figure - PIKO publish no width for it - and it decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r2", "wood"]
+    },
+    {
+      "id": "piko-a/55400",
+      "system": "piko-a",
+      "article": "55400",
+      "name": {
+        "en": "Straight track with roadbed, G239 = 239.07 mm",
+        "de": "Gerades Gleis mit Bettung G239, Länge 239,07 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55400. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G239 Gerades Gleis, 239,07 mm\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55401",
+      "system": "piko-a",
+      "article": "55401",
+      "name": {
+        "en": "Straight track with roadbed, G231 = 230.93 mm",
+        "de": "Gerades Gleis mit Bettung G231, Länge 230,93 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 230.93
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 230.93,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55401. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G231 Gerades Gleis, 230,93 mm\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55402",
+      "system": "piko-a",
+      "article": "55402",
+      "name": {
+        "en": "Straight track with roadbed, G119 = 119.54 mm",
+        "de": "Gerades Gleis mit Bettung G119, Länge 119,54 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 119.535
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 119.535,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55402. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G119 Gerades Gleis, 119,54 mm\". PIKO print the half-length rounded and also state that two of them make the whole, and the two cannot both be exact; the library holds the half PIKO's own relation implies, so that two of these lay to exactly the length of the piece they are meant to replace. PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55403",
+      "system": "piko-a",
+      "article": "55403",
+      "name": {
+        "en": "Straight track with roadbed, G115 = 115.46 mm",
+        "de": "Gerades Gleis mit Bettung G115, Länge 115,46 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 115.465
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 115.465,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55403. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G115 Gerades Gleis, 115,46 mm\". PIKO print the half-length rounded and also state that two of them make the whole, and the two cannot both be exact; the library holds the half PIKO's own relation implies, so that two of these lay to exactly the length of the piece they are meant to replace. PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55404",
+      "system": "piko-a",
+      "article": "55404",
+      "name": {
+        "en": "Straight track with roadbed, G107 = 107.32 mm",
+        "de": "Gerades Gleis mit Bettung G107, Länge 107,32 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 107.32
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 107.32,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55404. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G107 Gerades Gleis, 107,32 mm\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55405",
+      "system": "piko-a",
+      "article": "55405",
+      "name": {
+        "en": "Straight track with roadbed, G62 = 61.88 mm",
+        "de": "Gerades Gleis mit Bettung G62, Länge 61,88 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 61.88
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 61.88,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55405. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G62 Gerades Gleis, 61,88 mm\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55406",
+      "system": "piko-a",
+      "article": "55406",
+      "name": {
+        "en": "Straight track with roadbed, G231 = 230.93 mm (for the feeder clip)",
+        "de": "Gerades Gleis mit Bettung G231, Länge 230,93 mm (für Anschluss-Clip)"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 230.93
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "assertPorts": {
+        "b": {
+          "x": 230.93,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55406. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"G231 Gerades Gleis, 230,93 mm\"; this is the G231 made to take the feeder clip. PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["straight", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55411",
+      "system": "piko-a",
+      "article": "55411",
+      "name": {
+        "en": "Curved track with roadbed, R1 = 360 mm, 30°",
+        "de": "Gebogenes Gleis mit Bettung R1, r = 360 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55411. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R1, r = 360 mm/30°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r1", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55412",
+      "system": "piko-a",
+      "article": "55412",
+      "name": {
+        "en": "Curved track with roadbed, R2 = 421.88 mm, 30°",
+        "de": "Gebogenes Gleis mit Bettung R2, r = 421,88 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55412. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R2, r = 421,88 mm/30°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r2", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55413",
+      "system": "piko-a",
+      "article": "55413",
+      "name": {
+        "en": "Curved track with roadbed, R3 = 483.75 mm, 30°",
+        "de": "Gebogenes Gleis mit Bettung R3, r = 483,75 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 483.75,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55413. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R3, r = 483,75 mm/30°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r3", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55414",
+      "system": "piko-a",
+      "article": "55414",
+      "name": {
+        "en": "Curved track with roadbed, R4 = 545.63 mm, 30°",
+        "de": "Gebogenes Gleis mit Bettung R4, r = 545,63 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 545.63,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55414. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R4, r = 545,63 mm/30°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r4", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55417",
+      "system": "piko-a",
+      "article": "55417",
+      "name": {
+        "en": "Curved track with roadbed, R1 = 360 mm, 7.5°",
+        "de": "Gebogenes Gleis mit Bettung R1, r = 360 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 360,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55417. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R1, r = 360 mm/7,5°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r1", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55418",
+      "system": "piko-a",
+      "article": "55418",
+      "name": {
+        "en": "Curved track with roadbed, R2 = 421.88 mm, 7.5°",
+        "de": "Gebogenes Gleis mit Bettung R2, r = 421,88 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 421.88,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55418. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Bogen R2, r = 421,88 mm/7,5°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r2", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55419",
+      "system": "piko-a",
+      "article": "55419",
+      "name": {
+        "en": "Curved track with roadbed, R9 = 907.97 mm, 15°",
+        "de": "Gebogenes Gleis mit Bettung R9, r = 907,97 mm, 15°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55419. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weichen-Gegenbogen R9, r = 907,97 mm/15°\". PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["curve", "r9", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55420",
+      "system": "piko-a",
+      "article": "55420",
+      "name": {
+        "en": "Turnout left with roadbed, 15°, straight G239, diverging R9",
+        "de": "Weiche links WL mit Bettung, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": -15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "mirror": "piko-a/55421",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55420. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it. Same geometry as the unbedded WL 55220; the roadbed clips on. PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "left", "bedded"],
+      "ballast": "removable"
+    },
+    {
+      "id": "piko-a/55421",
+      "system": "piko-a",
+      "article": "55421",
+      "name": {
+        "en": "Turnout right with roadbed, 15°, straight G239, diverging R9",
+        "de": "Weiche rechts WR mit Bettung, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 239.07
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 907.97,
+                "sweep": 15
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 60,
+      "mirror": "piko-a/55420",
+      "assertPorts": {
+        "b": {
+          "x": 239.07,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "https://www.piko-shop.de/de/warengruppe/a-gleis-mit-bettung-348.html — article 55421. Geometry from PIKO's own A-Gleis brochure (PIKO_A-Gleis_DE.pdf, \"DAS PIKO A-GLEIS H0-SCHIENENSYSTEM\"): \"Weiche, Winkel 15°, Gerades Gleis = G239, Abzweigung = R9\", with R9 given as r = 907,97 mm/15°. The diverging road is modelled as that arc alone, with no straight lead: PIKO state the parallel offset a turnout and an R9 counter-curve produce is \"exakt 61,88 mm\", and two 15° arcs of 907,97 mm come to 61,876 mm, so the pure arc reproduces the published figure rather than assuming it. Same geometry as the unbedded WR 55221; the roadbed clips on. PIKO publish no width for the roadbed; 60 mm is taken as just inside the system's own 61,88 mm parallel spacing, which is what two bedded tracks side by side have to fit within. It decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "right", "bedded"],
+      "ballast": "removable"
+    }
+  ]
+}

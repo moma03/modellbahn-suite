@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "de": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gaugeMm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "currentSystem": {
+      "type": "string",
+      "enum": [
+        "ac-3-rail",
+        "dc-2-rail"
+      ]
+    },
+    "roadbedWidth": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "parallelSpacings": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "radii": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "vendor",
+    "scale",
+    "gaugeMm",
+    "currentSystem",
+    "roadbedWidth",
+    "parallelSpacings",
+    "radii",
+    "source"
+  ],
+  "additionalProperties": false
+}

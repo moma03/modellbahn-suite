@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "viessmann/4119",
+  "vendor": "Viessmann",
+  "article": "4119",
+  "name": {
+    "en": "Concrete mast for high-speed lines",
+    "de": "Betonmast für Neubaustrecken"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 98.5,
+  "offsetMm": 40,
+  "baseWidthMm": 8,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-concrete.svg",
+  "topIcon": "icons/top/mast-concrete.svg",
+  "source": "https://viessmann-modell.com/sortiment/spur-h0/oberleitung/ — Höhe 9,85 cm, Ausladung 4 cm.",
+  "verified": true
+}

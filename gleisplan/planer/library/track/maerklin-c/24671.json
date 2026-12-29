@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24671",
+  "system": "maerklin-c",
+  "article": "24671",
+  "name": {
+    "en": "Curved turnout left, R1 = 360 mm, 30°",
+    "de": "Bogenweiche links, Innenbogen R1 = 360 mm, 30°"
+  },
+  "kind": "turnout",
+  "origin": "a",
+  "states": ["inner", "outer"],
+  "defaultState": "inner",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "state": "inner",
+      "segments": [
+        {
+          "arc": {
+            "radius": 360,
+            "sweep": -30
+          }
+        }
+      ]
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "state": "outer",
+      "segments": [
+        {
+          "line": 77.5
+        },
+        {
+          "arc": {
+            "radius": 360,
+            "sweep": -30
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "mirror": "maerklin-c/24672",
+  "source": "Märklin: \"Innenbogen R1 360 mm / 30°; Außenbogen 30°\", and the piece is composed in principle of the straight 24077 and two R1 curves 24130. That fixes it: the inner road is exactly a 24130, and the outer road is a 24077 followed by a 24130. The order matters and only one order works - curve-then-straight puts both roads on the same line, while straight-then-curve leaves the two ends 38,75 mm apart, which is the frog separation Märklin builds every turnout to (24611 gives 38,76 mm). The 77,5 mm in \"im Parallelkreisabstand 77,5 mm\" is article 24077 itself, whose catalogue name is \"entspricht dem Parallelgleisabstand\". Unverified: the article number is not confirmed, and neither is whether \"links\" names the direction the piece curves (assumed here) or the side the branch leaves on.",
+  "verified": false,
+  "tags": ["turnout", "curved", "left", "r1"]
+}

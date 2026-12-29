@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 64" width="26" height="64">
+  <title>Colour-light distant signal (H/V): Vr 0, Vr 1, Vr 2</title>
+  <!-- Square screen with two large and two small chamfers (Commons
+       Vr0/Vr1_Licht.svg). Two pairs on parallel diagonals rising to the right:
+       yellow/yellow = Vr 0, green/green = Vr 1, lower yellow + upper green = Vr 2. -->
+  <rect x="11.8" y="12" width="2.4" height="48" fill="#57534e"/>
+  <rect x="8" y="59" width="10" height="4" rx="1" fill="#3f6212"/>
+  <polygon points="15.16,6.06 4.05,17.17 4,20.92 7.1,24.03 10.9,24.03 22.02,12.91 22.02,9.02 19,6.01" fill="#18181b"/>
+  <g stroke="#3f3f46" stroke-width="0.6">
+    <circle cx="15.86" cy="9.98" r="1.9" fill="#facc15"/>
+    <circle cx="19.2" cy="9.98" r="1.9" fill="#16a34a"/>
+    <circle cx="6.5" cy="19.48" r="1.9" fill="#facc15"/>
+    <circle cx="9.8" cy="19.48" r="1.9" fill="#16a34a"/>
+  </g>
+</svg>

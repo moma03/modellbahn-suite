@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/vehicle.schema.json",
+  "id": "h0/br103",
+  "name": {
+    "en": "Class 103 electric locomotive",
+    "de": "Elektrolokomotive Baureihe 103"
+  },
+  "scale": "H0",
+  "kind": "locomotive",
+  "lengthOverBuffersMm": 226.4,
+  "bodyLengthMm": 213.8,
+  "bodyWidthMm": 34.5,
+  "pivotSpacingMm": 113.8,
+  "bogieWheelbaseMm": 55.2,
+  "minRadiusMm": 360,
+  "source": "DB class 103.1 at 1:87 - 19.5 m over buffers, 9.9 m bogie centres, 3.0 m wide, 4.8 m bogie wheelbase. Long body on close-set bogies, so its centre swings well inside a curve.",
+  "verified": false
+}

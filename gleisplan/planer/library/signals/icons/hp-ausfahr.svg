@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 64" width="26" height="64">
+  <title>Colour-light exit signal (H/V, Bauart 69): Hp 0/Hp 00, Hp 1, Hp 2, Sh 1</title>
+  <!-- Lamp layout after the DB H/V drawings (Commons Hp0/Hp1/Hp2_Licht.svg):
+       green top left, two reds side by side (Hp 00), the two Sh 1 whites on a
+       diagonal rising to the right below the right red, yellow at the foot of
+       the left column. Märklin 76494: rot/rot, grün, grün/gelb, rot/weiß/weiß. -->
+  <rect x="11.8" y="38" width="2.4" height="22" fill="#57534e"/>
+  <rect x="8" y="59" width="10" height="4" rx="1" fill="#3f6212"/>
+  <polygon points="19.6,2 6.4,2 4.6,3.8 4.6,39.8 21.4,39.8 21.4,3.8" fill="#18181b"/>
+  <g stroke="#3f3f46" stroke-width="0.6">
+    <circle cx="9.4" cy="8.6" r="2.4" fill="#16a34a"/>
+    <circle cx="9.4" cy="15.8" r="2.4" fill="#dc2626"/>
+    <circle cx="16.6" cy="15.8" r="2.4" fill="#dc2626"/>
+    <circle cx="16.6" cy="22.1" r="1.6" fill="#f5f5f4"/>
+    <circle cx="9.4" cy="29.3" r="1.6" fill="#f5f5f4"/>
+    <circle cx="9.4" cy="34.1" r="2.4" fill="#facc15"/>
+  </g>
+</svg>

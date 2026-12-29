@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24995",
+  "system": "maerklin-c",
+  "article": "24995",
+  "name": {
+    "en": "Contact track, 94.2 mm",
+    "de": "Kontaktgleis, Länge 94,2 mm"
+  },
+  "kind": "special",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 94.2
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "feature": "contact",
+  "assertPorts": {
+    "b": {
+      "x": 94.2,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "Märklin: 94,2 mm, the length of the plain straight 24094 - these are that piece with something wired into it, so they drop into a plan wherever it would go. A Kontaktgleis reports that a train is on it, which is what a block or a route control is built from.",
+  "verified": false,
+  "tags": ["special", "contact"]
+}

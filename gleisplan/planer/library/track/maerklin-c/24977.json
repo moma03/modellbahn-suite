@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24977",
+  "system": "maerklin-c",
+  "article": "24977",
+  "name": {
+    "en": "Buffer stop, 77.5 mm",
+    "de": "Prellbock, Länge 77,5 mm"
+  },
+  "kind": "end",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "line": 77.5
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "ballast": "fixed",
+  "feature": "buffer",
+  "assertPorts": {
+    "b": {
+      "x": 77.5,
+      "y": 0,
+      "angle": 0
+    }
+  },
+  "source": "Märklin: 77,5 mm of track - the length of the plain straight 24077, so it takes the place of one at the end of a siding - plus about 5 mm for the rounded end of the ballast bed beyond the last sleeper. Only the 77,5 mm is modelled: that is the part a train runs on and the part that decides where the piece joins. The 5 mm is footprint, and worth knowing if you are laying one against the edge of a baseboard. Port b is the buffer beam - the geometry has to say where the track stops, but nothing attaches there, which is what kind \"end\" means.",
+  "verified": false,
+  "tags": ["end", "buffer"]
+}

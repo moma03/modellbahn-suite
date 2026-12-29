@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stellwerk">
+<link rel="icon" href="data:,">
+<title>Stelltisch – Stellwerk</title>
+<!-- Vorlage: app/baue.py setzt CSS, Skripte, Kacheln und Demo-Spurplan ein → ../Stelltisch.html -->
+<style>
+/*{{SEITE_CSS}}*/
+/*{{KACHEL_CSS}}*/
+/*{{TISCH_CSS}}*/
+/*{{SZENEN_CSS}}*/
+/* Die Seite füllt den Schirm unter der Kopfleiste und scrollt nie; nur der Spurplan wird geschoben und gezoomt */
+html,body{overscroll-behavior:none}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body.vollbild .kopf{display:none}
+body.vollbild{padding-bottom:0}
+main{flex:1;min-height:0;max-width:none;margin:0;padding:0;display:flex;flex-direction:column}
+.flaeche{position:relative;flex:1;min-height:0;display:flex}
+#tisch.besetztmodus .k{cursor:crosshair}
+.tischrahmen.gesperrt svg{filter:grayscale(.55) brightness(.8)}
+.flaeche.leer .tischrahmen{opacity:.3;pointer-events:none;filter:blur(1px)}
+.vb-ende{position:absolute;top:calc(10px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:6;background:#0f1110d9;color:#eaeee6;border:0}
+body:not(.vollbild) .vb-ende{display:none}
+/* Vollbild verdeckt Kopfleiste und Hub: STOP in der Ecke der Statuszeile, dort liegt nichts vom Plan darunter */
+.statuszeile>button.vb-stop{flex:none;align-self:center;min-width:96px;min-height:48px;margin:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) 8px;
+  background:#b3150c;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;letter-spacing:.04em}
+body:not(.vollbild) .statuszeile>button.vb-stop{display:none}
+.zoom #frage{margin-right:6px}
+.zoom #frage[aria-pressed=true]{background:var(--akzent);color:var(--auf-akzent)}
+/* Besetzt setzen: deutlich, bis man „Fertig“ tippt */
+.banner{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:6;display:flex;align-items:center;gap:12px;background:var(--fehler);color:#fff;
+  border-radius:12px;padding:6px 8px 6px 16px;box-shadow:var(--schatten);max-width:92%}
+.banner button{background:#fff;color:#7a1710;border:0;min-height:40px}
+/* Server-Modus: Verbindung zum Stellwerk weg – nichts bedienen, bis sie wieder da ist */
+.unterbrochen{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:#0f1110b3;
+  backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.unterbrochen .karte{background:#a3241a;color:#fff;padding:14px 22px;border-radius:14px;box-shadow:var(--schatten);text-align:center;max-width:88%}
+.unterbrochen strong{display:block;font-size:19px}
+.unterbrochen span{font-size:14px;opacity:.9}
+.taste.druck .ring{stroke:var(--weiss);stroke-width:1}
+/* Leerer Zustand */
+.leer-karte{position:absolute;inset:0;margin:auto;height:fit-content;width:min(460px,90%);z-index:6;box-shadow:var(--schatten)}
+.leer-karte h2{margin:0 0 4px;font-size:19px}
+.leer-karte .knoepfe{margin-top:14px}
+/* Statuszeile über der Gruppentastenleiste */
+.statuszeile{flex:none;position:relative;display:flex;align-items:stretch;min-height:44px;background:var(--leiste);color:#eef1ea;border-top:1px solid #000;overflow:hidden}
+.statuszeile .text{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:0;color:inherit;font-weight:500;font-size:15px;
+  text-align:left;justify-content:flex-start;padding:6px max(14px,env(safe-area-inset-left));line-height:1.3}
+.statuszeile .text span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.statuszeile.fehler .text{color:#ffb0a4}
+.statuszeile.auswahl .text{color:var(--akzent);font-weight:600}
+.statuszeile.gesperrt .text{color:#ffcb74}
+.statuszeile .icon{width:20px;height:20px;opacity:.7}
+.statuszeile>button.haupt{margin:4px 8px 4px 0;min-height:36px}
+.frist{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--akzent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.frist.laeuft{animation:frist linear forwards}
+@keyframes frist{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* Kopf rechts */
+.kopf .lampe{color:var(--leiste-text);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.kopf .lampe-text{overflow:hidden;text-overflow:ellipsis}
+.kopf button{min-height:40px;border-radius:8px}
+.kopf button.stopp.go{color:#1b1a10;background:var(--akzent);border-color:var(--akzent)}
+.kopf button.mehr{background:none;border:0;color:inherit;width:44px;padding:0}
+@media (hover:hover){.kopf button.mehr:hover{background:#ffffff1f}}
+@media (max-width:1020px){.lampe:not([data-wichtig]) .lampe-text{display:none}}
+@media (max-width:700px){.kopf .lampe{max-width:96px}.kopf button.stopp{padding:0 12px}}
+.menue-titel{padding:6px 12px 0;font-size:13px;color:var(--text2)}
+.menue input[type=file]{display:none}
+dialog.schublade .protokoll{max-height:none}
+#protokoll-hinweis{font-size:14px}
+</style>
+</head>
+<body data-seite="stelltisch">
+/*{{KOPF:Stelltisch}}*/
+<main>
+  <div class="leistenzeile" id="leistenzeile">
+    <div class="leisten-rahmen" id="leiste-rahmen"><svg id="leiste" class="stelltisch" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gruppentasten"></svg></div>
+    <div class="leistenzoom" role="group" aria-label="Größe der Gruppentasten">
+      <button type="button" id="l-kleiner" data-zoom="kleiner" aria-label="Gruppentasten verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+      <button type="button" id="l-groesser" data-zoom="groesser" aria-label="Gruppentasten vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+  <div class="flaeche" id="flaeche">
+    <span class="demo-marke versteckt" id="demo-marke"></span>
+    <div class="tischrahmen bedienbar" id="tischrahmen"><svg id="tisch" class="stelltisch" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stelltisch"></svg></div>
+    <div class="unterbrochen versteckt" id="unterbrochen" role="alert"><div class="karte"><strong>Verbindung zum Stellwerk unterbrochen</strong><span id="unterbrochen-grund">Eingaben sind gesperrt, bis die Verbindung wieder steht.</span></div></div>
+    <div class="banner versteckt" id="banner" role="status"><span>Besetzt setzen – Feld antippen</span><button type="button" id="banner-fertig">Fertig</button></div>
+    <div class="banner frage versteckt" id="frage-banner" role="status"><span>Erklären: Taste oder Feld antippen</span><button type="button" id="frage-ab">Abbrechen</button></div>
+    <div class="karte leer-karte versteckt" id="leer">
+      <h2>Noch kein Stelltisch auf dem Pi</h2>
+      <p class="sub">Dahinter siehst du den Demo-Spurplan.</p>
+      <div class="knoepfe">
+        <a class="knopf haupt" href="../gleisplan/" data-gleisplaner><svg class="icon"><use href="#i-gleisplan"/></svg>Gleisplan zeichnen</a>
+        <a class="knopf" href="Stelltisch-Editor.html"><svg class="icon"><use href="#i-editor"/></svg>Stelltisch bauen</a>
+        <button type="button" id="leer-demo">Demo ausprobieren</button>
+      </div>
+    </div>
+    <div class="zoom" role="group" aria-label="Hilfe und Ansicht">
+      <button type="button" id="frage" aria-label="Feld erklären" title="Feld erklären" aria-pressed="false"><svg class="icon"><use href="#i-frage"/></svg></button>
+      <button type="button" id="z-kleiner" aria-label="Verkleinern"><svg class="icon"><use href="#i-minus"/></svg></button>
+      <button type="button" id="z-passend" aria-label="Ganzen Plan zeigen"><svg class="icon"><use href="#i-einpassen"/></svg></button>
+      <button type="button" id="z-groesser" aria-label="Vergrößern"><svg class="icon"><use href="#i-plus"/></svg></button>
+    </div>
+    <button type="button" class="vb-ende" id="vb-ende">Vollbild beenden</button>
+  </div>
+  <div class="statuszeile" id="statuszeile">
+    <button type="button" class="text" id="status-text" aria-label="Protokoll öffnen"><svg class="icon"><use href="#i-protokoll"/></svg><span id="status-satz">Bereit</span></button>
+    <button type="button" class="haupt versteckt" id="status-ruhe"></button>
+    <button type="button" class="haupt versteckt" id="status-go">GO</button>
+    <button type="button" class="vb-stop" id="vb-stop" aria-label="STOP – Gleisspannung ausschalten">STOP</button>
+    <div class="frist" id="frist"></div>
+  </div>
+</main>
+
+<div class="menue" id="mehr" popover>
+  <label class="schalter" style="padding:0 12px"><input type="checkbox" id="komfort"> Komfortbedienung</label>
+  <label class="schalter" style="padding:0 12px"><input type="checkbox" id="ton"> Ton bei Störungen</label>
+  <button type="button" id="m-protokoll"><svg class="icon"><use href="#i-protokoll"/></svg>Protokoll</button>
+  <button type="button" id="m-vollbild"><svg class="icon"><use href="#i-einpassen"/></svg>Vollbild</button>
+  <button type="button" id="m-grund"><svg class="icon"><use href="#i-rueckgaengig"/></svg>Grundstellung…</button>
+  <hr>
+  <button type="button" id="m-oeffnen"><svg class="icon"><use href="#i-oeffnen"/></svg>Spurplan-Datei öffnen…</button>
+  <button type="button" id="m-demo"><svg class="icon"><use href="#i-stelltisch"/></svg>Demo-Spurplan</button>
+  <button type="button" id="m-pi" data-nur-pi class="versteckt"><svg class="icon"><use href="#i-laden"/></svg>Spurplan vom Pi</button>
+  <button type="button" id="m-speichern" data-nur-pi class="versteckt"><svg class="icon"><use href="#i-haken"/></svg>Auf dem Pi speichern</button>
+  <hr>
+  <div class="menue-titel">Simulation</div>
+  <button type="button" id="m-besetzt"><svg class="icon"><use href="#i-melder"/></svg>Besetzt setzen</button>
+  <button type="button" id="m-zug"><svg class="icon"><use href="#i-fahren"/></svg>Zugfahrt simulieren</button>
+  <hr>
+  <a href="Einstellungen.html#bedienung"><svg class="icon"><use href="#i-einstellungen"/></svg>Bedien-Einstellungen</a>
+  <button type="button" id="m-frage"><svg class="icon"><use href="#i-frage"/></svg>Feld erklären</button>
+  <a href="Hilfe.html#fahrstrassen"><svg class="icon"><use href="#i-hilfe"/></svg>Hilfe zur Bedienung</a>
+</div>
+<input type="file" id="datei" accept=".json,application/json" hidden>
+
+<dialog class="schublade" id="protokoll-dialog">
+  <div class="dialog-kopf"><h2>Protokoll</h2><button type="button" class="nur-icon still" data-zu aria-label="Schließen"><svg class="icon"><use href="#i-zu"/></svg></button></div>
+  <p class="sub" id="protokoll-hinweis">Jeder Stellbefehl als <code>cansend</code>-Zeile (Märklin-CAN, 250 kbit/s).</p>
+  <div id="protokoll" class="protokoll"></div>
+</dialog>
+
+<script src="/*{{KACHELN_SRC}}*/"></script>
+<script>/*{{JS:kern.js}}*/</script>
+<script>/*{{JS:gleisnetz.js}}*/</script>
+<script>/*{{JS:selbsttaetig.js}}*/</script>
+<script>/*{{JS:zusatztasten.js}}*/</script>
+<script>/*{{JS:stellwerk.js}}*/</script>
+<script>/*{{JS:stelltisch.js}}*/</script>
+<script>/*{{JS:rahmen.js}}*/</script>
+<script>/*{{JS:anzeige.js}}*/</script>
+<script>/*{{JS:ton.js}}*/</script>
+<script>/*{{JS:szenen.js}}*/</script>
+<script>/*{{JS:szenenspieler.js}}*/</script>
+<script>/*{{JS:erklaerung.js}}*/</script>
+<script>
+"use strict";
+const DEMO = /*{{PLAN}}*/null;
+const $ = id => document.getElementById(id);
+let tisch = null, gesten = null, leiste = null;
+/** Wecker und Hupe: je Gerät an oder aus, von Haus aus an. */
+const TON_SPEICHER = "stellwerk-ton", klang = Ton.klang();
+const ton = Ton.waechter({spiele: klang.spiele, stille: klang.stille, an: Rahmen.merke.lies(TON_SPEICHER) !== "aus"});
+/** Am Pi: vom Stelltisch-Server ausgeliefert. quelle: "pi" (gespeicherter Spurplan), "datei" (geöffnet), "demo". */
+const PI = {an: false, quelle: null, stand: null, datei: null, bereit: false, grund: "noch keine Verbindung", getrennt: false, belegt: false,
+  gleis: null, angebunden: false, planText: null,      // gleis: was die Anlage wirklich meldet (null = unbekannt)
+  // Server-Modus: die Stellwerkslogik läuft auf dem Pi, dieser Tisch zeigt nur (folger) und meldet Tasten
+  server: false, folger: false, lokal: true, snapNr: 0, sseAus: false, prozessAus: false, sperre: false};
+/** Einstellungen: am Pi für alle Tablets gleich, sonst in diesem Browser (schreibt die Seite Einstellungen). */
+const EINST = {...Stellwerk.EINSTELLUNGEN};
+const EINST_SPEICHER = "stellwerk-einstellungen";
+let letzterStatus = null, planName = "", meldung = null, meldungUhr = 0, fristFuer = null;
+
+// ---------------------------------------------------------------- Kopf rechts
+$("kopf-rechts").innerHTML =
+  `<span class="lampe versteckt" id="l-anlage" data-nur-pi><span class="lampe-text">Anlage …</span></span>` +
+  `<span class="lampe" id="l-gleis"><span class="lampe-text">Gleis …</span></span>` +
+  `<button type="button" class="stopp" id="stop">STOP</button>` +
+  `<button type="button" class="mehr" popovertarget="mehr" aria-label="Mehr">${Rahmen.icon("mehr")}</button>`;
+
+function lampe(id, st, text, wichtig) {
+  const el = $(id);
+  if (st) el.dataset.st = st; else delete el.dataset.st;
+  if (wichtig) el.dataset.wichtig = ""; else delete el.dataset.wichtig;
+  el.firstChild.textContent = text;
+  el.title = text;
+}
+
+function zeigeKopf() {
+  const s = letzterStatus;
+  if (!s) return;
+  // Vom Hub ausgeliefert zeigen Lampe und STOP immer die echte Anlage, auch über einer Demo
+  const echt = Rahmen.amPi, simuliert = echt && PI.lokal;
+  const unbekannt = echt && (PI.gleis == null || PI.getrennt || !PI.angebunden);
+  const aus = !(echt ? PI.gleis : s.gleisspannung);
+  const go = aus && !unbekannt && !simuliert;
+  $("demo-marke").classList.toggle("versteckt", !simuliert);
+  $("demo-marke").textContent = (PI.quelle === "datei" ? "Datei" : "Demo") + " – nur Simulation. STOP gilt der echten Anlage.";
+  if (unbekannt) lampe("l-gleis", "", "Gleis unbekannt", true);
+  else lampe("l-gleis", aus ? "aus" : "an", aus ? "Gleis AUS" : "Gleis EIN", aus);
+  $("stop").textContent = go ? "GO" : "STOP";
+  $("stop").classList.toggle("go", go);
+  $("stop").setAttribute("aria-label", go ? "GO – Gleisspannung einschalten" : "STOP – Gleisspannung ausschalten");
+  if (PI.an) {
+    if (PI.getrennt) lampe("l-anlage", "aus", "Pi getrennt", true);
+    else if (PI.bereit) lampe("l-anlage", "ok", "Anlage bereit", false);
+    else lampe("l-anlage", "aus", "Anlage: " + PI.grund, true);
+  }
+}
+
+// ---------------------------------------------------------------- Statuszeile
+const auswahlSatz = s => `${s.auswahl} gewählt – jetzt die ${s.naechste} antippen`;
+
+function zeigeStatuszeile() {
+  const s = letzterStatus, z = $("statuszeile");
+  let satz = "Bereit", art = "";
+  if (PI.belegt && !PI.lokal) { satz = `${PI.grund} – der Stelltisch ist gesperrt.`; art = "gesperrt"; }
+  else if (s?.auswahl) { satz = auswahlSatz(s); art = "auswahl"; }
+  else if (meldung?.art === "fehler") { satz = meldung.text; art = "fehler"; }
+  else if (s?.gesperrt) { satz = "Gleisspannung aus – Stelltisch gesperrt. Mit GO einschalten."; art = "gesperrt"; }
+  else if (meldung) satz = meldung.text;
+  else if (planName) satz = `${planName} · bereit`;
+  $("status-satz").textContent = satz;
+  z.className = "statuszeile " + art;
+  $("status-go").classList.toggle("versteckt", !(s?.gesperrt));
+  const st = s?.stoerung;                        // quittieren geht auch ohne WUT und HUT im Spurplan
+  $("status-ruhe").classList.toggle("versteckt", !(st?.W || st?.S));
+  $("status-ruhe").textContent = st?.W ? "Wecker aus" : "Hupe aus";
+  // Zeitfenster der zweiten Taste als schrumpfende gelbe Linie – neu gestartet, wenn die Auswahl wechselt
+  const f = $("frist");
+  if (s?.auswahl !== fristFuer) {
+    fristFuer = s?.auswahl ?? null;
+    f.classList.remove("laeuft");
+    if (fristFuer) { void f.offsetWidth; f.style.animationDuration = EINST.zeitfenster + "s"; f.classList.add("laeuft"); }
+  }
+}
+
+function merkeMeldung(text, art) {
+  meldung = {text, art};
+  clearTimeout(meldungUhr);
+  meldungUhr = setTimeout(() => { meldung = null; zeigeStatuszeile(); }, art === "fehler" ? 9000 : 4500);
+  zeigeStatuszeile();
+}
+
+function log(text, rahmen, art) {
+  const div = document.createElement("div");
+  div.className = "eintrag" + (art ? " " + art : "");
+  div.innerHTML = `<span class="zeit">${new Date().toLocaleTimeString("de-DE")}</span>${Kern.esc(text)}` +
+    (rahmen || []).map(fr => `<div class="can">${Kern.esc(Stelltisch.cansend(fr))}</div>`).join("");
+  const p = $("protokoll");
+  p.prepend(div);
+  while (p.children.length > 300) p.lastChild.remove();
+  merkeMeldung(text, art);
+}
+
+function zeigeStatus(s) {
+  letzterStatus = s;
+  $("tischrahmen").classList.toggle("gesperrt", !!s.gesperrt);
+  zeigeKopf();
+  zeigeStatuszeile();
+  pruefeTon();
+}
+
+/** Solange der erste Stand vom Pi fehlt, ist nichts bekannt; ohne Verbindung schweigt der Ton. */
+function pruefeTon() {
+  ton.stand(PI.folger && !PI.snapNr ? null : letzterStatus?.stoerung || null, !!(PI.folger && PI.sperre));
+}
+
+// ---------------------------------------------------------------- Plan laden und Ansicht
+function passeAn() {
+  if (!tisch) return;
+  const fest = EINST.gruppentastenFest && tisch.leistenFelder > 0;
+  leiste.zeige(fest);
+  tisch.setzeAnsicht(!!fest);
+  gesten.passeAn();
+}
+
+function lade(plan, quelle = "demo") {
+  $("protokoll").innerHTML = "";
+  meldung = null;
+  planName = plan.name || "Spurplan";
+  // Server-Modus: nur der gespeicherte Spurplan zeigt das Stellwerk des Pi; Demo und geöffnete Dateien rechnen lokal ohne Anlage
+  const folger = PI.server && quelle === "pi";
+  const lokal = quelle === "demo" || (PI.server && !folger);
+  const anlage = PI.an && !lokal && !folger;
+  PI.quelle = quelle; PI.folger = folger; PI.lokal = lokal; PI.snapNr = 0; PI.logGeholt = false;
+  erklaerung.beende();
+  $("tisch").classList.remove("besetztmodus");
+  $("banner").classList.add("versteckt");
+  $("m-besetzt").classList.remove("aktiv");
+  $("flaeche").classList.toggle("leer", false);
+  $("leer").classList.add("versteckt");
+  letzterStatus = null;
+  ton.stand(null);                               // ein anderer Plan: was dort schon gestört ist, läutet nicht
+  tisch = Stelltisch.erzeuge($("tisch"), plan, KACHELN, {log, aenderung: zeigeStatus, ausgabe: anlage ? anPi : null,
+                                                         leiste: $("leiste"), einstellungen: EINST, folger: folger ? FOLGER : null,
+                                                         // STOP-Taste im Plan: immer an die Anlage; true = auch simulieren
+                                                         stopp: Rahmen.amPi ? () => { Rahmen.stopp(); return PI.lokal; } : null});
+  if (!folger) tisch.setzeKomfort($("komfort").checked);
+  zeigeUnterbrochen();
+  if (anlage) tisch.setzeAnlage(PI.bereit, PI.grund, PI.belegt);
+  if (anlage && PI.stand) tisch.stand(PI.stand);
+  $("m-speichern").classList.toggle("versteckt", !(PI.an && quelle === "datei"));
+  passeAn();
+  gesten.einpassen();
+  if (folger) { log("Stelltisch bereit – zeigt das Stellwerk auf dem Pi"); folgerHolen(); return; }
+  log(anlage ? "Stelltisch bereit – Lagen und Begriffe wie zuletzt von der Anlage gemeldet"
+             : "Stelltisch bereit – Grundstellung: alle Weichen in Grundlage, alle Signale Halt");
+}
+
+// ---------------------------------------------------------------- Pi
+async function piPruefen() {
+  if (!Rahmen.amPi) return false;
+  const info = await Anzeige.holeJson("api/info");
+  PI.an = info?.name === "stellwerk";
+  PI.spurplanDa = info?.spurplan;
+  PI.server = PI.an && info?.stellwerk === "server";
+  return PI.an;
+}
+
+// ---------------------------------------------------------------- Server-Modus: der Pi rechnet, dieser Tisch zeigt
+async function folgerPost(pfad, daten) {
+  try {
+    const r = await fetch(pfad, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(daten || {})});
+    if (r.ok) return true;
+    const fehler = (await r.json().catch(() => ({}))).fehler || r.statusText;
+    if (r.status === 503) { PI.prozessAus = true; zeigeUnterbrochen(); setTimeout(folgerHolen, 1500); }
+    else log(`Stellwerk: ${fehler}`, null, "fehler");
+  } catch (fehler) {
+    log(`Pi nicht erreichbar – nicht ausgeführt (${fehler.message})`, null, "fehler");
+  }
+  return false;
+}
+/** Was der Tisch im Server-Modus tut: nichts rechnen, nur melden. Die Wirkung kommt als Schnappschuss zurück. */
+const FOLGER = {
+  gesperrt: () => PI.sperre,
+  taste: t => folgerPost("api/taste", t),
+  besetzt: feld => folgerPost("api/stellwerk", {typ: "besetzt", feld}),
+  komfort: an => folgerPost("api/stellwerk", {typ: "komfort", an}),
+  zugfahrt: () => folgerPost("api/stellwerk", {typ: "zugfahrt"}),
+  grundstellung: () => folgerPost("api/grundstellung"),
+};
+
+let unterbrochenUhr = 0;
+/** Banner „Verbindung zum Stellwerk unterbrochen“ – bleibt nach der Rückkehr noch einen Moment stehen, damit es nicht flackert. */
+function zeigeUnterbrochen() {
+  const aus = PI.folger && (PI.sseAus || PI.prozessAus);
+  clearTimeout(unterbrochenUhr);
+  if (aus) {
+    PI.sperre = true;
+    $("unterbrochen-grund").textContent = PI.sseAus ? "Der Pi ist nicht erreichbar. Eingaben sind gesperrt, bis die Verbindung wieder steht."
+                                                    : "Das Stellwerk auf dem Pi startet neu. Eingaben sind gesperrt.";
+    $("unterbrochen").classList.remove("versteckt");
+  } else if (!$("unterbrochen").classList.contains("versteckt")) {
+    unterbrochenUhr = setTimeout(() => { PI.sperre = false; $("unterbrochen").classList.add("versteckt"); pruefeTon(); }, 1200);
+  } else PI.sperre = false;
+  pruefeTon();
+}
+
+function folgerSnap(snap) {
+  if (!PI.folger || !tisch || !snap || !(snap.nr > PI.snapNr)) return;      // veraltete Schnappschüsse ignorieren
+  PI.snapNr = snap.nr;
+  tisch.uebernehme(snap);
+  if ($("komfort").checked !== !!snap.komfort) $("komfort").checked = !!snap.komfort;
+}
+
+/** Aktuellen Stand vom Pi holen: beim Laden, nach einer Unterbrechung. */
+async function folgerHolen() {
+  const d = await Anzeige.holeJson("api/stellwerk");
+  if (!d || !PI.folger) return;
+  PI.prozessAus = !d.laeuft;
+  if (d.log?.length && !PI.logGeholt) {
+    PI.logGeholt = true;
+    for (const z of d.log.slice(-40)) log(z.text, null, z.art);
+    meldung = null; zeigeStatuszeile();
+  }
+  folgerSnap(d.snap);
+  zeigeUnterbrochen();
+}
+
+async function anPi(befehl) {
+  try {
+    const r = await fetch("api/befehl", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(befehl)});
+    if (r.ok) return;
+    log(`Anlage: ${(await r.json().catch(() => ({}))).fehler || r.statusText} – nicht ausgeführt`, null, "fehler");
+  } catch (fehler) {
+    log(`Pi nicht erreichbar – nicht ausgeführt (${fehler.message})`, null, "fehler");
+  }
+  tisch?.abgelehnt?.(befehl);
+}
+
+async function ladeVomPi(bekannt) {
+  try {
+    if (bekannt === false) {                       // gar keiner da: nicht erst eine 404 provozieren
+      lade(DEMO, "demo");
+      $("flaeche").classList.add("leer");
+      $("leer").classList.remove("versteckt");
+      return;
+    }
+    const r = await fetch("api/spurplan", {cache: "no-store"});
+    if (r.status === 404) {
+      PI.planText = null;
+      lade(DEMO, "demo");
+      $("flaeche").classList.add("leer");
+      $("leer").classList.remove("versteckt");
+      return;
+    }
+    const text = await r.text(), daten = JSON.parse(text);
+    if (!r.ok) return log(daten.fehler || `Spurplan vom Pi nicht lesbar (${r.status})`, null, "fehler");
+    PI.planText = text;
+    PI.datei = null;
+    lade(daten.spurplan || daten, "pi");
+  } catch (fehler) {
+    log(`Spurplan vom Pi nicht lesbar: ${fehler.message}`, null, "fehler");
+  }
+}
+
+function zeigeVerbindung(v) {
+  PI.getrennt = !v;
+  PI.belegt = !!v?.belegt;
+  PI.angebunden = !!v?.anbindung?.verbunden;
+  if (!v) {
+    PI.bereit = false; PI.grund = "Pi getrennt – verbinde neu…";
+    tisch?.setzeAnlage(false, PI.grund);
+    return zeigeKopf();
+  }
+  const a = v.anbindung || {}, b = v.bus || {};
+  PI.grund = !a.verbunden ? `Bahn-Dienst: ${a.text || "getrennt"}` : !b.ok ? `${b.name || "Bus"} ${b.text || "nicht bereit"}`
+           : v.belegt ? `Bus belegt: ${v.belegt}`
+           : b.nur_lesen ? `${b.name || "Bus"} liest nur mit` : `${b.name || "Bus"} bereit`;
+  PI.bereit = !!(a.verbunden && b.ok && !b.nur_lesen && !v.belegt);
+  tisch?.setzeAnlage(PI.bereit, PI.grund, PI.belegt);
+  zeigeKopf();
+  zeigeStatuszeile();
+}
+
+/** Der Tab war verborgen und der Strom zu: Den Stand bringt dessen erste Meldung, den Rest holen wir hier nach. */
+async function nachRueckkehr() {
+  PI.snapNr = 0;                                     // der Pi zählt nach einem Neustart wieder von vorn
+  if (!PI.an) return;
+  await ladeEinstellungen();
+  const text = await planText();
+  if (text !== undefined && text !== PI.planText) ladeVomPi();
+}
+
+/** Der gespeicherte Spurplan als Text, null ohne einen, undefined wenn der Pi nicht antwortet. */
+async function planText() {
+  try {
+    const r = await fetch("api/spurplan", {cache: "no-store"});
+    return r.status === 404 ? null : r.ok ? await r.text() : undefined;
+  } catch { return undefined; }
+}
+
+function ereignisse() {
+  Anzeige.strom(m => {
+    const anlage = !PI.lokal && !PI.folger;      // nur dann rechnet dieser Tisch selbst und sendet Befehle
+    if (m.typ === "stand") {
+      PI.stand = m;
+      PI.gleis = m.gleisspannung ?? null;
+      if (anlage) tisch?.stand(m);       // erst die Lagen, dann ggf. wieder freigeben
+      zeigeVerbindung(m.verbindung);
+      if (PI.sseAus) { PI.sseAus = false; zeigeUnterbrochen(); if (PI.folger) folgerHolen(); }
+    } else if (m.typ === "verbindung") zeigeVerbindung(m);
+    else if (m.typ === "zubehoer" || m.typ === "gleisspannung" || m.typ === "melder") {
+      if (m.typ === "gleisspannung") PI.gleis = m.ein ?? null;
+      if (anlage) tisch?.extern(m);
+      if (m.typ === "gleisspannung") zeigeKopf();
+    } else if (m.typ === "spurplan") { log(`Neuer Spurplan auf dem Pi: ${m.name || "ohne Namen"}`); ladeVomPi(); }
+    else if (m.typ === "einstellungen") { uebernimmEinstellungen(m.werte); log("Einstellungen geändert"); }
+    else if (m.typ === "fehler") log(`Anlage: ${m.text}`, null, "fehler");
+    else if (m.typ === "stellwerk") folgerSnap(m.snap);
+    else if (m.typ === "stellwerk-log") { if (PI.folger) log(m.text, null, m.art); }
+    else if (m.typ === "stellwerk-status") {
+      const war = PI.prozessAus;
+      PI.prozessAus = !m.laeuft;
+      zeigeUnterbrochen();
+      if (war && m.laeuft && PI.folger) folgerHolen();
+    }
+  }, () => { zeigeVerbindung(null); PI.sseAus = true; zeigeUnterbrochen(); }, nachRueckkehr,
+  () => PI.an && !PI.server);      // Browser-Modus: dieser Tab ist das Stellwerk – Haltfall und Melder auch verborgen
+}
+
+// ---------------------------------------------------------------- Einstellungen (geschrieben werden sie auf der Seite Einstellungen)
+function pruefeEinstellungen(w) {
+  const e = {}, zahl = (k, min, max) => { const n = Number(w[k]); if (Number.isFinite(n)) e[k] = Math.min(max, Math.max(min, Math.round(n))); };
+  if (!w || typeof w !== "object") return e;
+  for (const k of ["sperreOhneGleisspannung", "haltVorAufloesen", "flankenschutz", "gruppentastenFest"]) if (typeof w[k] === "boolean") e[k] = w[k];
+  zahl("zeitAufloesung", 0, 3600);
+  zahl("durchrutschwegZeit", 0, 600);
+  zahl("zeitfenster", 1, 30);
+  zahl("ersatzsignalDauer", 5, 600);
+  return e;
+}
+
+function uebernimmEinstellungen(werte) {
+  Object.assign(EINST, Stellwerk.EINSTELLUNGEN, pruefeEinstellungen(werte));
+  tisch?.setzeEinstellungen(EINST);
+  passeAn();
+}
+
+async function ladeEinstellungen() {
+  let werte = null;
+  if (PI.an) werte = await Anzeige.holeJson("api/einstellungen");
+  else try { werte = JSON.parse(Rahmen.merke.lies(EINST_SPEICHER) || "null"); } catch { /* kaputt */ }
+  uebernimmEinstellungen(werte);
+}
+
+// ---------------------------------------------------------------- Vollbild
+function vollbild(an) {
+  document.body.classList.toggle("vollbild", an);
+  try {
+    if (an) (document.documentElement.requestFullscreen?.() ?? document.documentElement.webkitRequestFullscreen?.())?.catch?.(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.();
+  } catch { /* dann eben nur ohne Kopfleiste */ }
+}
+for (const ereignis of ["fullscreenchange", "webkitfullscreenchange"]) {
+  document.addEventListener(ereignis, () => {
+    if (!(document.fullscreenElement || document.webkitFullscreenElement) && document.body.classList.contains("vollbild")) vollbild(false);
+  });
+}
+addEventListener("keydown", ev => { if (ev.key === "Escape" && document.body.classList.contains("vollbild")) vollbild(false); });
+
+// ---------------------------------------------------------------- Verdrahtung
+gesten = Anzeige.gesten($("tischrahmen"), $("tisch"), {tippOk: ev => !/besetztmodus|erklaermodus/.test($("tisch").getAttribute("class")) && !tisch?.trifftTaste(ev)});
+const erklaerung = Erklaerung.erzeuge({flaeche: $("flaeche"), banner: $("frage-banner"), kacheln: KACHELN, tisch: () => tisch, beiModus(an) {
+  if (an) besetztModus(false);
+  for (const id of ["tisch", "leiste"]) $(id).classList.toggle("erklaermodus", an);
+  $("frage").setAttribute("aria-pressed", an);
+}});
+leiste = Anzeige.tastenleiste($("leistenzeile"), () => tisch?.leistenFelder || 0);
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(passeAn).observe($("flaeche"));
+
+$("z-groesser").onclick = () => gesten.groesser();
+$("z-kleiner").onclick = () => gesten.kleiner();
+$("z-passend").onclick = () => gesten.einpassen();
+$("frage").onclick = () => erklaerung.umschalten();
+$("m-frage").onclick = () => erklaerung.starte();
+$("frage-ab").onclick = () => erklaerung.beende();
+$("vb-ende").onclick = () => vollbild(false);
+$("komfort").addEventListener("change", ev => tisch?.setzeKomfort(ev.target.checked));
+$("stop").onclick = () => {
+  if ($("stop").classList.contains("go")) tisch?.taste({gt: "GO"});
+  else if (Rahmen.amPi) Rahmen.stopp();
+  else tisch?.taste({gt: "STOP"});
+};
+$("vb-stop").onclick = () => Rahmen.amPi ? Rahmen.stopp() : tisch?.taste({gt: "STOP"});
+$("status-ruhe").onclick = () => tisch?.taste({gt: letzterStatus?.stoerung.W ? "WUT" : "HUT"});
+$("ton").checked = Rahmen.merke.lies(TON_SPEICHER) !== "aus";
+$("ton").addEventListener("change", ev => {
+  Rahmen.merke.setze(TON_SPEICHER, ev.target.checked ? null : "aus");
+  ton.setze(ev.target.checked);
+  if (ev.target.checked) { klang.wecke(); setTimeout(() => klang.spiele("W"), 150); }          // zum Prüfen der Lautstärke
+});
+for (const e of ["pointerup", "keydown"]) document.addEventListener(e, () => klang.wecke(), {capture: true, passive: true});
+$("status-go").onclick = () => tisch?.taste({gt: "GO"});
+
+function protokollOeffnen() { $("protokoll-dialog").showModal(); }
+$("status-text").onclick = protokollOeffnen;
+$("m-protokoll").onclick = protokollOeffnen;
+$("m-vollbild").onclick = () => vollbild(true);
+
+function besetztModus(an) {
+  if (an) erklaerung.beende();
+  $("tisch").classList.toggle("besetztmodus", an);
+  $("banner").classList.toggle("versteckt", !an);
+  $("m-besetzt").classList.toggle("aktiv", an);
+  tisch?.setzeBesetztModus(an);
+}
+$("m-besetzt").onclick = () => besetztModus(!$("m-besetzt").classList.contains("aktiv"));
+$("banner-fertig").onclick = () => besetztModus(false);
+$("m-zug").onclick = () => tisch?.zugfahrt();
+$("m-grund").onclick = () => {
+  $("mehr").hidePopover?.();
+  if (tisch && confirm("Grundstellung: alle Weichen in die Grundlage und alle Signale auf Halt stellen? Jeder Befehl geht hinaus, auch wenn es schon so liegt.")) tisch.grundstellung();
+};
+$("m-demo").onclick = () => lade(DEMO, "demo");
+$("leer-demo").onclick = () => { $("flaeche").classList.remove("leer"); $("leer").classList.add("versteckt"); };
+$("m-pi").onclick = () => ladeVomPi();
+$("m-oeffnen").onclick = () => $("datei").click();
+$("datei").addEventListener("change", async ev => {
+  const datei = ev.target.files[0];
+  if (!datei) return;
+  try {
+    const daten = JSON.parse(await datei.text());
+    const plan = daten.spurplan || daten;          // Editor-Datei oder reiner Spurplan
+    if (!plan.raster || !plan.felder) throw new Error("kein Spurplan (raster/felder fehlen)");
+    PI.datei = daten;
+    lade(plan, "datei");
+  } catch (fehler) {
+    log(`Datei konnte nicht geöffnet werden: ${fehler.message}`, null, "fehler");
+  }
+  ev.target.value = "";
+});
+$("m-speichern").onclick = async () => {
+  if (!PI.datei) return;
+  const r = await fetch("api/spurplan", {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(PI.datei)})
+    .catch(fehler => ({ok: false, statusText: fehler.message, json: async () => ({})}));
+  if (!r.ok) return log(`Speichern auf dem Pi fehlgeschlagen: ${(await r.json().catch(() => ({}))).fehler || r.statusText}`, null, "fehler");
+  log("Spurplan auf dem Pi gespeichert – alle Tablets laden ihn neu");
+};
+
+(async () => {
+  if (!(await piPruefen())) {
+    await ladeEinstellungen();
+    lade(DEMO, "demo");
+    if (Rahmen.amPi) ereignisse();                   // Lampe und STOP gelten trotzdem der echten Anlage
+    return;
+  }
+  await ladeEinstellungen();
+  $("m-pi").classList.remove("versteckt");
+  $("l-anlage").classList.remove("versteckt");
+  lampe("l-anlage", "", "Anlage …", false);
+  $("protokoll-hinweis").innerHTML = "Stellbefehle gehen an den Pi, der Bahn-Dienst schaltet sie auf die Gleisbox. " +
+    "Was MS2 oder andere Tablets schalten, erscheint hier mit „von außen“.";
+  ereignisse();
+  await ladeVomPi(PI.spurplanDa);
+})();
+</script>
+</body>
+</html>

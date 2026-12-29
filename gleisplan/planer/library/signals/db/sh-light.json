@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "db/sh-light",
+  "system": "db",
+  "name": {
+    "en": "Colour-light shunting signal (Sh)",
+    "de": "Lichtsperrsignal"
+  },
+  "scale": "H0",
+  "kind": "shunting",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "sh0",
+      "name": { "en": "Sh 0 — shunting forbidden", "de": "Sh 0 (Ra 11) — Halt, Fahrverbot" },
+      "colours": ["white", "white"]
+    },
+    {
+      "id": "sh1",
+      "name": { "en": "Sh 1 — shunting permitted", "de": "Sh 1 (Ra 12) — Fahrverbot aufgehoben" },
+      "colours": ["white", "white"]
+    }
+  ],
+  "heightMm": 16,
+  "offsetMm": 25,
+  "baseWidthMm": 14,
+  "icon": {
+    "signal": "icons/sh-light.svg",
+    "schematic": "icons/sh-light.panel.svg"
+  },
+  "vendor": null,
+  "article": null,
+  "source": "Aspects: DB Richtlinie 301 (Signalbuch) — the light shunting signal shows two white lamps, horizontal for Sh 0 and diagonal for Sh 1; both aspects are white, so they are told apart by arrangement rather than colour. Height and offset are prototype dimensions divided by 87: a dwarf signal stands about 1.4 m tall and about 2.2 m from track centre. Base width is model practice, not a catalogue figure.",
+  "verified": false
+}

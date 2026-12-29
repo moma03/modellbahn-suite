@@ -1,0 +1,810 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "const": "omrp-topology"
+    },
+    "formatVersion": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "generator": {
+      "type": "string"
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "name": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "systems": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currentSystem": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ac-3-rail",
+                  "dc-2-rail"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "currentSystem"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "turnout"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "piece": {
+                "type": "string",
+                "minLength": 1
+              },
+              "article": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ports": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "at": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "angle": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "angle"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Board position of the port in mm (x right, y down) and its outward heading in degrees, clockwise. A layout hint, not a constraint."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "routes": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "state": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lengthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "turnDeg": {
+                      "type": "number",
+                      "description": "Net change of heading from `from` to `to` in degrees; positive turns right."
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "state",
+                    "lengthMm",
+                    "turnDeg"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "states": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "defaultState": {
+                "type": "string",
+                "minLength": 1
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "description": "Decoder addresses in wiring order; empty while not wired."
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "piece",
+              "article",
+              "name",
+              "ports",
+              "routes",
+              "states",
+              "defaultState",
+              "addresses"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "slip"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "piece": {
+                "type": "string",
+                "minLength": 1
+              },
+              "article": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ports": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "at": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "angle": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "angle"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Board position of the port in mm (x right, y down) and its outward heading in degrees, clockwise. A layout hint, not a constraint."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "routes": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "state": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lengthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "turnDeg": {
+                      "type": "number",
+                      "description": "Net change of heading from `from` to `to` in degrees; positive turns right."
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "state",
+                    "lengthMm",
+                    "turnDeg"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "states": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "defaultState": {
+                "type": "string",
+                "minLength": 1
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "description": "Decoder addresses in wiring order; empty while not wired."
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "piece",
+              "article",
+              "name",
+              "ports",
+              "routes",
+              "states",
+              "defaultState",
+              "addresses"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "crossing"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "piece": {
+                "type": "string",
+                "minLength": 1
+              },
+              "article": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ports": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "at": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "angle": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "angle"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Board position of the port in mm (x right, y down) and its outward heading in degrees, clockwise. A layout hint, not a constraint."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "routes": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "state": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lengthMm": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "turnDeg": {
+                      "type": "number",
+                      "description": "Net change of heading from `from` to `to` in degrees; positive turns right."
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "state",
+                    "lengthMm",
+                    "turnDeg"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "piece",
+              "article",
+              "name",
+              "ports",
+              "routes"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "end"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "end": {
+                "type": "string",
+                "enum": [
+                  "buffer",
+                  "open"
+                ]
+              },
+              "piece": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ports": {
+                "minItems": 1,
+                "maxItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*$"
+                    },
+                    "at": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "angle": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "angle"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Board position of the port in mm (x right, y down) and its outward heading in degrees, clockwise. A layout hint, not a constraint."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "end",
+              "piece",
+              "ports"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "`<node>.<port>~<node>.<port>` with the ends in sorted order; `from` is the end that sorts first."
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "port": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*$"
+              }
+            },
+            "required": [
+              "node",
+              "port"
+            ],
+            "additionalProperties": false
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "port": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*$"
+              }
+            },
+            "required": [
+              "node",
+              "port"
+            ],
+            "additionalProperties": false
+          },
+          "lengthMm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "pieces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "lengthMm",
+          "pieces"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "signals": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "home",
+              "distant",
+              "combined",
+              "shunting"
+            ]
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "light",
+              "semaphore"
+            ]
+          },
+          "aspects": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Decoder addresses in wiring order; empty while not wired."
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "edge": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "atMm": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Distance from the edge's `from` end, in mm."
+                  },
+                  "direction": {
+                    "type": "string",
+                    "enum": [
+                      "forward",
+                      "backward"
+                    ],
+                    "description": "`forward` governs trains running from the edge's `from` end towards its `to` end."
+                  },
+                  "side": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "right"
+                    ]
+                  }
+                },
+                "required": [
+                  "edge",
+                  "atMm",
+                  "direction",
+                  "side"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "signal",
+          "name",
+          "kind",
+          "form",
+          "aspects",
+          "addresses",
+          "location"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "contact",
+              "switch",
+              "uncouple"
+            ]
+          },
+          "piece": {
+            "type": "string",
+            "minLength": 1
+          },
+          "article": {
+            "type": "string",
+            "minLength": 1
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Decoder addresses in wiring order; empty while not wired."
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "edge": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fromMm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "toMm": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "edge",
+              "fromMm",
+              "toMm"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "piece",
+          "article",
+          "addresses",
+          "location"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "formatVersion",
+    "nodes",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "title": "Open Model Railway Planner - track topology",
+  "description": "A layout as nodes (turnouts, slips, crossings, track ends), edges (the plain track between them) and the signals and contact tracks along those edges. Lengths in mm."
+}

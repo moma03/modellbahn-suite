@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kachel" viewBox="0 0 54 34" width="216" height="136" data-kachel="signal-hp-vr_NW">
+<style>
+.feld{fill:#9d9e99}
+.feld.gtf-blau{fill:#2f4fae}
+.feld.gtf-rot{fill:#df3a2c}
+.feld.gtf-gruen{fill:#5aa843}
+.feld.gtf-dunkelgruen{fill:#33833c}
+.feld.gtf-dunkelgrau{fill:#4d4e4c}
+.feld.gtf-grau{fill:#9b9c97}
+.feld.gtf-gelb{fill:#dcbd36}
+.feld.gtf-braun{fill:#5b2320}
+.feld.gtf-hellgrau{fill:#c4c5c0}
+.feld.gtf-beige{fill:#d6d6c2}
+.bahnsteig{fill:#7c7d77}
+.kette{fill:#f3f2eb}
+.pfeil-marke{fill:#f3f2eb;stroke:#2a2a28;stroke-width:.3;stroke-linejoin:round}
+.kante-licht{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.5}
+.kante-schatten{fill:none;stroke:#000;stroke-opacity:.22;stroke-width:.5}
+.band{fill:none;stroke:#131313;stroke-width:5;stroke-linejoin:round}
+.band-duenn{fill:none;stroke:#131313;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mast{fill:none;stroke:#131313;stroke-width:1.3}
+.voll{fill:#131313}
+.bue-streifen{fill:#5a5b55}
+.m{fill:#3d3e3b;stroke:#242422;stroke-width:.25}
+.ms{fill:none;stroke:#3d3e3b;stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+.m.gelb{fill:#f7d94c;stroke:#f7d94c}
+.m.weiss{fill:#f6f4ea;stroke:#f6f4ea}
+.m.rot{fill:#ec4230;stroke:#ec4230}
+.m.gruen{fill:#45d860;stroke:#45d860}
+.m.blau{fill:#4f8cff;stroke:#4f8cff}
+.m.gelb,.m.weiss,.m.rot,.m.gruen,.m.blau{stroke-opacity:.45;stroke-width:.9}
+.ms.gelb{stroke:#f7d94c}.ms.weiss{stroke:#f6f4ea}.ms.rot{stroke:#ec4230}
+.m.gtm{fill:#a9aaa5;stroke:#2c2c2a;stroke-width:.25;stroke-opacity:1}
+.m.gtm.gelb{fill:#f7d94c}.m.gtm.rot{fill:#ec4230}.m.gtm.weiss{fill:#f6f4ea}
+.blink{animation:blinken 1s steps(1,end) infinite}
+.ms.blink{animation-name:blinken-strich}
+@keyframes blinken{50%{fill:#3d3e3b;stroke:#242422;stroke-opacity:1;stroke-width:.25}}
+@keyframes blinken-strich{50%{stroke:#3d3e3b}}
+.taste{cursor:pointer}
+.wt{fill:#171717;stroke:#62635e;stroke-width:.5}
+.gtaste{fill:#a6a7a2;stroke:#3f403c;stroke-width:.45}
+.punkt-rot{fill:#cc2c21}.punkt-gelb{fill:#e6bc2c}
+.glanz{fill:#fff;opacity:.2;pointer-events:none}
+.taste.zu .ring{stroke:#ec4230;stroke-width:1.1}
+.taste.selbst .ring{stroke:#45d860;stroke-width:1.1}
+.taste.gewaehlt .ring{stroke:#f6f4ea;stroke-width:1;animation:blinken-ring .5s steps(1,end) infinite}
+@keyframes blinken-ring{50%{stroke:#242422}}
+.schild{fill:#f3f2eb;stroke:#6a6b66;stroke-width:.3}
+.schrift,.schrift-gross,.schrift-gt,.schrift-gtm,.zw-ziffer{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schrift{font-size:3.6px;fill:#151515}
+.schrift-gross{font-size:5.2px;fill:#151515}
+.schrift-gt{font-size:2.9px;fill:#151515}
+.schrift-gtm{font-size:2.6px;fill:#151515}
+.zw-gehaeuse{fill:#f4f3ec;stroke:#2a2a28;stroke-width:.35}
+.zw-strich{stroke:#2a2a28;stroke-width:.3}
+.zw-ziffer{font-family:"Courier New",Courier,monospace;font-size:4.6px;fill:#141414}
+.strasse{fill:#7b7c76}
+.zn-feld{fill:#fbfaf5;stroke:#2a2a28;stroke-width:.35}
+.zn-ziffer{font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:6.4px;fill:#d8261b;
+  fill-opacity:.35;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.schraffur{fill:none;stroke:#3a3b38;stroke-width:.45}
+.rahmen-dunkel{fill:#6a6b66;stroke:#1d1d1c;stroke-width:.8}
+.drehknopf{fill:#e9e8e1;stroke:#1d1d1c;stroke-width:.7}
+.gelaender{fill:none;stroke:#131313;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.tunnelwand{fill:none;stroke:#131313;stroke-width:1;stroke-dasharray:2.2 1.4}
+</style>
+<rect class="feld" width="54" height="34"/><polyline class="kante-licht" points="0.25,34 0.25,0.25 54,0.25"/><polyline class="kante-schatten" points="0,33.75 53.75,33.75 53.75,0"/>
+<polyline class="band" points="0,0 54,34"/>
+<polygon class="m" points="18.52,12.72 34.52,22.8 35.48,21.28 19.48,11.2" data-rolle="gm" data-v="0"/>
+<g class="taste" data-rolle="zt">
+<circle class="gtaste ring" cx="8.6" cy="5.41" r="3.2"/>
+<circle class="punkt-rot" cx="8.6" cy="5.41" r="1.15"/>
+<circle class="glanz" cx="7.58" cy="4.26" r="1.34"/>
+</g>
+<rect class="voll" x="19" y="3.08" width="11.44" height="5.04" rx="2.52"/>
+<circle class="m" cx="21.64" cy="5.6" r="1.6" data-rolle="fm" data-farbe="gruen"/>
+<circle class="m" cx="26.28" cy="5.6" r="1.6" data-rolle="hm" data-farbe="rot"/>
+<polyline class="mast" points="30.44,5.6 31.56,5.6"/>
+<polygon class="voll" points="31.4,3 39.88,3 41.8,5.6 39.88,8.2 33.16,8.2 31.4,6.44"/>
+<circle class="m" cx="33.72" cy="4.44" r="0.96" data-rolle="vrf" data-farbe="gruen"/>
+<circle class="m" cx="35.72" cy="6.84" r="0.96" data-rolle="vrf" data-farbe="gruen"/>
+<circle class="m" cx="37.72" cy="4.44" r="0.96" data-rolle="vrg" data-farbe="gelb"/>
+<circle class="m" cx="39.72" cy="6.84" r="0.96" data-rolle="vrg" data-farbe="gelb"/>
+<polyline class="mast" points="41.8,5.6 43.56,5.6"/>
+<polyline class="mast" points="43.56,2.84 43.56,8.36"/>
+<circle class="m" cx="46.76" cy="5.6" r="1.2" data-rolle="sperrm" data-farbe="gelb"/>
+<rect class="m" x="1.98" y="25.06" width="3.36" height="3.36" data-rolle="ffm" data-farbe="gelb"/>
+<rect class="schild" x="7.1" y="24.26" width="13.6" height="4.96" rx="0.4"/>
+<text class="schrift" x="13.9" y="26.74" data-rolle="name">A</text>
+<circle class="voll" cx="25.98" cy="26.74" r="2.16"/>
+<polygon class="m" points="24.62,26.74 26.94,25.38 26.94,28.1" data-rolle="ersm" data-farbe="weiss"/>
+</svg>

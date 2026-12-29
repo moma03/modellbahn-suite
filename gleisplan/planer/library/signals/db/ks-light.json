@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "db/ks-light",
+  "system": "db",
+  "name": {
+    "en": "Ks combined signal",
+    "de": "Ks-Signal (Kombinationssignal)"
+  },
+  "scale": "H0",
+  "kind": "combined",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "hp0",
+      "name": { "en": "Hp 0 — stop", "de": "Hp 0 — Halt" },
+      "colours": ["red"]
+    },
+    {
+      "id": "ks1",
+      "name": { "en": "Ks 1 — proceed", "de": "Ks 1 — Fahrt" },
+      "colours": ["green"]
+    },
+    {
+      "id": "ks2",
+      "name": { "en": "Ks 2 — expect stop", "de": "Ks 2 — Halt erwarten" },
+      "colours": ["yellow"]
+    }
+  ],
+  "heightMm": 69,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/ks-light.svg",
+    "schematic": "icons/ks-light.panel.svg"
+  },
+  "vendor": null,
+  "article": null,
+  "source": "Aspects: DB Richtlinie 301 (Signalbuch), Ks-System — one head carries Hp 0 red, Ks 1 green and Ks 2 yellow, which is why it replaces a home and a distant signal together. Height and offset are prototype dimensions divided by 87: about 6.0 m tall, about 3.0 m from track centre. Base width is model practice, not a catalogue figure.",
+  "verified": false
+}

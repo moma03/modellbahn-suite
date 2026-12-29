@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 64" width="40" height="64">
+  <title>Lattice mast</title>
+  <!-- Seen from the side of the track: the mast stands, the bracket reaches out
+       over the rails and the contact wire hangs from it. -->
+  <g stroke="#4b5563" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M8 60 V8"/>
+    <path d="M14 60 V12"/>
+    <path d="M8 52 L14 46 M8 40 L14 34 M8 28 L14 22 M8 16 L14 12"/>
+    <path d="M14 52 L8 46 M14 40 L8 34 M14 28 L8 22"/>
+  </g>
+  <path d="M8 10 H34" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 10 V16" stroke="#4b5563" stroke-width="1.5"/>
+  <path d="M14 20 H38" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="4" y="59" width="14" height="4" rx="1" fill="#4b5563"/>
+</svg>

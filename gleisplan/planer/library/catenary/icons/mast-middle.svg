@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="48" height="64">
+  <title>Centre mast</title>
+  <!-- One mast between two tracks, reaching out over both. -->
+  <rect x="21" y="8" width="6" height="52" fill="#4b5563"/>
+  <path d="M24 10 H44 M24 10 H4" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 10 V16 M12 10 V16" stroke="#4b5563" stroke-width="1.5"/>
+  <path d="M0 20 H18 M30 20 H48" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="17" y="59" width="14" height="4" rx="1" fill="#4b5563"/>
+</svg>

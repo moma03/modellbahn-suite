@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76491",
+  "system": "db",
+  "name": {
+    "en": "Colour-light home signal (block signal)",
+    "de": "Lichthauptsignal (Blocksignal)"
+  },
+  "scale": "H0",
+  "kind": "home",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "hp0",
+      "name": {
+        "en": "Hp 0 — stop",
+        "de": "Hp 0 — Halt"
+      },
+      "colours": ["red"]
+    },
+    {
+      "id": "hp1",
+      "name": {
+        "en": "Hp 1 — proceed",
+        "de": "Hp 1 — Fahrt"
+      },
+      "colours": ["green"]
+    }
+  ],
+  "heightMm": 69,
+  "offsetMm": 34,
+  "baseWidthMm": 20,
+  "icon": {
+    "signal": "icons/hp-block.svg",
+    "schematic": "icons/hp-block.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76491",
+  "source": "Märklin 76491, Lichthauptsignal (Blocksignal). Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Height and offset are prototype dimensions divided by 87 rather than catalogue figures, and the base width is model practice - all three still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

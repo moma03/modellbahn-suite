@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS2 Helper Suite</title>
+<style>
+:root{color-scheme:light dark;--grund:#f3f4f2;--flaeche:#fff;--text:#1c2220;--leise:#5b6663;--linie:#d5dad7;--akzent:#a3161c;--auf:#fff;--gut:#1d6b3f;--warn:#7a4c00;--warnf:#fdf1d8;--schlecht:#a3161c}
+@media(prefers-color-scheme:dark){:root:not([data-thema=hell]){--grund:#151918;--flaeche:#1e2422;--text:#e8edea;--leise:#9fabA6;--linie:#36403c;--akzent:#ef6a6a;--auf:#1a0c0c;--gut:#79cf9d;--warn:#f0c674;--warnf:#33290f;--schlecht:#ff8f8f}}
+/* vom Hub vorgegebenes Thema und eingebettet ohne großen Titel */
+:root[data-thema=hell]{color-scheme:light}:root[data-thema=dunkel]{color-scheme:dark;--grund:#151918;--flaeche:#1e2422;--text:#e8edea;--leise:#9fabA6;--linie:#36403c;--akzent:#ef6a6a;--auf:#1a0c0c;--gut:#79cf9d;--warn:#f0c674;--warnf:#33290f;--schlecht:#ff8f8f}
+.allein{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.allein h1{flex:1}.allein a{color:var(--text);display:inline-flex;align-items:center;min-height:44px}
+button.stopp{background:#a3161c;border-color:#a3161c;color:#fff;font-weight:700;min-width:104px}#stopp-text:empty{display:none}
+.eingebettet .allein,.eingebettet #stopp-text{display:none}.eingebettet header{padding-top:0}.eingebettet nav{margin-top:0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:900px;margin:auto;padding:0 16px}header{padding-top:20px}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:16px 0 4px}p{margin:0 0 12px;max-width:68ch}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--linie);margin:12px 0 20px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--leise);padding:10px 12px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--akzent);font-weight:600}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--linie);background:var(--flaeche);color:var(--text);cursor:pointer}
+button.haupt{background:var(--akzent);border-color:var(--akzent);color:var(--auf);font-weight:600}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+section>div,.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;padding:16px;margin-bottom:16px}
+label{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:2px 0;flex:none}
+input[type=text],select{font:inherit;min-height:44px;padding:8px;border:1px solid var(--linie);border-radius:8px;background:var(--grund);color:var(--text);max-width:100%}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap}.leise{color:var(--leise)}.gut{color:var(--gut)}.schlecht{color:var(--schlecht)}
+.warnung{background:var(--warnf);color:var(--warn);border-radius:8px;padding:10px 14px;margin:0 0 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:var(--grund);border-radius:8px;padding:12px;font-size:.85rem;margin:8px 0 0}
+.zeile{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linie);flex-wrap:wrap}
+details{border-top:1px solid var(--linie);padding:4px 0}summary{cursor:pointer;padding:10px 0;font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--linie)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0}dt{color:var(--leise)}dd{margin:0;overflow-wrap:anywhere}
+</style>
+<script>if(window.parent!==window)document.documentElement.classList.add('eingebettet')</script></head><body>
+<header><div class="allein"><h1>MS2 Helper Suite</h1><a href="/hub/">Einstellungen</a><button class="stopp" id="stopp">STOPP</button></div>
+<p class="warnung" id="stopp-text" role="alert"></p>
+<nav role="tablist"><button data-teil="sichern">Sichern</button><button data-teil="archiv">Sicherungen</button><button data-teil="firmware">Firmware</button><button data-teil="grenzen">Was geht, was nicht</button></nav></header>
+<main>
+<p class="warnung" id="sim" hidden>Simulation: Es ist keine echte MS2 beteiligt.</p>
+<div class="karte" id="auftrag" hidden aria-live="polite"><h2 id="a-titel"></h2><p id="a-text"></p><pre id="a-log"></pre></div>
+
+<section id="sichern"><div><h2>Loks der MS2 sichern</h2>
+<p>Liest die Lokliste und alle Einstellungen aus der MS2 und legt sie als neue Sicherung ab. An der MS2 wird nichts geändert.</p>
+<ul><li>Nur eine MS2 anstecken, keine Central Station.</li><li>Solange gelesen wird, ruhen Fahren und Stellen: Die Suite belegt den Bus allein.</li><li>Keine Züge fahren und an der MS2 nichts verstellen.</li></ul>
+<label><input type="checkbox" id="gleis"> <span>Die Anlage ist eingeschaltet, die MS2 steht nicht auf Stop.</span></label>
+<div class="knoepfe"><button class="haupt" id="voll" data-start>Alles sichern</button><button id="liste" data-start>Nur Lokliste lesen</button></div>
+<p class="leise" style="margin:12px 0 0">Beim ersten Mal zuerst nur die Lokliste lesen und die Namen mit der Anzeige der MS2 vergleichen.</p></div></section>
+
+<section id="archiv" hidden><div><h2>Sicherungen</h2><div id="a-liste"></div></div>
+<div id="vergleich" hidden><h2>Vergleichen</h2><div class="knoepfe"><select id="v-alt" aria-label="Ältere Sicherung"></select><select id="v-neu" aria-label="Neuere Sicherung"></select><button id="v-los">Vergleichen</button></div><div id="v-raus"></div></div>
+<div id="ansicht" hidden></div></section>
+
+<section id="firmware" hidden><div><h2>Firmware aktualisieren</h2>
+<p id="f-aus" class="warnung" hidden>Aktualisieren ist ausgeschaltet. Dafür im Hub die Option <code>update_erlauben</code> setzen.</p>
+<p>Zuerst die Loks sichern. Dann die MS2 abziehen, den Drehgeber gedrückt halten und sie dabei in die Gleisbox stecken. Das Display bleibt dunkel. Alle anderen MS2 abziehen.</p>
+<div id="f-liste"></div><button class="haupt" id="probe" data-start>Probe (schreibt nichts)</button></div>
+<div id="f-schreiben" hidden><h2>Firmware schreiben</h2><p id="f-text"></p>
+<p class="warnung">Dauert etwa 7 Minuten. In dieser Zeit weder Strom noch Kabel trennen.</p>
+<label id="f-ohne-l"><input type="checkbox" id="f-ohne"> <span>Ich habe keine Sicherung dieser MS2 und mache trotzdem weiter.</span></label>
+<div class="knoepfe"><input type="text" id="f-uid" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Seriennummer zur Bestätigung"><button class="haupt" id="schreiben" data-start>Jetzt schreiben</button></div></div></section>
+
+<section id="grenzen" hidden><div><h2>Was geht, was nicht</h2><table><tbody>
+<tr><th>Loks sichern</th><td>Gebaut und in der Simulation geprüft. Der Test an einer echten MS2 steht aus.</td></tr>
+<tr><th>Firmware aktualisieren</th><td>Das Verfahren hat am 15.10.2026 eine echte MS2 60657 (Typ 0x0033) neu bespielt. Für Typ 0x0034 ist es nicht erprobt.</td></tr>
+<tr><th>Loks ausblenden</th><td>Noch nicht möglich. Die MS2 hat dafür keine Funktion. Geplant: Die Suite gibt sich als Zentrale aus und bietet nur ausgewählte Loks an. Erst nach Tests, denn dabei könnte die eigene Liste der MS2 verloren gehen.</td></tr>
+<tr><th>Lok zurückspielen</th><td>Unbekannt. Kein Weg über den CAN-Bus ist belegt. Sicher geht es nur mit einer Lokkarte.</td></tr>
+<tr><th>Mehr als 40 Loks</th><td>Nicht möglich. Das ist die feste Grenze der MS2.</td></tr>
+<tr><th>CVs sichern</th><td>Nicht enthalten. Sie stehen im Decoder der Lok, nicht in der MS2.</td></tr>
+<tr><th>mfx-Loks löschen</th><td>Nicht zum Ausblenden löschen. Die Zuordnung von Adresse und Decoder kann verloren gehen.</td></tr>
+</tbody></table></div></section>
+</main>
+<script>
+'use strict';
+const $=i=>document.getElementById(i);
+const el=(t,text,k)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(k)e.className=k;return e};
+const zeit=t=>new Date(t.replace(/([+-]\d\d)(\d\d)$/,'$1:$2')).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'medium'});
+async function holen(p){const r=await fetch(p);const d=await r.json();if(!r.ok)throw Error(d.fehler);return d}
+let stand=null,letzte='',lief=false,offen=null;
+const TITEL={sichern:'Alles sichern',liste:'Lokliste lesen',probe:'Probe',schreiben:'Firmware schreiben'};
+
+function meldung(titel,text,log,art){$('auftrag').hidden=false;$('a-titel').textContent=titel;$('a-text').textContent=text;$('a-text').className=art||'';
+  $('a-log').hidden=!log.length;const p=$('a-log'),unten=p.scrollTop+p.clientHeight>=p.scrollHeight-8;p.textContent=log.join('\n');if(unten)p.scrollTop=p.scrollHeight}
+async function senden(p,d){
+  try{const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    if(!r.ok){meldung('Nicht gestartet',(await r.json()).fehler,[],'schlecht');$('auftrag').scrollIntoView({block:'nearest'});return}
+    await takt();$('auftrag').scrollIntoView({block:'nearest'})}
+  catch(e){meldung('Keine Verbindung','Die Suite antwortet nicht.',[],'schlecht')}}
+
+function auftrag(a){if(!a)return;
+  let t='Läuft …',k='';
+  if(!a.laeuft){k=a.ok?'gut':'schlecht';t=a.fehler;
+    if(a.ok)t={sichern:'Fertig. Die Sicherung ist geprüft und abgelegt.',liste:'Fertig. Die Lokliste ist abgelegt.',
+      probe:'Die Probe hat geklappt, es wurde nichts geschrieben.',schreiben:'Fertig. Jetzt den Stecker der MS2 ziehen und wieder einstecken.'}[a.art]}
+  meldung(TITEL[a.art],t,a.log,k)}
+
+function liste(s){const z=$('a-liste');z.replaceChildren();
+  if(!s.length)z.append(el('p','Noch keine Sicherung vorhanden.','leise'));
+  for(const x of s){const r=el('div',null,'zeile'),l=el('div');l.append(el('strong',zeit(x.zeit)),el('br'),
+      el('span',`MS2 ${x.uid} · Software ${x.software} · ${x.anzahl} Loks · `,'leise'),
+      !x.unversehrt?el('span','beschädigt','schlecht'):x.geprueft?el('span','geprüft','gut'):el('span','nur Lokliste','leise'));
+    const k=el('div',null,'knoepfe'),b=el('button','Ansehen'),d=el('button','Herunterladen');
+    b.onclick=()=>ansehen(x.kennung);d.onclick=()=>{location.href=`api/sicherungen/${x.kennung}.zip`};k.append(b,d);r.append(l,k);z.append(r)}
+  const v=s.filter(x=>x.vollstaendig);$('vergleich').hidden=v.length<2;
+  for(const [i,id] of [[1,'v-alt'],[0,'v-neu']]){const alt=$(id).value;$(id).replaceChildren(...v.map(x=>{const o=el('option',`${zeit(x.zeit)} · ${x.uid}`);o.value=x.kennung;return o}));
+    $(id).value=v.some(x=>x.kennung===alt)?alt:(v[i]||{}).kennung}}
+
+async function ansehen(k){const z=$('ansicht');z.hidden=false;z.replaceChildren();
+  try{const s=await holen('api/sicherungen/'+k);z.append(el('h2','Sicherung vom '+zeit(s.zeit)));
+    if(!s.unversehrt)z.append(el('p','Mindestens eine Datei passt nicht mehr zu ihrer Prüfsumme.','warnung'));
+    if(!s.loks.length){const l=el('ol');s.namen.forEach(n=>l.append(el('li',n)));z.append(l)}
+    for(const l of s.loks){const d=el('details');d.append(el('summary',l.name));const dl=el('dl'),f=l.felder;
+      for(const [t,n] of [['Adresse','adresse'],['Protokoll','typ'],['mfx-Kennung','mfxuid'],['Anfahren','av'],['Bremsen','bv'],['Lautstärke','volume'],['Höchstgeschwindigkeit','vmax'],['Mindestgeschwindigkeit','vmin']])
+        if(f[n]!=null)dl.append(el('dt',t),el('dd',f[n]));
+      dl.append(el('dt','Funktionen'),el('dd',l.funktionen.map(x=>'F'+x.nr).join(', ')||'keine'));
+      const o=el('details');o.append(el('summary','Original der MS2'),el('pre',l.original));d.append(dl,o);z.append(d)}}
+  catch(e){z.append(el('p',e.message,'schlecht'))}z.scrollIntoView({block:'start'})}
+
+$('v-los').onclick=async()=>{const z=$('v-raus');z.replaceChildren();
+  try{const v=await holen('api/vergleich?'+new URLSearchParams({alt:$('v-alt').value,neu:$('v-neu').value}));
+    if(!v.weg.length&&!v.dazu.length&&!v.geaendert.length)z.append(el('h3','Kein Unterschied'));
+    if(v.dazu.length)z.append(el('h3','Neu'),el('p',v.dazu.join(', ')));
+    if(v.weg.length)z.append(el('h3','Nicht mehr vorhanden'),el('p',v.weg.join(', ')));
+    for(const g of v.geaendert){z.append(el('h3',g.name));for(const f of g.felder)z.append(el('div',`${f.feld}: ${f.vorher??'–'} → ${f.nachher??'–'}`))}}
+  catch(e){z.append(el('p',e.message,'schlecht'))}};
+
+async function firmware(){const z=$('f-liste');let f=[];try{f=await holen('api/firmware')}catch(e){}z.replaceChildren();
+  if(!f.length)z.append(el('p','Keine Firmware gefunden. 051-ms2.bin oder 052-ms2.bin aus dem CS3-Update in den Firmware-Ordner legen.','leise'));
+  f.forEach((x,i)=>{const l=el('label'),r=el('input');r.type='radio';r.name='fw';r.value=x.datei;r.checked=!i;
+    l.append(r,el('span',`${x.datei} · Version ${x.version} · für Typ ${x.typ}${x.erprobt?'':' · nicht erprobt'}`));z.append(l)});knoepfe()}
+function knoepfe(){const l=stand?.auftrag?.laeuft;document.querySelectorAll('[data-start]').forEach(b=>b.disabled=!!l);
+  $('voll').disabled=$('liste').disabled=l||!$('gleis').checked;$('probe').disabled=l||!stand?.update_erlaubt||!document.querySelector('[name=fw]');
+  $('schreiben').disabled=l||!stand?.probe||$('f-uid').value.trim().toUpperCase()!==stand.probe.uid||(!stand.probe.gesichert&&!$('f-ohne').checked)}
+
+async function laden(){try{stand=await holen('api/stand')}catch(e){if(lief)meldung('Keine Verbindung','Die Suite antwortet nicht.',[],'schlecht');return}
+  $('sim').hidden=!stand.simulation;$('f-aus').hidden=stand.update_erlaubt;
+  const j=JSON.stringify(stand.auftrag);if(j!==letzte){letzte=j;auftrag(stand.auftrag)}
+  const s=JSON.stringify(stand.sicherungen);if(s!==offen){offen=s;liste(stand.sicherungen)}
+  const p=stand.probe;$('f-schreiben').hidden=!p;
+  if(p){$('f-text').textContent=`${p.datei} (Version ${p.version}) auf MS2 ${p.uid} schreiben. Zur Bestätigung die Seriennummer ${p.uid} eingeben.`+(p.erprobt?'':' Diese Variante ist nicht erprobt.');$('f-ohne-l').hidden=p.gesichert}
+  lief=!!stand.auftrag?.laeuft;knoepfe()}
+
+$('gleis').onchange=$('f-ohne').onchange=$('f-uid').oninput=knoepfe;
+$('voll').onclick=()=>senden('api/sichern',{gleis_an:$('gleis').checked});
+$('liste').onclick=()=>senden('api/sichern',{gleis_an:$('gleis').checked,nur_liste:true});
+$('probe').onclick=()=>senden('api/update/probe',{datei:document.querySelector('[name=fw]:checked').value});
+$('schreiben').onclick=()=>{const d={uid:$('f-uid').value.trim().toUpperCase(),ohne_sicherung:$('f-ohne').checked};$('f-uid').value='';$('f-ohne').checked=false;senden('api/update/schreiben',d)};
+function zeigen(t){for(const b of document.querySelectorAll('nav button')){const an=b.dataset.teil===t;b.setAttribute('role','tab');b.setAttribute('aria-selected',an);$(b.dataset.teil).hidden=!an}}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.teil){zeigen(e.target.dataset.teil);history.replaceState(null,'','#'+e.target.dataset.teil)}};
+zeigen(['archiv','firmware','grenzen'].find(t=>'#'+t===location.hash)||'sichern');
+// Eingebettet im Hub: dessen Thema übernehmen (nur von derselben Herkunft) und melden, dass die Seite da ist
+if(window.parent!==window){
+  addEventListener('message',e=>{const d=e.data;if(d?.suite!==1||d.typ!=='thema'||!['hell','dunkel','auto'].includes(d.thema))return;
+    if(e.origin!==location.origin)return;
+    if(d.thema==='auto')delete document.documentElement.dataset.thema;else document.documentElement.dataset.thema=d.thema});
+  addEventListener('load',()=>parent.postMessage({suite:1,typ:'bereit',modul:'ms2'},'*'),{once:true})}
+// STOPP nur, wenn die Seite allein läuft – im Hub hat ihn dessen Leiste. Erfolg nur, wenn das Gleis ihn bestätigt hat.
+$('stopp').onpointerdown=async()=>{const s=$('stopp-text');s.textContent='STOPP gesendet …';
+  try{const r=await fetch('../api/gleisspannung',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"ein":false}'});if(!r.ok)throw 0;s.textContent='Gleisspannung ist aus.'}
+  catch{s.textContent='STOPP nicht bestätigt – Netzteil ziehen!'}};
+$('stopp').onclick=e=>{if(!e.detail)$('stopp').onpointerdown()};   // Tastatur
+let uhr;async function takt(){clearTimeout(uhr);await laden();clearTimeout(uhr);uhr=setTimeout(takt,lief?500:3000)}takt();firmware();
+</script></body></html>

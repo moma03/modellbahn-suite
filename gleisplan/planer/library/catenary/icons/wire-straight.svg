@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" width="64" height="24">
+  <title>Contact wire, straight</title>
+  <!-- The wire and its droppers, as a length of it comes in the packet. -->
+  <path d="M2 6 H62" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+  <path d="M2 18 H62" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M12 6 V18 M24 6 V18 M36 6 V18 M48 6 V18" stroke="#9ca3af" stroke-width="1"/>
+</svg>

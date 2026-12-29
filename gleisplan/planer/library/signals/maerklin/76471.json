@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schema/signal.schema.json",
+  "id": "maerklin/76471",
+  "system": "db",
+  "name": {
+    "en": "Colour-light shunting signal (dwarf)",
+    "de": "Licht-Gleissperrsignal"
+  },
+  "scale": "H0",
+  "kind": "shunting",
+  "form": "light",
+  "aspects": [
+    {
+      "id": "sh0",
+      "name": {
+        "en": "Sh 0 — shunting forbidden",
+        "de": "Sh 0 (Ra 11) — Fahrverbot"
+      },
+      "colours": ["white", "white"]
+    },
+    {
+      "id": "sh1",
+      "name": {
+        "en": "Sh 1 — shunting permitted",
+        "de": "Sh 1 (Ra 12) — Fahrverbot aufgehoben"
+      },
+      "colours": ["white", "white"]
+    }
+  ],
+  "heightMm": 16,
+  "offsetMm": 25,
+  "baseWidthMm": 14,
+  "icon": {
+    "signal": "icons/sh-light.svg",
+    "schematic": "icons/sh-light.panel.svg"
+  },
+  "vendor": "Märklin",
+  "article": "76471",
+  "source": "Märklin 76471, Licht-Gleissperrsignal. Article number and product name are Märklin's own catalogue listing. Aspects follow DB Richtlinie 301 (Signalbuch) for the prototype the model represents. Height and offset are prototype dimensions divided by 87 rather than catalogue figures, and the base width is model practice - all three still need checking against the catalogue, which is why this entry is unverified.",
+  "verified": false
+}

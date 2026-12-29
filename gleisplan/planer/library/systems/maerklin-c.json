@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/track-system.schema.json",
+  "id": "maerklin-c",
+  "name": {
+    "en": "Märklin C-track (H0)",
+    "de": "Märklin C-Gleis (H0)"
+  },
+  "vendor": "Märklin",
+  "scale": "H0",
+  "gaugeMm": 16.5,
+  "currentSystem": "ac-3-rail",
+  "roadbedWidth": 40,
+  "parallelSpacings": [64.3, 77.5],
+  "radii": {
+    "R1": 360,
+    "R2": 437.5,
+    "R3": 515,
+    "R4": 579.3,
+    "R5": 643.6
+  },
+  "source": "Märklin article pages 24130 (R1), 24230 (R2), 24330 (R3), 24430 (R4), 24530 (R5). Spacings follow from the radii: R2-R1 = R3-R2 = 77.5 mm, R4-R3 = R5-R4 = 64.3 mm, matching Märklin's stated concentric-circle spacings."
+}

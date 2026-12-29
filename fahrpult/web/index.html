@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de" data-modul="fahrpult">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fahrpult</title>
+<link rel="stylesheet" href="/gemeinsam/suite.css">
+<link rel="stylesheet" href="fahrpult.css">
+<script src="/gemeinsam/suite.js" defer></script>
+<script src="/gemeinsam/einlesen.js" defer></script>
+<script src="fahrpult.js" defer></script>
+<body>
+<header class="kopf">
+  <b class="kopf-marke">Fahrpult</b>
+  <span class="lampe" id="gleis">Gleis ?</span>
+  <div class="kopf-rechts">
+    <button type="button" id="gleis-ein" hidden>Gleis ein</button>
+    <button type="button" id="stopp">STOPP</button>
+    <button type="button" class="nur-icon" id="einstellungen" aria-label="Einstellungen"></button>
+    <a class="knopf nur-icon" id="zum-hub" href="/hub/" aria-label="Einstellungen des Hubs"></a>
+  </div>
+</header>
+<div id="streifen" role="status" hidden></div>
+<main id="pulte"></main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/116",
+  "vendor": "Sommerfeldt",
+  "article": "116",
+  "name": {
+    "en": "Centre mast, H-profile, 68 mm track spacing",
+    "de": "Mittelmast, H-Profil, 68 mm Gleisabstand"
+  },
+  "scale": "H0",
+  "kind": "middle-mast",
+  "heightMm": null,
+  "offsetMm": 34,
+  "baseWidthMm": null,
+  "spanMm": 68,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-middle.svg",
+  "topIcon": "icons/top/mast-middle.svg",
+  "source": "https://www.sommerfeldt.de/en/H-profile-middle-mast---68-mm-track-distance.html — H-profile middle mast for 68 mm track spacing. The mast stands midway between the two tracks, so its offset is half that spacing.",
+  "verified": true
+}

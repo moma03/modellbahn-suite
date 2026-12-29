@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" width="64" height="24">
+  <title>Contact wire, curved</title>
+  <path d="M2 4 Q32 14 62 4" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+  <path d="M2 16 Q32 26 62 16" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M14 8 V20 M32 13 V25 M50 8 V20" stroke="#9ca3af" stroke-width="1"/>
+</svg>

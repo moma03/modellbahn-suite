@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/track-piece.schema.json",
+  "id": "maerklin-c/24107",
+  "system": "maerklin-c",
+  "article": "24107",
+  "name": {
+    "en": "Curved track, R1 = 360 mm, 7.5°",
+    "de": "Gebogenes C-Gleis, Radius R1 = 360 mm, 7,5°"
+  },
+  "kind": "curve",
+  "origin": "a",
+  "paths": [
+    {
+      "from": "a",
+      "to": "b",
+      "segments": [
+        {
+          "arc": {
+            "radius": 360,
+            "sweep": 7.5
+          }
+        }
+      ]
+    }
+  ],
+  "roadbedWidth": 40,
+  "source": "https://www.maerklin.de/de/produkte/details/article/24107 | Märklin H0 catalogue, C-Gleis geometry pages: R1=360, R2=437.5, R3=515, R4=579.3, R5=643.6 mm; roadbed width 40 mm; 30° curves, 12 to a circle; 24.3° and 5.7° are divisions of the R2 circle.",
+  "verified": true,
+  "tags": ["curve", "r1"]
+}

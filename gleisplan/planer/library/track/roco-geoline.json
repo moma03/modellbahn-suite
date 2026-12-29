@@ -1,0 +1,533 @@
+{
+  "$schema": "../../schema/track-system-bundle.schema.json",
+  "system": {
+    "id": "roco-geoline",
+    "name": {
+      "en": "Roco geoLine (H0)",
+      "de": "Roco geoLine (H0)"
+    },
+    "vendor": "Roco",
+    "scale": "H0",
+    "gaugeMm": 16.5,
+    "currentSystem": "dc-2-rail",
+    "roadbedWidth": 51,
+    "parallelSpacings": [76.5],
+    "radii": {
+      "R2": 358,
+      "R3": 419.6,
+      "R4": 481.2
+    },
+    "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified."
+  },
+  "pieces": [
+    {
+      "id": "roco-geoline/61110",
+      "system": "roco-geoline",
+      "article": "61110",
+      "name": {
+        "en": "Straight track G200, 200 mm",
+        "de": "Gerades Gleis G200, 200 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 200
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "assertPorts": {
+        "b": {
+          "x": 200,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "roco-geoline/61111",
+      "system": "roco-geoline",
+      "article": "61111",
+      "name": {
+        "en": "Straight track G185, 185 mm",
+        "de": "Gerades Gleis G185, 185 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 185
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "assertPorts": {
+        "b": {
+          "x": 185,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "roco-geoline/61112",
+      "system": "roco-geoline",
+      "article": "61112",
+      "name": {
+        "en": "Straight track G76.5, 76.5 mm",
+        "de": "Gerades Gleis G76,5, 76,5 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 76.5
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "assertPorts": {
+        "b": {
+          "x": 76.5,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "roco-geoline/61113",
+      "system": "roco-geoline",
+      "article": "61113",
+      "name": {
+        "en": "Straight track G100, 100 mm",
+        "de": "Gerades Gleis G100, 100 mm"
+      },
+      "kind": "straight",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "line": 100
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "assertPorts": {
+        "b": {
+          "x": 100,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["straight"]
+    },
+    {
+      "id": "roco-geoline/61122",
+      "system": "roco-geoline",
+      "article": "61122",
+      "name": {
+        "en": "Curved track R2 = 358 mm, 30°",
+        "de": "Gebogenes Gleis R2 = 358 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 358,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r2"]
+    },
+    {
+      "id": "roco-geoline/61123",
+      "system": "roco-geoline",
+      "article": "61123",
+      "name": {
+        "en": "Curved track R3 = 419.6 mm, 30°",
+        "de": "Gebogenes Gleis R3 = 419,6 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 419.6,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r3"]
+    },
+    {
+      "id": "roco-geoline/61124",
+      "system": "roco-geoline",
+      "article": "61124",
+      "name": {
+        "en": "Curved track R4 = 481.2 mm, 30°",
+        "de": "Gebogenes Gleis R4 = 481,2 mm, 30°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 481.2,
+                "sweep": 30
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r4"]
+    },
+    {
+      "id": "roco-geoline/61129",
+      "system": "roco-geoline",
+      "article": "61129",
+      "name": {
+        "en": "Curved track R2 = 358 mm, 7.5°",
+        "de": "Gebogenes Gleis R2 = 358 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 358,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r2"]
+    },
+    {
+      "id": "roco-geoline/61130",
+      "system": "roco-geoline",
+      "article": "61130",
+      "name": {
+        "en": "Curved track R3 = 419.6 mm, 7.5°",
+        "de": "Gebogenes Gleis R3 = 419,6 mm, 7,5°"
+      },
+      "kind": "curve",
+      "origin": "a",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "segments": [
+            {
+              "arc": {
+                "radius": 419.6,
+                "sweep": 7.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 51,
+      "source": "Roco geoLine article list on roco.cc, whose names carry the geometry: G200 = 200 mm, G185 = 185 mm, G100 = 100 mm, G76.5 = 76.5 mm; curves R2, R3 and R4 at 30° and 7.5°. Roco's own geoLine documentation gives those radii as R2 = 358 mm, R3 = 419.6 mm and R4 = 481.2 mm, twelve 30° curves to a circle, on a 76.5 mm parallel spacing. The 51 mm bed width is an estimate pending a catalogue figure - it decides drawing and the overlap check only - which is why this system is unverified.",
+      "verified": false,
+      "tags": ["curve", "r3"]
+    },
+    {
+      "id": "roco-geoline/61140",
+      "system": "roco-geoline",
+      "article": "61140",
+      "name": {
+        "en": "Turnout left, 200 mm, R = 502.7 mm, 22.5°",
+        "de": "Weiche links, Länge 200 mm, Abzweigradius 502,7 mm, 22,5°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 200
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": -22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 61,
+      "mirror": "roco-geoline/61141",
+      "assertPorts": {
+        "b": {
+          "x": 200,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco's geoLine article pages on roco.cc, whose names and descriptions carry the geometry. \"61140 Weiche links\": length 200 mm - the standard length G200 - with a 22,5° branch on a radius of 502,7 mm. The check is Roco's own spacing: a turnout and a counter-curve give 2 x 502,7 x (1 - cos 22,5°) = 76,5 mm, exactly the geoLine parallel spacing and the length of the G76.5 straight that goes with it. Roco publish no width for the geoLine roadbed; the figure here is taken as just inside the system's own 76,5 mm parallel spacing and decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "left"]
+    },
+    {
+      "id": "roco-geoline/61141",
+      "system": "roco-geoline",
+      "article": "61141",
+      "name": {
+        "en": "Turnout right, 200 mm, R = 502.7 mm, 22.5°",
+        "de": "Weiche rechts, Länge 200 mm, Abzweigradius 502,7 mm, 22,5°"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 200
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": 22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 61,
+      "mirror": "roco-geoline/61140",
+      "assertPorts": {
+        "b": {
+          "x": 200,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco's geoLine article pages on roco.cc, whose names and descriptions carry the geometry. \"61141 Weiche rechts\", the right hand of 61140: length 200 mm, branch 22,5° on 502,7 mm. Roco publish no width for the geoLine roadbed; the figure here is taken as just inside the system's own 76,5 mm parallel spacing and decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "right"]
+    },
+    {
+      "id": "roco-geoline/61160",
+      "system": "roco-geoline",
+      "article": "61160",
+      "name": {
+        "en": "Three-way turnout, 200 mm, 2 x 22.5°, R = 502.7 mm",
+        "de": "Dreiwegweiche, Länge 200 mm, Abzweigungen je 22,5°, Radius 502,7 mm"
+      },
+      "kind": "turnout",
+      "origin": "a",
+      "states": ["left", "straight", "right"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 200
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "left",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": -22.5
+              }
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "d",
+          "state": "right",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": 22.5
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 61,
+      "assertPorts": {
+        "b": {
+          "x": 200,
+          "y": 0,
+          "angle": 0
+        }
+      },
+      "source": "Roco's geoLine article pages on roco.cc, whose names and descriptions carry the geometry. \"61160 Dreiwegweiche\": the standard length of 200 mm with a branch each way, both 22,5° on 502,7 mm - the two roads of a 61140 and a 61141 sharing one straight. Roco publish no width for the geoLine roadbed; the figure here is taken as just inside the system's own 76,5 mm parallel spacing and decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["turnout", "three-way"]
+    },
+    {
+      "id": "roco-geoline/61164",
+      "system": "roco-geoline",
+      "article": "61164",
+      "name": {
+        "en": "Double slip, 200 mm, 22.5°, R = 502.7 mm",
+        "de": "Doppelkreuzungsweiche, Länge 200 mm, Kreuzungswinkel 22,5°, Radius 502,7 mm"
+      },
+      "kind": "slip",
+      "origin": "a",
+      "states": ["straight", "diverging"],
+      "defaultState": "straight",
+      "paths": [
+        {
+          "from": "a",
+          "to": "b",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 200
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "c",
+          "state": "straight",
+          "segments": [
+            {
+              "line": 200
+            }
+          ],
+          "at": {
+            "x": 7.613,
+            "y": 38.2708,
+            "angle": 157.4985
+          }
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": -22.5015
+              }
+            }
+          ]
+        },
+        {
+          "from": "d",
+          "to": "b",
+          "state": "diverging",
+          "segments": [
+            {
+              "arc": {
+                "radius": 502.7,
+                "sweep": 22.5015
+              }
+            }
+          ]
+        }
+      ],
+      "roadbedWidth": 61,
+      "source": "Roco's geoLine article pages on roco.cc, whose names and descriptions carry the geometry. \"61164 Doppelkreuzungsweiche\": length 200 mm, crossing angle 22,5°, branch radius 502,7 mm. The angle here is 22.5015° rather than the printed 22,5°, because a slip arc of radius R joins two roads of length L only when tan(angle/2) = L/(2R): holding both published figures leaves the angle no freedom, and it lands a few thousandths of a degree from the printed one. Roco publish no width for the geoLine roadbed; the figure here is taken as just inside the system's own 76,5 mm parallel spacing and decides drawing and the overlap check only.",
+      "verified": false,
+      "tags": ["slip", "double-slip"]
+    }
+  ]
+}

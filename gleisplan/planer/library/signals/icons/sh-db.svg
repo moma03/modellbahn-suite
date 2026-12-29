@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 64" width="26" height="64">
+  <title>Colour-light dwarf shunting signal, DB standard design (Gleissperrsignal): Hp 0, Sh 1</title>
+  <!-- Märklin 76472: the low DB standard housing sitting straight on the
+       ground, no stand: a wider, flatter box with a rounded top, the two reds
+       side by side and the two Sh 1 whites on a rising diagonal. -->
+  <rect x="8" y="59" width="10" height="4" rx="1" fill="#3f6212"/>
+  <path d="M4.5 59V46.5Q4.5 41 10 41H16Q21.5 41 21.5 46.5V59Z" fill="#18181b"/>
+  <g stroke="#3f3f46" stroke-width="0.6">
+    <circle cx="9.3" cy="46" r="2" fill="#dc2626"/>
+    <circle cx="16.7" cy="46" r="2" fill="#dc2626"/>
+    <circle cx="16.7" cy="51.4" r="1.6" fill="#f5f5f4"/>
+    <circle cx="9.3" cy="55.4" r="1.6" fill="#f5f5f4"/>
+  </g>
+</svg>

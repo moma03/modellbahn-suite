@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/catenary.schema.json",
+  "id": "sommerfeldt/117",
+  "vendor": "Sommerfeldt",
+  "article": "117",
+  "name": {
+    "en": "Lineside mast, H-profile",
+    "de": "Streckenmast, H-Profil"
+  },
+  "scale": "H0",
+  "kind": "mast",
+  "heightMm": 100,
+  "offsetMm": 34,
+  "baseWidthMm": 8,
+  "spanMm": null,
+  "lengthMm": null,
+  "forRadiusMm": null,
+  "icon": "icons/mast-h-profile.svg",
+  "topIcon": "icons/top/mast-h-profile.svg",
+  "source": "https://www.sommerfeldt.de/en/Mainline-mast--H-profile.html — mast height 100 mm, distance to track centre 34 mm, base 8 × 8 mm, 5 pieces.",
+  "verified": true
+}

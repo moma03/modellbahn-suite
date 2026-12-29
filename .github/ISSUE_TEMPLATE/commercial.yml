@@ -1,0 +1,7 @@
+name: Commercial licence
+description: Ask for a commercial licence
+labels: [licence]
+body:
+  - type: textarea
+    attributes: {label: "Who are you, and what do you plan?", description: "This issue is public. Leave out anything confidential."}
+    validations: {required: true}
