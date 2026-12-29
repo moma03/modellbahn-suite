@@ -19,7 +19,7 @@ HTML-Seiten im Browser – oder als Modul `stellwerk` im Hub der Suite, dann sch
 
 ```bash
 python3 app/baue.py                                    # Kacheln und alle Seiten bauen
-node --test app/test/                                  # Tests der Seiten
+node --test app/test/*.test.js                                  # Tests der Seiten
 node app/regelwerk-wiki.js regelwerk.md               # Zustandsdiagramme aus dem Regelwerk des Vorbilds schreiben
 python3 -m unittest discover -s dienst/test -t dienst  # Tests der Dienste
 (cd pi && python3 -m unittest discover -s test -t .)     # Tests des Netzwerkdienstes

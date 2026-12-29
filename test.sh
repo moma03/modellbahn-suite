@@ -15,7 +15,7 @@ for teil in ${*:-python stellwerk planer}; do
     stellwerk)
       lauf stellwerk-dienst in_ordner stellwerk "$P" -m unittest discover -s dienst/test -t dienst
       lauf stellwerk-netz in_ordner stellwerk/pi "$P" -m unittest discover -s test -t .
-      lauf stellwerk-logik in_ordner stellwerk node --test app/test/ ;;
+      lauf stellwerk-logik in_ordner stellwerk sh -c 'node --test app/test/*.test.js' ;;
     planer)
       if [ -d gleisplan/planer/node_modules ]; then lauf planer in_ordner gleisplan/planer npm test
       else echo "planer: übersprungen, erst 'npm ci' in gleisplan/planer"; fi ;;

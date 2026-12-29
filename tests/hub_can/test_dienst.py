@@ -512,6 +512,9 @@ class Tcp(unittest.TestCase):
         stumm = socket.create_connection(("127.0.0.1", self.d.port))
         stumm.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 2048)
         self.addCleanup(stumm.close)
+        self.assertTrue(warte_bis(lambda: self.d.server.kunden))
+        for tot in list(self.d.server.kunden):             # Linux puffert sonst Megabytes, bevor es auffällt
+            tot.sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4096)
         k = self.kunde()
         gesehen = []
 
@@ -533,7 +536,7 @@ class Tcp(unittest.TestCase):
             self.d.server.verteilen({"typ": "gleisspannung", "ein": True, "quelle": "ende"})
         leser.join(8)
         self.assertEqual(len(gesehen), 1)
-        self.assertEqual(len(self.d.server.kunden), 1)     # der tote ist getrennt
+        self.assertTrue(warte_bis(lambda: len(self.d.server.kunden) == 1))     # der tote ist getrennt
         self.assertLess(time.monotonic() - start, 8)
         self.assertTrue(self.d.stopp())
 

@@ -99,7 +99,8 @@ class Lokliste(unittest.TestCase):
 
         def merken(m):
             # ein anderer Faden muss hier schreiben können, sonst hinge eine Sperre
-            if m["eintrag"] and m["eintrag"]["konfig"]["name"] == "A":
+            if not gesehen:                              # nur einmal: das Schreiben meldet sich selbst wieder
+                gesehen.append(None)
                 f = threading.Thread(target=self.loks.laufzeit_dazu, args=(m["id"], 1))
                 f.start()
                 f.join(5)
